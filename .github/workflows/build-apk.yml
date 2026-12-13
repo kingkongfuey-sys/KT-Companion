@@ -35,6 +35,59 @@ jobs:
       - name: Add Android
         run: npx cap add android
 
+      - name: Add Print Plugin
+        run: |
+          MAIN=$(find android/app/src/main/java -name MainActivity.java)
+          DIR=$(dirname "$MAIN")
+          PKG=$(grep -m1 '^package ' "$MAIN")
+
+          cat > "$DIR/KTPrintPlugin.java" <<EOF
+          $PKG
+
+          import android.content.Context;
+          import android.print.PrintAttributes;
+          import android.print.PrintDocumentAdapter;
+          import android.print.PrintManager;
+
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          @CapacitorPlugin(name = "KTPrint")
+          public class KTPrintPlugin extends Plugin {
+              @PluginMethod
+              public void print(PluginCall call) {
+                  final String name = call.getString("name", "KT Companion datacard");
+                  getActivity().runOnUiThread(() -> {
+                      try {
+                          PrintManager manager = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
+                          PrintDocumentAdapter adapter = getBridge().getWebView().createPrintDocumentAdapter(name);
+                          manager.print(name, adapter, new PrintAttributes.Builder().build());
+                          call.resolve();
+                      } catch (Exception e) {
+                          call.reject("Print failed", e);
+                      }
+                  });
+              }
+          }
+          EOF
+
+          cat > "$MAIN" <<EOF
+          $PKG
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(KTPrintPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF
+
       - name: Generate Icons
         run: npx capacitor-assets generate
 
