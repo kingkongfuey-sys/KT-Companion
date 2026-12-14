@@ -18388,7 +18388,7 @@ function groups(list){var g=[],m={};list.forEach(function(o){var b=baseName(o);i
 function selCost(o){var m=/Selection\s+(\d+)/i.exec(o.sr||'');return m?parseInt(m[1],10):1}
 function gCost(g){return Math.max.apply(null,g.items.map(selCost))}
 function used(){return groups(chosen(SEC[3]).concat(chosen(SEC[4]))).reduce(function(a,g){return a+gCost(g)},0)}
-function limit(){var z=chosen(SEC[1])[0],n=z?parseInt(z.weapons,10):NaN;return isNaN(n)?null:n}
+function limit(){var z=chosen(SEC[1])[0],n=z?parseInt(z.weapons,10):NaN;return isNaN(n)?2:n} /* S and M 2, L 3; 2 until a size is picked */
 function traitCap(){var l=limit();return 1+(l===null?0:Math.max(0,l-used()))} /* one trait, plus one for each unused weapon selection */
 function wcap(g){var l=limit(),c=gCost(g);return c>0&&l!==null&&used()+c>l}
 function sum(s){if(s.id==='behaviour'&&db.nonNpo)return 'Non-NPO';var c=chosen(s);if(!c.length)return 'None';
@@ -18700,7 +18700,7 @@ function render(){
  SEC.forEach(function(s,n){
   var list=db.opts[s.id],wp=s.id==='ranged'||s.id==='melee';
   h+='<details class="sec dice-panel" data-d="sec-'+s.id+'"'+(open['sec-'+s.id]?' open':'')+'><summary><span class="sn">'+(n+1)+'. '+s.t+'</span><span class="ss">'+esc(sum(s))+'</span></summary>';
-  if(wp){var L=limit(),U=used();h+='<p class="empty'+(L!==null&&U>L?' over':'')+'">Weapon selections used: '+U+(L!==null?' of '+L:' (pick a size to set the limit)')+'. Shared between ranged and melee.</p>'}
+  if(wp){var L=limit(),U=used();h+='<p class="empty'+(L!==null&&U>L?' over':'')+'">Weapon selections used: '+U+' of '+L+'. Shared between ranged and melee.</p>'}
   if(s.id==='traits'){var TC=traitCap(),TN=db.sel.traits.length;h+='<p class="empty'+(TN>TC?' over':'')+'">Traits chosen: '+TN+' of '+TC+'. You get one, plus one for each weapon selection you leave unused. Trait rules are written for a friendly Nemesis operative. For an enemy NPO, use them from the NPOs\' side.</p>'}
   if(s.id==='behaviour'){h+='<label class="chk"><input type="checkbox" data-flag="nonNpo"'+(db.nonNpo?' checked':'')+'> Non-NPO operative (for your own kill team)</label>';
    if(db.nonNpo){h+='<p class="empty">No behaviour needed. The Nemesis size table is at the bottom of the page.</p></details>';return}}
