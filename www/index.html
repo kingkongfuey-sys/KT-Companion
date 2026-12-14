@@ -18182,6 +18182,8 @@ document.addEventListener('keydown',function(e){
 #nemesisView .row:first-of-type{border-top:0}
 #nemesisView .row label{flex:1;display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0}
 #nemesisView .row input{flex:none;margin:2px 0 0}
+#nemesisView .row label:has(input:disabled:not(:checked)){opacity:.4;filter:grayscale(1);cursor:not-allowed}
+#nemesisView .row:has(input:disabled:not(:checked)) .cost{opacity:.4}
 #nemesisView .row small,#nemesisView .hint{display:block;color:var(--text-dim);font-weight:400;font-size:var(--fs-xs)}
 #nemesisView .cost{color:var(--text-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 #nemesisView button.x{background:transparent;border-color:transparent;color:var(--red-text);padding:4px 10px;font-size:20px}
