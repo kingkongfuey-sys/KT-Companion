@@ -17433,7 +17433,7 @@ window.ktDismissable=function(el,isOpen,done){
       </div>
       <div class="kt-set-row">
         <span class="kt-set-lbl" id="setOpsLbl">Approved Ops</span>
-        <div class="kt-seg3" id="opsSeg" role="radiogroup" aria-labelledby="setOpsLbl"><button type="button" role="radio" aria-checked="true" data-ops="2024" onclick="setApprovedOps('2024')">2024</button><button type="button" role="radio" aria-checked="false" data-ops="2025" onclick="setApprovedOps('2025')">2025</button></div>
+        <div class="kt-seg3" id="opsSeg" role="radiogroup" aria-labelledby="setOpsLbl"><button type="button" role="radio" aria-checked="true" data-ops="2024" onclick="setApprovedOps('2024')">2025</button><button type="button" role="radio" aria-checked="false" data-ops="2025" onclick="setApprovedOps('2025')">2026</button></div>
       </div>
       <div class="kt-set-row kt-set-col">
         <span class="kt-set-lbl" id="setSecretLbl">Theme</span>
@@ -19939,6 +19939,11 @@ function applyApprovedOpsData(ver){
   KILL_GRADE_CHART[6] = (ver === '2025' ? KILL_GRADE_6_2025 : KILL_GRADE_6_2024).slice();
 }
 function paintApprovedOpsUI(){
+  document.querySelectorAll('[data-ops]').forEach(b => {
+    const locked = scoreFinalized && b.dataset.ops !== approvedOps;
+    b.setAttribute('aria-disabled', String(locked));
+    b.style.opacity = locked ? '.4' : '';
+  });
   const sel = document.getElementById('critOpSelect');
   if(sel){
     const cur = sel.value;
@@ -19958,6 +19963,7 @@ function paintApprovedOpsUI(){
 function setApprovedOps(ver){
   if(ver !== '2024' && ver !== '2025') return;
   if(ver === approvedOps){ paintApprovedOpsUI(); return; }
+  if(scoreFinalized){ paintApprovedOpsUI(); if(typeof ktToast === 'function') ktToast('Game is finalised. Press Reset to change Approved Ops.'); return; }
   const hadTac = players.some(p => p.tacOp !== '' && p.tacOp != null);
   const critSel = document.getElementById('critOpSelect');
   const oldCrit = critSel ? critSel.value : '';
@@ -19975,11 +19981,12 @@ function setApprovedOps(ver){
   if(document.getElementById('tacBrowserView') && document.getElementById('tacBrowserView').style.display !== 'none') renderTacOpBrowser();
   saveState();
   const cleared = [hadTac ? 'Tac Op picks' : '', oldCrit && oldCrit !== newCrit ? 'the Crit Op' : ''].filter(Boolean);
-  if(typeof ktToast === 'function') ktToast(`Using ${ver} Approved Ops` + (cleared.length ? ` - ${cleared.join(' and ')} cleared` : ''));
+  if(typeof ktToast === 'function') ktToast(`Using ${ver === '2025' ? '2026' : '2025'} Approved Ops` + (cleared.length ? ` - ${cleared.join(' and ')} cleared` : ''));
 }
 applyApprovedOpsData(approvedOps);
 
 paintApprovedOpsUI();
+window.addEventListener('load', () => paintApprovedOpsUI());   // repaint the lock once a saved game is restored
 
 let tacBrowserActiveCats = new Set();
 let tacBrowserMinimized = new Set();   // indices (into TAC_OP_CARDS_DATA) of cards collapsed to just their header bar
@@ -22099,6 +22106,7 @@ function finaliseScore(){
   players.forEach(p => { if(p.primary) p.revealed = true; });
   scoreFinalized = true;
   renderTable();
+  paintApprovedOpsUI();
   if(btn){
     btn.classList.remove('confirm-armed');
     btn.classList.add('finalise-success');
@@ -22177,6 +22185,7 @@ function resetAll(){
   syncKillOpModeToPlayerCount();
 
   renderTable();
+  paintApprovedOpsUI();
   playAnimClass(document.getElementById('tableWrap'), 'reset-refresh', 800);
   const finaliseBtn = document.getElementById('finaliseScoreBtn');
   if(finaliseBtn){finaliseBtn.disabled = false; finaliseBtn.textContent = 'Finalise Score';}
