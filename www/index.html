@@ -150,6 +150,9 @@
       only, lite mode on low-end phones, lore pass on titles. Old KTX/ktci intro code retired.
   v9  New theme: Ultramarines (key "ultramarines"). Colours S54, voice lines S35 + S55, logo S46,
       drop-pod intro and sound cue S53, dropdown entry under Imperium.
+  v10 Kill team archetypes (KILL_TEAM_ARCHETYPE_DATA, S22). A player's Tac Op dropdown only lists
+      their team's archetypes; their Cards button opens the browser on those archetypes, and each
+      open card has a "Select Tac Op" button that picks it for that player.
 ######################################################################################
 -->
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
@@ -15620,6 +15623,7 @@ window.ktDismissable=function(el,isOpen,done){
   <button type="button" class="tac-browser-back" onclick="closeTacOpBrowser()"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M11.5 5.5 5 12l6.5 6.5"/></svg><span>Back</span></button>
 
   <div class="app-header kt-sub-head"><h1 class="kt-word"><i>Tac Op</i>cards</h1></div>
+  <p class="tac-browser-subtitle" id="tacBrowserContext" hidden></p>
   
   <div class="tac-browser-toggle-actions">
     <button type="button" onclick="setAllTacBrowserCats(true)">Select all</button>
@@ -17997,7 +18001,34 @@ function animateViewEntry(view){
   view.addEventListener('animationend', () => view.classList.remove('view-transition-anim'), {once:true});
 }
 
-function openTacOpBrowser(){
+/* ---- Kill team archetypes -> Tac Op categories ----
+   A player's Tac Ops are limited to their kill team's archetypes (both teams' in 2v2).
+   No team chosen yet = every category is available. */
+let tacBrowserPlayerId = null;         // player whose Cards button opened the browser (null = general browse)
+
+function playerTeamIds(p){
+  if(!p) return [];
+  return (twoVTwo ? [p.killTeam, p.killTeam2] : [p.killTeam]).filter(Boolean);
+}
+function playerTacCats(p){
+  const teams = playerTeamIds(p).map(id => KILL_TEAMS_FLAT.find(t => t.id === id)).filter(t => t && Array.isArray(t.archetypes));
+  if(!teams.length) return null;
+  const cats = new Set();
+  teams.forEach(t => t.archetypes.forEach(a => cats.add(String(a).toUpperCase())));
+  return new Set(TAC_BROWSER_CATEGORIES.filter(c => cats.has(c)));
+}
+function playerTeamNames(p){
+  return playerTeamIds(p).map(id => { const t = KILL_TEAMS_FLAT.find(x => x.id === id); return t ? t.name : ''; }).filter(Boolean);
+}
+function tacBrowserPlayer(){
+  return tacBrowserPlayerId == null ? null : (players.find(pl => pl.id === tacBrowserPlayerId) || null);
+}
+function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+function openTacOpBrowser(playerId){
+  tacBrowserPlayerId = (playerId == null) ? null : Number(playerId);
+  const cats = playerTacCats(tacBrowserPlayer());
+  if(cats) tacBrowserActiveCats = new Set(cats);   // open on the team's archetypes; the rest stay a tap away
   tacBrowserScrollY = window.scrollY || window.pageYOffset || 0;
   document.getElementById('mainView').style.display = 'none';
   const ktView = document.getElementById('killTeamsView');
@@ -18013,6 +18044,27 @@ function closeTacOpBrowser(){
   document.getElementById('mainView').style.display = '';
   animateViewEntry(document.getElementById('mainView'));
   window.scrollTo(0, tacBrowserScrollY);
+}
+
+function selectTacOpFromBrowser(idx){
+  const p = tacBrowserPlayer();
+  if(!p) return;
+  closeTacOpBrowser();
+  const sel = document.querySelector(`#tableWrap .tac-op-select[data-player="${p.id}"]`);
+  if(!sel) return;
+  sel.value = String(idx);
+  if(sel.value !== String(idx)) return;
+  sel.dispatchEvent(new Event('change', {bubbles:true}));   // same path as picking it in the dropdown
+}
+
+function tacBrowserSelectRow(card, key){
+  const p = tacBrowserPlayer();
+  if(!p || (p.tacOp !== '' && p.tacOp != null)) return '';
+  const cats = playerTacCats(p);
+  if(cats && !cats.has(card.category)){
+    return `<div class="tac-select-row"><span class="tac-select-note">Not available to ${escapeHtml(listJoin(playerTeamNames(p)))}</span></div>`;
+  }
+  return `<div class="tac-select-row"><button type="button" class="tac-select-btn" data-select-tac="${key}">Select Tac Op</button></div>`;
 }
 
 function toggleTacBrowserCat(cat){
@@ -18064,13 +18116,16 @@ function renderTacOpBrowserCard(card){
         <span class="name">${escapeHtml(card.opname)}</span>
         <span class="chevron" aria-hidden="true">&#9662;</span>
       </div>
-      <div class="critop-body">${colsHtml}</div>
+      <div class="critop-body">${colsHtml}${tacBrowserSelectRow(card, key)}</div>
     </div>`;
 }
 
 /* tap anywhere on a browser card to minimize it; tap the minimized bar to open it again -
    same interaction/animation as the revealed Tac Op card on the scoring page. */
 function attachTacBrowserCardListeners(cardsEl){
+  cardsEl.querySelectorAll('.tac-select-btn[data-select-tac]').forEach(btn => {
+    btn.addEventListener('click', () => selectTacOpFromBrowser(Number(btn.dataset.selectTac)));
+  });
   cardsEl.querySelectorAll('.critop-panel[data-card-key]').forEach(panelEl => {
     panelEl.addEventListener('click', e => {
       if(ignoreCardTap(e)) return;
@@ -18107,6 +18162,16 @@ function renderTacOpBrowser(){
   const togglesEl = document.getElementById('tacBrowserToggles');
   const cardsEl = document.getElementById('tacBrowserCards');
   if(!togglesEl || !cardsEl) return;
+
+  const ctxEl = document.getElementById('tacBrowserContext');
+  if(ctxEl){
+    const p = tacBrowserPlayer(), cats = playerTacCats(p);
+    let txt = '';
+    if(p && cats) txt = `${listJoin(playerTeamNames(p))}: ${listJoin([...cats].map(tacCatLabel))}`;
+    if(p && p.tacOp !== '' && p.tacOp != null) txt += (txt ? '. ' : '') + 'Tac Op already chosen. Use Override to change it.';
+    ctxEl.textContent = txt;
+    ctxEl.hidden = !txt;
+  }
 
   togglesEl.innerHTML = TAC_BROWSER_CATEGORIES.map(cat => `
     <button type="button" class="tac-toggle-btn${tacBrowserActiveCats.has(cat) ? ' active' : ''}" data-cat="${escapeHtml(cat)}" onclick="toggleTacBrowserCat('${cat.replace(/'/g,"\\'")}')"><span class="cat-dot" aria-hidden="true"></span>${escapeHtml(tacCatLabel(cat))}</button>
@@ -18161,6 +18226,419 @@ const KILL_TEAMS_DATA = [
   ]}
 ];
 
+/* Wahapedia Kill Team 3rd edition archetypes. Background reference data for future features.
+   Most teams have two fixed archetypes. Inquisitorial Agent and Blades of Khaine
+   are treated as having all four.
+   Source URLs are kept per team for maintenance and verification. */
+const KILL_TEAM_ARCHETYPE_DATA = {
+  "Celestian Insidiants": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/celestian-insidiants/"
+  },
+  "Novitiates": {
+    "archetypes": [
+      "Security",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/novitiates/"
+  },
+  "Battleclade": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/battleclade/"
+  },
+  "Hunter Clade": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/hunter-clade/"
+  },
+  "Elucidian Starstrider": {
+    "archetypes": [
+      "Security",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/elucidian-starstrider/"
+  },
+  "Exaction Squad": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/exaction-squad/"
+  },
+  "Imperial Navy Breacher": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/imperial-navy-breacher/"
+  },
+  "Inquisitorial Agent": {
+    "archetypes": [
+      "Recon",
+      "Security",
+      "Infiltration",
+      "Seek & Destroy"
+    ],
+    "archetypeRule": "any",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/inquisitorial-agent/"
+  },
+  "Sanctifiers": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/sanctifiers/"
+  },
+  "Death Korps": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/death-korps/"
+  },
+  "Kasrkin": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/kasrkin/"
+  },
+  "Ratlings": {
+    "archetypes": [
+      "Security",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/ratlings/"
+  },
+  "Spectre Squad": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/spectre-squad/"
+  },
+  "Tempestus Aquilons": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/tempestus-aquilons/"
+  },
+  "Angels of Death": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/angel-of-death/"
+  },
+  "Deathwatch": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/deathwatch/"
+  },
+  "Legion of the Damned": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3_/kill-teams/legion-of-the-damned/"
+  },
+  "Phobos Strike Team": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/phobos-strike-team/"
+  },
+  "Scout Squad": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/scout-squad/"
+  },
+  "Wolf Scouts": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/wolf-scouts/"
+  },
+  "Gellerpox Infected": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/gellerpox-infected/"
+  },
+  "Legionary": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/legionary/"
+  },
+  "Murderwing": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/murderwing/"
+  },
+  "Nemesis Claw": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/nemesis-claw/"
+  },
+  "Blooded": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/blooded/"
+  },
+  "Chaos Cult": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/chaos-cult/"
+  },
+  "Fellgor Ravager": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/fellgor-ravager/"
+  },
+  "Plague Marines": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/plague-marines/"
+  },
+  "Warpcoven": {
+    "archetypes": [
+      "Security",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/warpcoven/"
+  },
+  "Goremonger": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/goremonger/"
+  },
+  "Corsair Voidscarred": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/corsair-voidscarred/"
+  },
+  "Blades of Khaine": {
+    "archetypes": [
+      "Recon",
+      "Security",
+      "Infiltration",
+      "Seek & Destroy"
+    ],
+    "archetypeRule": "any",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/blades-of-khaine/"
+  },
+  "Exodite Dragon Masters": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/exodite-dragon-masters/"
+  },
+  "Void-dancer Troupe": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/void-dancer-troupe/"
+  },
+  "Hand of the Archon": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/hand-of-the-archon/"
+  },
+  "Mandrakes": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/mandrakes/"
+  },
+  "Brood Brother": {
+    "archetypes": [
+      "Security",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/brood-brother/"
+  },
+  "Wyrmblade": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/wyrmblade/"
+  },
+  "Hearthkyn Salvager": {
+    "archetypes": [
+      "Security",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/hearthkyn-salvager/"
+  },
+  "Hernkyn Yaegir": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/hernkyn-yaegir/"
+  },
+  "Canoptek Circle": {
+    "archetypes": [
+      "Security",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/canoptek-circle/"
+  },
+  "Hierotek Circle": {
+    "archetypes": [
+      "Security",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/hierotek-circle/"
+  },
+  "Kommandos": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/kommandos/"
+  },
+  "Nobz Mob": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3_/kill-teams/nobz-mob/"
+  },
+  "Wrecka Krew": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Security"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/wrecka-krew/"
+  },
+  "Farstalker Kinband": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/farstalker-kinband/"
+  },
+  "Pathfinders": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/pathfinders/"
+  },
+  "Vespid Stingwings": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/vespid-stingwings/"
+  },
+  "XV26 Stealth Battlesuits": {
+    "archetypes": [
+      "Infiltration",
+      "Recon"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/xv26-stealth-battlesuits/"
+  },
+  "Raveners": {
+    "archetypes": [
+      "Seek & Destroy",
+      "Infiltration"
+    ],
+    "archetypeRule": "fixed",
+    "sourceUrl": "https://wahapedia.ru/kill-team3/kill-teams/raveners/"
+  }
+};
+
+
+
 function ktSlugify(s){
   const slug = String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
   // Preserve the legacy voice-line / saved-state key after correcting the display name.
@@ -18177,7 +18655,8 @@ KILL_TEAMS_DATA.forEach(cat => {
         name: team,
         faction: fac.name,
         catKey: cat.key,
-        catName: cat.name
+        catName: cat.name,
+        ...KILL_TEAM_ARCHETYPE_DATA[team]
       });
     });
   });
@@ -18513,9 +18992,11 @@ function tacOpDisplayName(card){
   return `${titleCase(card.category)} - ${titleCase(card.opname)}`;
 }
 
-function tacOpOptionsHTML(selected){
+function tacOpOptionsHTML(selected, p){
+  const cats = playerTacCats(p);
   return `<option value="">Choose a Tac Op</option>` +
     TAC_OP_CARDS_DATA.map((card, idx) =>
+      (cats && !cats.has(card.category) && String(selected) !== String(idx)) ? '' :
       `<option value="${idx}" ${String(selected)===String(idx)?'selected':''}>${escapeHtml(tacOpDisplayName(card))}</option>`
     ).join('');
 }
@@ -18569,7 +19050,7 @@ function tacOpBlockHTML(p){
   if(!card){
     inner = `
       <select class="tac-op-select" data-player="${p.id}" aria-label="Tac Op for ${escapeHtml(playerDisplayName(p))}">
-        ${tacOpOptionsHTML(selected)}
+        ${tacOpOptionsHTML(selected, p)}
       </select>`;
   } else if(!p.tacRevealed){
     inner = `
@@ -18586,7 +19067,7 @@ function tacOpBlockHTML(p){
     <div class="op-block" data-op="tac-choice">
       <div class="op-block-header">
         <span class="op-name">Tac Op</span>
-        <button type="button" class="tacop-browse-btn" onclick="openTacOpBrowser()" title="Browse all Tac Op reference cards"><svg class="ln-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg>Cards</button>
+        <button type="button" class="tacop-browse-btn" onclick="openTacOpBrowser(${p.id})" title="Browse Tac Op cards for this kill team"><svg class="ln-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg>Cards</button>
       </div>
       <div class="primary-cell">${inner}</div>
       ${card && p.tacRevealed ? renderTacOpBlock(card, !!p.tacMinimized, p.id) : ''}
@@ -36783,6 +37264,15 @@ html:root:root:root .tac-toggle-btn.active, html:root:root:root .tac-toggle-btn[
 .tac-toggle-btn .cat-dot{ width:9px; height:9px; border-radius:50%; background: var(--cat-color,#888); flex:none; }
 .tac-toggle-btn[data-cat="INFILTRATION"] .cat-dot{ background:#85878b; }
 .tac-toggle-btn.active .cat-dot{ box-shadow:0 0 0 2px rgba(255,255,255,.7); }
+
+/* --- Tac Op cards screen: "Select Tac Op" footer on each open card (opened from a player's Cards button) --- */
+.tac-select-row{ display:flex; justify-content:center; text-align:center; align-items:center; padding:10px 14px 12px; border-top:1px solid var(--border-soft); }
+.tac-select-btn{ min-height:36px; padding:6px 14px; font-size:var(--fs-sm); font-weight:600; border-radius:var(--r-sm);
+  background:var(--orange); border:1px solid var(--orange); color:var(--on-fill,#fff); cursor:pointer; }
+.tac-select-btn:hover{ background:var(--orange-dark, var(--orange)); }
+.tac-select-btn:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
+.tac-select-note{ font-size:var(--fs-sm); color:var(--text-faint); font-style:italic; }
+@media (max-width:420px){ .tac-select-btn{ width:100%; } }
 </style>
 </body>
 </html>
