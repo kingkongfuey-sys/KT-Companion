@@ -151,8 +151,8 @@
   v9  New theme: Ultramarines (key "ultramarines"). Colours S54, voice lines S35 + S55, logo S46,
       drop-pod intro and sound cue S53, dropdown entry under Imperium.
   v10 Kill team archetypes (KILL_TEAM_ARCHETYPE_DATA, S22). A player's Tac Op dropdown only lists
-      their team's archetypes; their Cards button opens the browser on those archetypes, and each
-      open card has a "Select Tac Op" button that picks it for that player.
+      their team's archetypes. The Cards page was removed: the Tac Op and Crit Op dropdowns open a
+      picker window (op-picker-js) with a "See all cards / See team cards" toggle and a Select button.
 ######################################################################################
 -->
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
@@ -15411,6 +15411,7 @@ window.ktDismissable=function(el,isOpen,done){
     <button type="button" class="kt-ib" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPopup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="kt-settings" id="settingsPopup" role="dialog" aria-label="Settings" aria-hidden="true">
       <div class="kt-set-title">Settings</div>
+      <div class="kt-set-row"><span class="kt-set-lbl">Card rules</span><button type="button" id="cardEditOpen" class="card-edit-entry">Edit</button></div>
       <div class="kt-set-row">
         <span class="kt-set-lbl" id="setDarkLbl">Dark mode</span>
         <button type="button" class="kt-switch" id="themeSwitch" role="switch" aria-checked="false" aria-labelledby="setDarkLbl" onclick="toggleTheme()"><span></span></button>
@@ -15503,7 +15504,7 @@ window.ktDismissable=function(el,isOpen,done){
 
 <div class="game-info">
   <span class="label">Crit Op:</span>
-  <select id="critOpSelect" aria-label="Crit Op" onchange="cancelCritOpSpin();critOpMinimized=false;renderCritOpPanel(this.value,true);saveState()">
+  <span class="op-picker-wrap" id="critPickerWrap"><select id="critOpSelect" class="op-picker-shown" tabindex="-1" aria-hidden="true" aria-label="Crit Op" onchange="cancelCritOpSpin();critOpMinimized=false;renderCritOpPanel(this.value,true);saveState()">
     <option value="">Choose a Crit Op</option>
     <option value="secure">1. Secure</option>
     <option value="loot">2. Loot</option>
@@ -15514,7 +15515,7 @@ window.ktDismissable=function(el,isOpen,done){
     <option value="download">7. Download</option>
     <option value="data">8. Data</option>
     <option value="reboot">9. Reboot</option>
-  </select>
+  </select><button type="button" class="op-picker-trigger" id="critPickerTrigger" aria-haspopup="dialog" aria-label="Crit Op: Choose a Crit Op"></button></span>
   <button type="button" class="primary" id="critOpRandomBtn" onclick="randomCritOp()" title="Pick a random Crit Op" aria-label="Random Crit Op"><span class="die" aria-hidden="true"><svg class="ln-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle class="pip" cx="8.5" cy="8.5" r="1.3"/><circle class="pip" cx="15.5" cy="15.5" r="1.3"/><circle class="pip" cx="12" cy="12" r="1.3"/></svg></span> Random</button>
   <span class="label">Kill Op:</span>
   <select id="killOpModeSelect" aria-label="Kill Op mode" onchange="setKillOpMode(this.value); toggleKillOpReferencePanels()">
@@ -15618,20 +15619,6 @@ window.ktDismissable=function(el,isOpen,done){
 <div class="finalise-score-wrap"><button type="button" id="finaliseScoreBtn" class="finalise-score-btn" onclick="finaliseScore()">Finalise score</button></div>
 
 </div><!-- /mainView -->
-
-<div class="tac-browser-view" id="tacBrowserView" style="display:none">
-  <button type="button" class="tac-browser-back" onclick="closeTacOpBrowser()"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M11.5 5.5 5 12l6.5 6.5"/></svg><span>Back</span></button>
-
-  <div class="app-header kt-sub-head"><h1 class="kt-word"><i>Tac Op</i>cards</h1></div>
-  <p class="tac-browser-subtitle" id="tacBrowserContext" hidden></p>
-  
-  <div class="tac-browser-toggle-actions">
-    <button type="button" onclick="setAllTacBrowserCats(true)">Select all</button>
-    <button type="button" onclick="setAllTacBrowserCats(false)">Clear</button>
-  </div>
-  <div class="tac-browser-toggles" id="tacBrowserToggles"></div>
-  <div class="tac-browser-cards" id="tacBrowserCards"></div>
-</div>
 
 <div class="kill-teams-view" id="killTeamsView" style="display:none">
   <button type="button" class="kt-back" onclick="closeKillTeamsView()"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M11.5 5.5 5 12l6.5 6.5"/></svg><span>Back</span></button>
@@ -17936,6 +17923,7 @@ function applyApprovedOpsData(ver){
   TAC_OP_CARDS_DATA.length = 0;
   (ver === '2025' ? TAC_OPS_2025 : TAC_OPS_2024).forEach(c => TAC_OP_CARDS_DATA.push(c));
   KILL_GRADE_CHART[6] = (ver === '2025' ? KILL_GRADE_6_2025 : KILL_GRADE_6_2024).slice();
+  if(typeof window.applyCardEdits === 'function') window.applyCardEdits(ver);
 }
 function paintApprovedOpsUI(){
   document.querySelectorAll('[data-ops]').forEach(b => {
@@ -18026,6 +18014,7 @@ function tacBrowserPlayer(){
 function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 
 function openTacOpBrowser(playerId){
+  if(!document.getElementById('tacBrowserView')) return;   // Cards page removed: Tac Ops are browsed in the dropdown picker
   tacBrowserPlayerId = (playerId == null) ? null : Number(playerId);
   const cats = playerTacCats(tacBrowserPlayer());
   if(cats) tacBrowserActiveCats = new Set(cats);   // open on the team's archetypes; the rest stay a tap away
@@ -18040,6 +18029,7 @@ function openTacOpBrowser(playerId){
 }
 
 function closeTacOpBrowser(){
+  if(!document.getElementById('tacBrowserView')) return;
   document.getElementById('tacBrowserView').style.display = 'none';
   document.getElementById('mainView').style.display = '';
   animateViewEntry(document.getElementById('mainView'));
@@ -19049,9 +19039,9 @@ function tacOpBlockHTML(p){
   let inner;
   if(!card){
     inner = `
-      <select class="tac-op-select" data-player="${p.id}" aria-label="Tac Op for ${escapeHtml(playerDisplayName(p))}">
+      <span class="op-picker-wrap"><select class="tac-op-select op-picker-shown" data-player="${p.id}" tabindex="-1" aria-hidden="true">
         ${tacOpOptionsHTML(selected, p)}
-      </select>`;
+      </select><button type="button" class="op-picker-trigger tac-picker-trigger" data-player="${p.id}" aria-haspopup="dialog" aria-label="Choose a Tac Op for ${escapeHtml(playerDisplayName(p))}"></button></span>`;
   } else if(!p.tacRevealed){
     inner = `
       <span class="status-pill status-locked"><span class="status-icon"><svg class="ln-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>Tac Op locked</span>
@@ -19067,7 +19057,6 @@ function tacOpBlockHTML(p){
     <div class="op-block" data-op="tac-choice">
       <div class="op-block-header">
         <span class="op-name">Tac Op</span>
-        <button type="button" class="tacop-browse-btn" onclick="openTacOpBrowser(${p.id})" title="Browse Tac Op cards for this kill team"><svg class="ln-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 7v11a3 3 0 0 0 3 3h8"/></svg>Cards</button>
       </div>
       <div class="primary-cell">${inner}</div>
       ${card && p.tacRevealed ? renderTacOpBlock(card, !!p.tacMinimized, p.id) : ''}
@@ -19227,7 +19216,7 @@ function notifySetupMissing(p, wrap){
   clearTimeout(notifySetupMissing._t);
   notifySetupMissing._t = setTimeout(() => { t.hidden = true; }, 3200);
   const card = (wrap || document).querySelector('.player-card[data-player-id="' + p.id + '"]');
-  const selectors = {'Kill Team':'.kill-team-select','Player 1 Kill Team':'.kill-team-select[data-slot="1"]','Player 2 Kill Team':'.kill-team-select[data-slot="2"]','team size':'input[data-field="teamSize"]','Tac Op':'.tac-op-select','Primary Op':'.primary-op-select'};
+  const selectors = {'Kill Team':'.kill-team-select','Player 1 Kill Team':'.kill-team-select[data-slot="1"]','Player 2 Kill Team':'.kill-team-select[data-slot="2"]','team size':'.kt-picker-trigger:not([data-slot])','Tac Op':'.tac-op-select','Primary Op':'.primary-op-select'};
   miss.forEach(k => {
     const el = card && card.querySelector(selectors[k]);
     if(el) playAnimClass(el,'score-invalid-anim',380);
@@ -19254,26 +19243,45 @@ function killTeamOptionsHTML(selected){
   return html;
 }
 
+/* Archetype + operative-count chips for a kill team (player card header and picker rows). */
+const KT_ARCH_DOT={'RECON':'var(--crit-color)','SECURITY':'var(--tac-color)','SEEK & DESTROY':'var(--red)','INFILTRATION':'#85878b'};
+function ktTeamById(id){ return KILL_TEAMS_FLAT.find(t => t.id === id) || null; }
+function ktTitle(a){ return String(a).toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase()); }
+function ktMetaHTML(id, gameSize){
+  const t = ktTeamById(id);
+  if(!t) return '';
+  const arch = Array.isArray(t.archetypes) ? t.archetypes : [];
+  const pills = (t.archetypeRule === 'any' || arch.length >= 4)
+    ? `<span class="kt-pill" title="This team can use any archetype"><span class="kt-dots">${Object.values(KT_ARCH_DOT).map(c=>`<span class="kt-dot" style="--dot:${c}"></span>`).join('')}</span>Any archetype</span>`
+    : arch.map(a => `<span class="kt-pill"><span class="kt-dot" style="--dot:${KT_ARCH_DOT[String(a).toUpperCase()] || 'var(--text-dim)'}"></span>${escapeHtml(ktTitle(a))}</span>`).join('');
+  const def = MAX_OPERATIVES[id], g = Number(gameSize), custom = g > 0 && def != null && g !== def;
+  const n = g > 0 ? g : def;
+  const tip = custom ? `${n} operatives this game (team default ${def})` : `${n} operatives`;
+  const size = n != null ? `<span class="kt-pill kt-size${custom ? ' kt-size-custom' : ''}" title="${tip}" aria-label="${tip}"><svg class="kt-size-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>${n}</span>` : '';
+  return `<span class="kt-meta">${pills}${size}</span>`;
+}
+
+function killTeamPickerCell(p, slot, label){
+  const val = slot === 2 ? p.killTeam2 : p.killTeam;
+  const locked = anyVPScored();
+  return `
+      <span class="op-picker-wrap"><select class="kill-team-select op-picker-shown" data-player="${p.id}"${slot ? ` data-slot="${slot}"` : ''} tabindex="-1" aria-hidden="true"${locked ? ' disabled' : ''}>
+          ${killTeamOptionsHTML(val)}
+        </select><button type="button" class="op-picker-trigger kt-picker-trigger" data-player="${p.id}"${slot ? ` data-slot="${slot}"` : ''} aria-haspopup="dialog" aria-label="${escapeHtml(label)}: ${escapeHtml(killTeamNameFor(p, slot === 2 ? 2 : 1) || 'choose a kill team')}"${locked ? ' disabled' : ''}></button></span>`;
+}
+
 function killTeamBlockHTML(p){
   if(twoVTwo){
     return [1, 2].map(slot => `
     <div class="op-block" data-op="kill-team-choice" data-slot="${slot}">
-      <div class="op-block-header"><span class="op-name neutral">Player ${slot} kill team</span></div>
-      <div class="primary-cell">
-        <select class="kill-team-select" data-player="${p.id}" data-slot="${slot}" aria-label="Player ${slot} kill team for ${escapeHtml(playerDisplayName(p))}"${anyVPScored() ? ' disabled' : ''}>
-          ${killTeamOptionsHTML(slot === 2 ? p.killTeam2 : p.killTeam)}
-        </select>
-      </div>
+      <div class="op-block-header kt-head"><span class="op-name neutral">Player ${slot} kill team</span>${ktMetaHTML(slot === 2 ? p.killTeam2 : p.killTeam)}</div>
+      <div class="primary-cell">${killTeamPickerCell(p, slot, `Player ${slot} kill team for ${playerDisplayName(p)}`)}</div>
     </div>`).join('');
   }
   return `
     <div class="op-block" data-op="kill-team-choice">
-      <div class="op-block-header"><span class="op-name neutral">Kill team</span></div>
-      <div class="primary-cell">
-        <select class="kill-team-select" data-player="${p.id}" aria-label="Kill team for ${escapeHtml(playerDisplayName(p))}"${anyVPScored() ? ' disabled' : ''}>
-          ${killTeamOptionsHTML(p.killTeam)}
-        </select>
-      </div>
+      <div class="op-block-header kt-head"><span class="op-name neutral">Kill team</span>${ktMetaHTML(p.killTeam, p.teamSize)}</div>
+      <div class="primary-cell">${killTeamPickerCell(p, 0, `Kill team for ${playerDisplayName(p)}`)}</div>
     </div>`;
 }
 
@@ -19347,7 +19355,6 @@ function roundTotalsHTML(p){
 function buildPlayerCard(p){
   let body = '';
   body += killTeamBlockHTML(p);
-  if(killOpMode === 'official') body += teamSizeHTML(p);
   body += tacOpBlockHTML(p);
   body += opBlockHTML(p,'crit');
   body += opBlockHTML(p,'tac');
@@ -20520,7 +20527,7 @@ function validateSetupBeforeFinalise(){
   const messages = incomplete.map(({p,i,missing}) => {
     const who = (p.name && String(p.name).trim()) || (twoVTwo ? 'Team ' + (i + 1) : 'Player ' + (i + 1));
     const card = document.querySelector('.player-card[data-player-id="' + p.id + '"]');
-    const selectors = {'Kill Team':'.kill-team-select:not([data-slot])','Player 1 Kill Team':'.kill-team-select[data-slot="1"]','Player 2 Kill Team':'.kill-team-select[data-slot="2"]','team size':'input[data-field="teamSize"]','Tac Op':'.tac-op-select','Primary Op':'.primary-op-select'};
+    const selectors = {'Kill Team':'.kill-team-select:not([data-slot])','Player 1 Kill Team':'.kill-team-select[data-slot="1"]','Player 2 Kill Team':'.kill-team-select[data-slot="2"]','team size':'.kt-picker-trigger:not([data-slot])','Tac Op':'.tac-op-select','Primary Op':'.primary-op-select'};
     missing.forEach(label => {
       const el = card && card.querySelector(selectors[label]);
       if(el) playAnimClass(el,'score-invalid-anim',380);
@@ -20540,7 +20547,7 @@ function validateSetupBeforeFinalise(){
   validateSetupBeforeFinalise._timer = setTimeout(()=>{toast.hidden=true;},5000);
   const firstMissing = incomplete[0];
   const firstCard = document.querySelector('.player-card[data-player-id="' + firstMissing.p.id + '"]');
-  const firstSelector = {'Kill Team':'.kill-team-select:not([data-slot])','Player 1 Kill Team':'.kill-team-select[data-slot="1"]','Player 2 Kill Team':'.kill-team-select[data-slot="2"]','team size':'input[data-field="teamSize"]','Tac Op':'.tac-op-select','Primary Op':'.primary-op-select'}[firstMissing.missing[0]];
+  const firstSelector = {'Kill Team':'.kill-team-select:not([data-slot])','Player 1 Kill Team':'.kill-team-select[data-slot="1"]','Player 2 Kill Team':'.kill-team-select[data-slot="2"]','team size':'.kt-picker-trigger:not([data-slot])','Tac Op':'.tac-op-select','Primary Op':'.primary-op-select'}[firstMissing.missing[0]];
   const firstEl = firstCard && firstCard.querySelector(firstSelector);
   if(firstEl && typeof firstEl.focus === 'function') firstEl.focus({preventScroll:true});
   return false;
@@ -37273,6 +37280,327 @@ html:root:root:root .tac-toggle-btn.active, html:root:root:root .tac-toggle-btn[
 .tac-select-btn:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
 .tac-select-note{ font-size:var(--fs-sm); color:var(--text-faint); font-style:italic; }
 @media (max-width:420px){ .tac-select-btn{ width:100%; } }
+</style>
+<style id="op-picker-css">
+/* The real dropdown is shown so it matches every other dropdown in every theme;
+   a transparent button on top opens the picker window instead of the native list. */
+.op-picker-wrap{position:relative;display:block;width:100%;min-width:0;align-self:stretch}
+.op-picker-wrap>select.op-picker-shown{width:100%;pointer-events:none}
+:root:root:root .op-picker-wrap>button.op-picker-trigger{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:var(--r-md)!important;transform:none!important;filter:none!important;opacity:1!important;cursor:pointer;z-index:1}
+:root:root:root .op-picker-wrap>button.op-picker-trigger::before,:root:root:root .op-picker-wrap>button.op-picker-trigger::after{content:none!important;display:none!important}
+.op-picker-wrap>button.op-picker-trigger:disabled{cursor:not-allowed}
+.game-info #critPickerWrap{min-width:176px}
+@media(max-width:340px){.game-info #critPickerWrap{min-width:0}}
+#opPickerOverlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.72);box-sizing:border-box}
+#opPickerOverlay.open{display:flex}
+#opPickerOverlay .op-picker-extra{display:flex}
+#opPickerOverlay .op-picker-extra[hidden]{display:none!important}
+#opPickerOverlay .kt-size-edit{display:flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border:1px solid var(--border);border-radius:9px;min-height:38px}
+#opPickerOverlay .kt-size-edit.edited{border-color:var(--tac-color)}
+#opPickerOverlay .kt-size-lbl{display:flex;flex-direction:column;font-size:.8rem;line-height:1.15;margin-right:4px;color:var(--text)}
+#opPickerOverlay .kt-size-lbl small{font-size:.68rem;color:var(--text-dim)}
+:root:root:root #opPickerOverlay .kt-size-step{width:30px;height:30px;min-height:0!important;min-width:0;padding:0!important;border:1px solid var(--border-soft);border-radius:7px;background:transparent;color:var(--text);font:inherit;font-size:1.05rem;line-height:1;cursor:pointer;box-shadow:none}
+:root:root:root #opPickerOverlay .kt-size-step:hover:not(:disabled){background:var(--panel-alt)!important}
+#opPickerOverlay .kt-size-step:disabled{opacity:.4;cursor:not-allowed}
+#opPickerOverlay .kt-size-step:focus-visible{outline:3px solid var(--tac-color);outline-offset:2px}
+#opPickerOverlay .kt-size-val{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+@media(max-width:430px){#opPickerOverlay .op-picker-extra{flex:1 1 100%}#opPickerOverlay .kt-size-edit{flex:1;justify-content:flex-end}#opPickerOverlay .kt-size-lbl{margin-right:auto}}
+.kt-size-custom{border-color:var(--tac-color);color:var(--text)}
+
+/* ---- Kill team header chips (archetypes + operatives) ---- */
+.op-block-header.kt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.kt-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;min-width:0;margin-left:auto}
+.kt-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--border-soft);border-radius:999px;font-size:11px;line-height:1.45;font-weight:500;color:var(--text);white-space:nowrap;text-transform:none;letter-spacing:normal;background:transparent}
+.kt-dot{width:7px;height:7px;border-radius:50%;background:var(--dot);flex:0 0 auto}
+.kt-dots{display:inline-flex;gap:2px}
+.kt-size{gap:3px;color:var(--text-dim)}
+.kt-size-ico{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:380px){.kt-pill{padding:2px 6px;font-size:10.5px}}
+/* ---- Kill team rows in the picker: name | chips | caret; chips drop under the name on phones ---- */
+#opPickerOverlay .op-picker-entry.has-meta{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name meta caret";align-items:center;column-gap:10px;row-gap:6px}
+#opPickerOverlay .op-picker-entry.has-meta .op-picker-name{grid-area:name;min-width:0}
+#opPickerOverlay .op-picker-entry.has-meta .kt-meta{grid-area:meta;margin:0}
+#opPickerOverlay .op-picker-entry.has-meta .op-picker-caret{grid-area:caret}
+#opPickerOverlay .op-picker-entry .op-picker-name .op-picker-current{margin:0 0 0 8px;display:inline-block;vertical-align:1px}
+@media(max-width:560px){#opPickerOverlay .op-picker-entry.has-meta{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name caret" "meta meta"}#opPickerOverlay .op-picker-entry.has-meta .kt-meta{justify-content:flex-start}}
+#opPickerOverlay .op-picker-entry.has-meta.direct{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name meta"}
+@media(max-width:560px){#opPickerOverlay .op-picker-entry.has-meta.direct{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "meta"}}
+#opPickerOverlay .op-picker-item.is-current{border-color:var(--cat-line,var(--border));box-shadow:inset 0 0 0 1px var(--cat-line,var(--border))}
+#opPickerOverlay .op-picker-sub{margin:12px 0 6px 2px;font-size:.74rem;font-weight:600;letter-spacing:.03em;color:var(--text-dim)}
+#opPickerOverlay .kt-detail{border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:var(--panel-alt)}
+#opPickerOverlay .kt-detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;align-items:center}
+#opPickerOverlay .kt-detail dt{font-size:.8rem;color:var(--text-dim)}
+#opPickerOverlay .kt-detail dd{margin:0;color:var(--text);font-weight:600;min-width:0}
+#opPickerOverlay .kt-detail dd .kt-meta{justify-content:flex-start;margin:0}
+#opPickerOverlay .kt-detail-note{margin:10px 0 0;font-size:.82rem;color:var(--text-dim);line-height:1.45}
+
+/* Cards inside the picker fill the row instead of stopping at the page width (--maxw) */
+#opPickerOverlay .op-picker-detail .critop-panel{width:100%;max-width:none;box-sizing:border-box}
+#opPickerOverlay .op-picker-head-actions{display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+:root:root:root #opPickerOverlay .op-picker-filter{padding:8px 12px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:9px;font:inherit;cursor:pointer;white-space:nowrap;box-shadow:none;text-transform:none;letter-spacing:normal}
+:root:root:root #opPickerOverlay .op-picker-filter:hover{background:var(--panel-alt)!important}
+#opPickerOverlay .op-picker-filter[hidden]{display:none!important}
+#opPickerOverlay .op-picker-filter:focus-visible{outline:3px solid var(--tac-color);outline-offset:2px}
+#opPickerOverlay .op-picker-item.unavailable .op-picker-entry>span:first-child{opacity:.75}
+#opPickerOverlay .op-picker-unavail{margin-left:auto;margin-right:8px;font-size:.72rem;font-weight:500;color:var(--text-dim)}
+#opPickerOverlay .op-picker-note{text-align:center;font-size:.82rem;color:var(--text-dim);margin:12px 0 3px}
+#opPickerOverlay .op-picker-empty{padding:24px 6px;text-align:center;color:var(--text-dim)}
+@media(max-width:430px){#opPickerOverlay .op-picker-head{flex-wrap:wrap}#opPickerOverlay .op-picker-head>div:first-child{flex:1 1 100%}#opPickerOverlay .op-picker-head-actions{width:100%}#opPickerOverlay .op-picker-head-actions button{flex:1}}
+
+/* Contrast: the picker computes a readable text shade of each archetype colour for the
+   active theme (--cat-text, at least 4.5:1) and a visible stripe shade (--cat-line, 3:1). */
+#opPickerOverlay .op-picker-category{color:var(--cat-text,var(--text));border-left-color:var(--cat-line,var(--cat-color))}
+#opPickerOverlay .op-picker-item{border-left-color:var(--cat-line,var(--cat-color))}
+:root:root:root #opPickerOverlay .op-picker-entry{color:var(--cat-text,var(--text))!important;background:transparent!important;box-shadow:none!important;text-transform:none!important;letter-spacing:normal!important;transform:none!important;min-height:0}
+:root:root:root #opPickerOverlay .op-picker-entry:hover{background:color-mix(in srgb,var(--cat-line,var(--border)) 10%,transparent)!important}
+:root:root:root #opPickerOverlay .op-picker-entry[aria-expanded="true"]{background:color-mix(in srgb,var(--cat-line,var(--border)) 7%,transparent)!important}
+#opPickerOverlay .op-picker-current{border-color:var(--cat-text,var(--text));color:var(--cat-text,var(--text))}
+:root:root:root #opPickerOverlay .op-picker-confirm{background:var(--cat-text,var(--text))!important;border-color:var(--cat-text,var(--text))!important;color:var(--bg)!important;box-shadow:none!important}
+:root:root:root #opPickerOverlay .op-picker-confirm:hover{filter:brightness(1.08)}
+#opPickerOverlay .op-picker-hint{color:var(--text-dim)}
+:root:root:root #opPickerOverlay .op-picker-detail .critop-header .name{color:var(--cat-text,var(--text))!important}
+:root:root:root #opPickerOverlay .op-picker-detail .critop-header .tag{color:var(--cat-text,var(--text))!important;border-color:var(--cat-line,var(--border))!important}
+:root:root:root #opPickerOverlay .op-picker-detail .critop-header{border-top-color:var(--cat-line,var(--cat-color))!important}
+:root:root:root #opPickerOverlay .op-picker-close:hover{background:var(--panel-alt)!important;color:var(--text)!important}
+
+.op-picker-ghost{position:fixed;z-index:1;pointer-events:none;box-sizing:border-box;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.35);will-change:left,top,width,height}
+.op-picker-shell{width:min(940px,100%);height:min(92dvh,940px);display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.op-picker-head{flex:0 0 auto;padding:16px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border-soft)}
+.op-picker-head h2{margin:0 0 4px;font-size:1.2rem;line-height:1.3}
+.op-picker-head p{margin:0;font-size:.85rem;color:var(--text-dim)}
+.op-picker-close{flex:0 0 auto;padding:8px 12px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:9px;font:inherit;cursor:pointer}
+.op-picker-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 24px}
+.op-picker-category,.op-picker-item{--cat-color:var(--tac-color)}
+[data-cat="INFILTRATION"].op-picker-category,[data-cat="INFILTRATION"].op-picker-item{--cat-color:var(--infil-border)}
+[data-cat="SEEK & DESTROY"].op-picker-category,[data-cat="SEEK & DESTROY"].op-picker-item{--cat-color:var(--red)}
+[data-cat="RECON"].op-picker-category,[data-cat="RECON"].op-picker-item{--cat-color:var(--crit-color)}
+[data-cat="SECURITY"].op-picker-category,[data-cat="SECURITY"].op-picker-item{--cat-color:var(--tac-color)}
+[data-cat="CRIT"].op-picker-category,[data-cat="CRIT"].op-picker-item{--cat-color:var(--orange,var(--crit-color))}
+.op-picker-category{margin:16px 0 8px;padding:4px 10px;border-left:4px solid var(--cat-color);color:var(--cat-color);font-size:.8rem;letter-spacing:.05em;font-weight:700}
+.op-picker-item{margin:0 0 9px;border:1px solid var(--border-soft);border-left:4px solid var(--cat-color);border-radius:10px;overflow:hidden;background:var(--bg)}
+.op-picker-entry{width:100%;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:transparent;color:var(--cat-color);font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.op-picker-entry .op-picker-caret{flex:0 0 auto;width:10px;height:5px;font-size:0;background:conic-gradient(from -45deg at 50% 100%,var(--text-dim) 90deg,transparent 0);transition:transform .2s}
+.op-picker-entry[aria-expanded="true"]{border-bottom:1px solid var(--border-soft)}
+.op-picker-entry[aria-expanded="true"] .op-picker-caret{transform:rotate(180deg)}
+.op-picker-current{margin-left:auto;margin-right:8px;padding:2px 8px;border:1px solid var(--cat-color);border-radius:20px;font-size:.7rem;font-weight:600}
+.op-picker-detail{padding:10px;cursor:pointer}
+.op-picker-detail[hidden]{display:none!important}
+.op-picker-detail .critop-panel{margin:0;cursor:pointer}
+.op-picker-detail .critop-header .chevron{display:none}
+.op-picker-crit .critop-header{border-top:3px solid var(--cat-color)}
+.op-picker-crit .critop-header .name{color:var(--cat-color)}
+.op-picker-crit .critop-header .tag{border-color:var(--cat-color);color:var(--cat-color)}
+.op-picker-hint{text-align:center;font-size:.75rem;color:var(--text-faint,var(--text-dim));margin:10px 0 0}
+.op-picker-confirm{display:block;margin:12px auto 3px;padding:12px 26px;background:var(--cat-color);color:var(--bg);border:1px solid var(--cat-color);border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+.op-picker-close:focus-visible,.op-picker-entry:focus-visible,.op-picker-confirm:focus-visible{outline:3px solid var(--tac-color);outline-offset:2px}
+@media(max-width:600px){#opPickerOverlay{padding:5px}.op-picker-shell{height:96dvh;border-radius:12px}.op-picker-head{padding:12px}.op-picker-list{padding:4px 10px 20px}.op-picker-detail{padding:6px}}
+@media(prefers-reduced-motion:reduce){.op-picker-entry .op-picker-caret{transition:none}}
+</style>
+<div id="opPickerOverlay"><section class="op-picker-shell" role="dialog" aria-modal="true" aria-labelledby="opPickerTitle"><header class="op-picker-head"><div><h2 id="opPickerTitle">Choose</h2><p id="opPickerSubtitle"></p></div><div class="op-picker-head-actions"><div class="op-picker-extra" id="opPickerExtra"></div><button type="button" class="op-picker-filter" id="opPickerFilter" aria-pressed="false" hidden>See all cards</button><button type="button" class="op-picker-close">Close</button></div></header><div class="op-picker-list" id="opPickerList"></div></section></div>
+<script id="op-picker-js">(function(){
+const overlay=document.getElementById('opPickerOverlay'),list=document.getElementById('opPickerList');let opener=null;
+const shell=overlay.querySelector('.op-picker-shell');let busy=null;
+const reduceMotion=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* the visible dropdown box under the invisible trigger */
+function boxOf(el){const t=el&&el.isConnected?(el.closest('.op-picker-wrap')||el):null;if(!t)return null;const r=t.getBoundingClientRect();if(!r.width||!r.height)return null;const box=t.querySelector('select')||t,cs=getComputedStyle(box);return {r,rad:cs.borderTopLeftRadius,bg:cs.backgroundColor}}
+function shellBox(){const r=shell.getBoundingClientRect(),cs=getComputedStyle(shell);return {r,rad:cs.borderTopLeftRadius,bg:cs.backgroundColor}}
+/* "Expand" effect: a plain panel grows from the dropdown box into the window (or shrinks back) */
+function morph(from,to,opening,done){
+ const g=document.createElement('div');g.className='op-picker-ghost';overlay.append(g);
+ const f=x=>({left:x.r.left+'px',top:x.r.top+'px',width:x.r.width+'px',height:x.r.height+'px',borderRadius:x.rad,backgroundColor:x.bg});
+ const dur=opening?360:280,ease=opening?'cubic-bezier(.2,.85,.25,1)':'cubic-bezier(.45,0,.25,1)';
+ const a=g.animate([f(from),f(to)],{duration:dur,easing:ease,fill:'forwards'});
+ const dim=overlay.animate([{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:'rgba(0,0,0,.72)'}],{duration:dur,easing:'ease-out',direction:opening?'normal':'reverse',fill:'forwards'});
+ let ended=false;const end=()=>{if(ended)return;ended=true;busy=null;g.remove();dim.cancel();done()};
+ busy={finish:()=>{try{a.finish()}catch(e){}end()}};a.onfinish=end;a.oncancel=end}
+function finishClose(cb){const done=activeCfg;activeCfg=null;overlay.classList.remove('open');shell.style.visibility='';document.body.style.overflow='';list.replaceChildren();const o=opener;opener=null;if(typeof cb==='function')cb();else if(o&&o.isConnected)o.focus();if(done&&typeof done.afterClose==='function')done.afterClose()}
+function close(cb){if(!overlay.classList.contains('open'))return;if(busy)busy.finish();const to=boxOf(opener);
+ if(reduceMotion()||!to||!shell.animate){finishClose(cb);return}
+ const from=shellBox();shell.style.visibility='hidden';morph(from,to,false,()=>finishClose(cb))}
+function critCardHTML(key){const d=CRIT_OPS[key];if(!d)return '';const cols=buildCritOpColumns(d.blocks||[]);return '<div class="critop-panel visible op-picker-crit" data-state="open"><div class="critop-header"><span class="tag">Crit Op</span><span class="name">'+escapeHtml(d.section)+'</span></div><div class="critop-body">'+cols.map(c=>'<div class="critop-col">'+(c.title?'<div class="critop-col-title">'+escapeHtml(c.title)+'</div>':'')+c.items.map(renderCritOpBlock).join('')+'</div>').join('')+'</div></div>'}
+window.critCardHTML=critCardHTML;
+/* ---- readable archetype colours for the active theme ---- */
+const CAT_SRC={'imperium':'var(--cat-imperium, #5C8DFF)','chaos':'var(--cat-chaos, #d9634f)','xenos':'var(--cat-xenos, #A35CFF)','INFILTRATION':'#85878b','SEEK & DESTROY':'var(--red)','RECON':'var(--crit-color)','SECURITY':'var(--tac-color)','CRIT':'var(--orange)'};
+function rgbOf(v,prop){const pr=document.createElement('span');pr.style.cssText='position:absolute;visibility:hidden;pointer-events:none';overlay.append(pr);pr.style.color=v;const m=(getComputedStyle(pr).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);pr.remove();return m}
+function lum(c){return c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}
+function contrast(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function mixc(a,b,p){return a.map((v,i)=>Math.round(v*p+b[i]*(1-p)))}
+function shade(acc,txt,grounds,min){for(let p=1;p>=0;p-=.05){const c=mixc(acc,txt,p);if(grounds.every(g=>contrast(c,g)>=min))return c}return txt}
+function themeColours(){const txt=rgbOf('var(--text)'),grounds=[rgbOf('var(--bg)'),rgbOf('var(--panel-alt)')],out={};
+ Object.keys(CAT_SRC).forEach(k=>{const a=rgbOf(CAT_SRC[k]);out[k]={text:'rgb('+shade(a,txt,grounds,4.5).join(',')+')',line:'rgb('+shade(a,txt,[grounds[0]],3).join(',')+')'}});return out}
+function paintCat(el,cols){const c=cols[el.dataset.cat];if(!c)return;el.style.setProperty('--cat-text',c.text);el.style.setProperty('--cat-line',c.line)}
+const filterBtn=document.getElementById('opPickerFilter');let activeCfg=null;
+/* Builds the list. cfg.groups(showAll) returns the groups; items with available:false are shown without a Select button. */
+function buildList(cfg){list.replaceChildren();let currentEntry=null;const groups=cfg.groups(cfg.showAll);
+ if(!groups.some(g=>g.items.length)){const e=document.createElement('p');e.className='op-picker-empty';e.textContent='No cards to show.';list.append(e)}
+ groups.forEach(g=>{if(!g.items.length)return;const h=document.createElement('h3');h.className='op-picker-category';h.dataset.cat=g.cat;h.textContent=g.label;list.append(h);
+  let lastSub=null;g.items.forEach(it=>{if(it.sub&&it.sub!==lastSub){const sh=document.createElement('div');sh.className='op-picker-sub';sh.textContent=it.sub;list.append(sh);lastSub=it.sub}const ok=it.available!==false;const item=document.createElement('div');item.className='op-picker-item'+(ok?'':' unavailable');item.dataset.cat=g.cat;const btn=document.createElement('button');btn.type='button';btn.className='op-picker-entry'+(it.meta?' has-meta':'');btn.setAttribute('aria-expanded','false');btn.innerHTML=it.meta?'<span class="op-picker-name">'+escapeHtml(it.name)+(it.current?'<span class="op-picker-current">Current</span>':'')+'</span>'+it.meta+(cfg.directSelect?'':'<span class="op-picker-caret" aria-hidden="true">&#9662;</span>'):'<span class="op-picker-name">'+escapeHtml(it.name)+'</span>'+(it.current?'<span class="op-picker-current">Current</span>':'')+(ok?'':'<span class="op-picker-unavail">Not in team</span>')+'<span class="op-picker-caret" aria-hidden="true">&#9662;</span>';const detail=document.createElement('div');detail.className='op-picker-detail';detail.hidden=true;
+   const collapse=()=>{detail.hidden=true;detail.replaceChildren();btn.setAttribute('aria-expanded','false')};
+   if(cfg.directSelect){btn.removeAttribute('aria-expanded');btn.classList.add('direct');if(it.current)btn.setAttribute('aria-current','true');btn.addEventListener('click',()=>close(()=>cfg.onSelect(it.key)))}else btn.addEventListener('click',()=>{const wasOpen=!detail.hidden;list.querySelectorAll('.op-picker-detail:not([hidden])').forEach(d=>{d.hidden=true;d.replaceChildren()});list.querySelectorAll('.op-picker-entry').forEach(b=>b.setAttribute('aria-expanded','false'));if(wasOpen)return;
+    detail.innerHTML=it.render()+'<p class="op-picker-hint">Tap the card to close it</p>'+(ok?'<button type="button" class="op-picker-confirm">'+escapeHtml(cfg.selectLabel)+'</button>':'<p class="op-picker-note">'+escapeHtml(it.unavailableNote||'Not available to this team')+'</p>');detail.hidden=false;btn.setAttribute('aria-expanded','true');
+    const c=detail.querySelector('.op-picker-confirm');if(c)c.addEventListener('click',e=>{e.stopPropagation();close(()=>cfg.onSelect(it.key))});btn.scrollIntoView({block:'nearest'})});
+   detail.addEventListener('click',e=>{if(e.target.closest('.op-picker-confirm'))return;collapse();btn.focus()});
+   if(it.current&&!cfg.directSelect)currentEntry=btn;if(it.current&&cfg.directSelect)item.classList.add('is-current');item.append(btn,detail);list.append(item)})});
+ const cols=themeColours();list.querySelectorAll('[data-cat]').forEach(el=>paintCat(el,cols));
+ document.getElementById('opPickerSubtitle').textContent=typeof cfg.subtitle==='function'?cfg.subtitle(cfg.showAll):cfg.subtitle;
+ filterBtn.hidden=!cfg.canFilter;filterBtn.textContent=cfg.showAll?'See team cards':'See all cards';filterBtn.setAttribute('aria-pressed',String(!!cfg.showAll));
+ return currentEntry}
+filterBtn.addEventListener('click',()=>{if(!activeCfg||!activeCfg.canFilter)return;activeCfg.showAll=!activeCfg.showAll;const cur=buildList(activeCfg);list.scrollTop=0;if(cur)cur.click();filterBtn.focus()});
+function openPicker(cfg){if(busy)busy.finish();opener=cfg.opener;activeCfg=cfg;{const x=document.getElementById('opPickerExtra');x.replaceChildren();x.hidden=!cfg.extra;if(cfg.extra)cfg.extra(x)}document.getElementById('opPickerTitle').textContent=cfg.title;
+ overlay.classList.add('open');const currentEntry=buildList(cfg);document.body.style.overflow='hidden';list.scrollTop=0;if(currentEntry)currentEntry.click();
+ const ready=()=>{shell.style.visibility='';overlay.querySelector('.op-picker-close').focus({preventScroll:true})};
+ const from=boxOf(opener);if(reduceMotion()||!from||!shell.animate){ready();return}
+ shell.style.visibility='hidden';const to=shellBox();
+ morph(from,to,true,()=>{ready();shell.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'})})}
+/* Tac Ops */
+document.addEventListener('click',e=>{const b=e.target.closest('.tac-picker-trigger');if(!b)return;const id=Number(b.dataset.player),p=players.find(x=>x.id===id);if(!p)return;const cats=playerTacCats(p),names=playerTeamNames(p),team=listJoin(names);
+ openPicker({opener:b,title:'Choose a Tac Op',selectLabel:'Select Tac Op',canFilter:!!cats,showAll:false,
+  subtitle:all=>!cats?'No kill team chosen yet, so every Tac Op is available.':all?'Showing all Tac Ops. Only '+team+' archetypes can be selected.':'Showing Tac Ops for '+team+'.',
+  groups:all=>TAC_BROWSER_CATEGORIES.filter(c=>all||!cats||cats.has(c)).map(cat=>({cat,label:cat,items:TAC_OP_CARDS_DATA.map((card,idx)=>({card,idx})).filter(x=>x.card.category===cat).map(({card,idx})=>({key:idx,name:tacOpDisplayName(card),available:!cats||cats.has(cat),unavailableNote:'Not available to '+team,render:()=>renderTacOpBlock(card,false,null)}))})),
+  onSelect:idx=>{const sel=document.querySelector('#tableWrap .tac-op-select[data-player="'+id+'"]');if(!sel)return;sel.value=String(idx);if(sel.value===String(idx))sel.dispatchEvent(new Event('change',{bubbles:true}))}})});
+/* Kill teams */
+function ktDetailHTML(t){const arch=Array.isArray(t.archetypes)?t.archetypes:[],any=t.archetypeRule==='any'||arch.length>=4,n=MAX_OPERATIVES[t.id];
+ return '<div class="kt-detail"><dl><dt>Allegiance</dt><dd>'+escapeHtml(t.catName)+'</dd><dt>Faction</dt><dd>'+escapeHtml(t.faction)+'</dd>'+(n!=null?'<dt>Operatives</dt><dd>'+n+'</dd>':'')+'<dt>Archetypes</dt><dd>'+ktMetaHTML(t.id).replace(/<span class="kt-pill kt-size"[\s\S]*?<\/span><\/span>$/,'</span>')+'</dd></dl><p class="kt-detail-note">'+(any?'This team can choose Tac Ops from any archetype.':'Tac Ops available: '+escapeHtml(listJoin(arch.map(ktTitle)))+'.')+'</p></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('.kt-picker-trigger');if(!b||b.disabled)return;const id=Number(b.dataset.player),slot=b.dataset.slot||'',p=players.find(x=>x.id===id);if(!p)return;const cur=slot==='2'?p.killTeam2:p.killTeam;
+ /* One-off team size for this game: shown for single-team play, applied when the window closes. Team defaults are never changed. */
+ const sz={on:!twoVTwo,edited:false,val:Number(p.teamSize)||MAX_OPERATIVES[cur]||null};
+ const extra=sz.on?(box=>{box.innerHTML='<div class="kt-size-edit" role="group" aria-label="Team size for this game"><span class="kt-size-lbl">Team size<small>This game only</small></span><button type="button" class="kt-size-step" data-d="-1" aria-label="Decrease team size">&minus;</button><output class="kt-size-val" aria-live="polite"></output><button type="button" class="kt-size-step" data-d="1" aria-label="Increase team size">+</button></div>';
+   const out=box.querySelector('.kt-size-val'),dec=box.querySelector('[data-d="-1"]'),inc=box.querySelector('[data-d="1"]');
+   const paint=()=>{out.textContent=sz.val||'\u2013';dec.disabled=!!sz.val&&sz.val<=TEAM_SIZE_MIN;inc.disabled=!!sz.val&&sz.val>=TEAM_SIZE_MAX;box.querySelector('.kt-size-edit').classList.toggle('edited',sz.edited)};
+   box.querySelectorAll('.kt-size-step').forEach(bt=>bt.addEventListener('click',()=>{const base=sz.val||MAX_OPERATIVES[cur]||10;sz.val=Math.min(TEAM_SIZE_MAX,Math.max(TEAM_SIZE_MIN,base+Number(bt.dataset.d)));sz.edited=true;paint()}));paint()}):null;
+ const applySize=()=>{if(!sz.on||!sz.edited||!sz.val||anyVPScored())return;const pl=players.find(x=>x.id===id);if(!pl)return;pl.teamSize=String(sz.val);players.forEach(q=>enforceOpCap(q,'kill'));renderTable();if(typeof saveState==='function')saveState()};
+ openPicker({opener:b,title:slot?'Choose Player '+slot+"'s kill team":'Choose a kill team',subtitle:sz.on?'Tap a team to select it. Adjust the team size for this game if needed.':'Tap a team to select it.',selectLabel:'Select kill team',canFilter:false,directSelect:true,extra,afterClose:applySize,
+  
+  groups:()=>KILL_TEAMS_DATA.map(cat=>({cat:cat.key,label:cat.name.toUpperCase(),items:cat.factions.slice().sort((a,b)=>a.name.localeCompare(b.name)).flatMap(fac=>fac.teams.slice().sort((a,b)=>a.localeCompare(b)).map(name=>{const t=KILL_TEAMS_FLAT.find(x=>x.catKey===cat.key&&x.name===name);return t?{key:t.id,name:t.name,sub:fac.name,current:t.id===cur,meta:ktMetaHTML(t.id),render:()=>ktDetailHTML(t)}:null}).filter(Boolean))})),
+  onSelect:tid=>{const sel=document.querySelector('#tableWrap .kill-team-select[data-player="'+id+'"]'+(slot?'[data-slot="'+slot+'"]':':not([data-slot])'));if(!sel)return;sel.value=tid;if(sel.value===tid)sel.dispatchEvent(new Event('change',{bubbles:true}))}})});
+/* Crit Ops */
+const critSel=document.getElementById('critOpSelect'),critBtn=document.getElementById('critPickerTrigger');let lastSync='';
+function syncCrit(){if(!critSel||!critBtn)return;const o=critSel.selectedIndex>0?critSel.options[critSel.selectedIndex]:null,txt=o?o.textContent:'Choose a Crit Op';if(txt!==lastSync){critBtn.setAttribute('aria-label','Crit Op: '+txt);lastSync=txt}critBtn.disabled=critSel.disabled}
+window.syncCritPicker=syncCrit;
+if(critSel&&critBtn){new MutationObserver(syncCrit).observe(critSel,{attributes:true,childList:true,subtree:true});
+ ['renderCritOpPanel','cancelCritOpSpin','paintApprovedOpsUI'].forEach(n=>{const f=window[n];if(typeof f==='function')window[n]=function(){const r=f.apply(this,arguments);syncCrit();return r}});
+ setInterval(syncCrit,400);syncCrit();
+ critBtn.addEventListener('click',()=>{const cur=critSel.value;openPicker({opener:critBtn,title:'Choose a Crit Op',subtitle:'Crit Ops are shared by both players. Tap one to read it.',selectLabel:'Select Crit Op',canFilter:false,groups:()=>[{cat:'CRIT',label:'CRIT OPS',items:Object.keys(CRIT_OPS).map(k=>({key:k,name:CRIT_OPS[k].section,current:k===cur,render:()=>critCardHTML(k)}))}],onSelect:k=>{critSel.value=k;if(critSel.value===k)critSel.dispatchEvent(new Event('change',{bubbles:true}));syncCrit()}})})}
+overlay.querySelector('.op-picker-close').addEventListener('click',()=>close());overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+document.addEventListener('keydown',e=>{if(!overlay.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const bs=[...overlay.querySelectorAll('button')].filter(b=>b.getClientRects().length);if(!bs.length)return;const f=bs[0],l=bs[bs.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
+})();</script>
+<style id="card-editor-css">
+.card-edit-entry{font:inherit;font-size:.8rem;color:var(--text-dim);background:transparent;border:1px solid var(--border-soft);border-radius:8px;padding:5px 12px;cursor:pointer}
+.card-edit-entry:hover{color:var(--text);border-color:var(--border)}
+#cardEditOverlay{display:none;position:fixed;inset:0;z-index:110000;padding:10px;background:rgba(0,0,0,.76);box-sizing:border-box;align-items:center;justify-content:center}
+#cardEditOverlay.open{display:flex}
+#cardEditOverlay *{box-sizing:border-box}
+#cardEditOverlay button,#cardEditOverlay select,#cardEditOverlay input,#cardEditOverlay textarea{font:inherit}
+#cardEditOverlay button{cursor:pointer}
+.card-edit-shell{width:min(1180px,100%);height:min(calc(100dvh - 20px),1000px);display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:15px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card-edit-head{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 14px;padding:15px 20px;border-bottom:1px solid var(--border-soft)}
+.card-edit-head>div:first-child{flex:1 1 260px;min-width:0}
+.card-edit-head h2{margin:0;font-size:1.15rem}
+.card-edit-head p{margin:3px 0 0;color:var(--text-dim);font-size:.8rem;line-height:1.4}
+.card-edit-actions{display:flex;gap:8px;flex-wrap:wrap}
+.card-edit-btn{min-height:38px;padding:8px 13px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;white-space:nowrap}
+.card-edit-btn:disabled{opacity:.45;cursor:not-allowed}
+.card-edit-save{background:var(--tac-color);border-color:var(--tac-color);color:var(--bg);font-weight:700}
+.card-edit-tools{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 20px;border-bottom:1px solid var(--border-soft)}
+.card-edit-tools label{display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--text-dim);min-width:0}
+.card-edit-tools label.grow{flex:1 1 220px}
+.card-edit-tools select{min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+.card-edit-tools label.grow select{flex:1;max-width:380px}
+.card-edit-backups{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+.card-edit-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card-edit-main.preview-collapsed{grid-template-columns:minmax(0,1fr) 190px}
+.card-edit-pane{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 20px}
+.card-edit-fields{border-right:1px solid var(--border-soft)}
+.card-edit-pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border-soft)}
+.card-edit-pane-head h3{margin:0;font-size:.88rem;color:var(--text-dim)}
+.card-edit-mini{min-height:30px;padding:5px 10px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:7px;font-size:.78rem!important;line-height:1.2}
+.card-edit-mini.danger{color:var(--red)}
+.card-edit-main.preview-collapsed #cardEditPreview{display:none}
+.card-edit-main.preview-collapsed .card-edit-pane-head.preview{margin:0;border:0;padding:0}
+.card-edit-group{border:1px solid var(--border-soft);border-radius:11px;padding:13px;margin:0 0 11px;min-width:0}
+.card-edit-group .card-edit-group{margin:9px 0 0;padding:11px}
+.card-edit-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:.8rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+.card-edit-group-tools{display:flex;gap:5px;flex-wrap:wrap;text-transform:none;letter-spacing:0;font-weight:400}
+.card-edit-field{display:block;margin:0 0 11px;min-width:0}
+.card-edit-field:last-child{margin-bottom:0}
+.card-edit-field>span{display:block;margin:0 0 5px;font-size:.78rem;color:var(--text-dim)}
+.card-edit-field input,.card-edit-field textarea,.card-edit-field select{width:100%;max-width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);line-height:1.45;font-size:.9rem}
+.card-edit-field textarea{min-height:76px;resize:vertical}
+.card-edit-add{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.card-edit-add span{font-size:.75rem;color:var(--text-dim)}
+#cardEditPreview .critop-panel{display:block;margin:0;max-width:100%}
+#cardEditPreview .critop-header .chevron{display:none}
+.card-edit-crit-preview .critop-header{border-top:3px solid var(--crit-color)}
+.card-edit-status{flex:0 0 auto;padding:9px 20px;border-top:1px solid var(--border-soft);font-size:.8rem;color:var(--text-dim);line-height:1.4}
+.card-edit-status.dirty{color:var(--orange,var(--text))}
+#cardEditOverlay button:focus-visible,#cardEditOverlay input:focus-visible,#cardEditOverlay textarea:focus-visible,#cardEditOverlay select:focus-visible{outline:2px solid var(--tac-color);outline-offset:2px}
+@media(max-width:780px){#cardEditOverlay{padding:4px}.card-edit-shell{height:calc(100dvh - 8px);border-radius:11px}.card-edit-head,.card-edit-tools{padding:10px 12px}.card-edit-main,.card-edit-main.preview-collapsed{display:flex;flex-direction:column}.card-edit-fields{flex:1 1 58%;border-right:0;border-bottom:1px solid var(--border-soft)}.card-edit-preview{flex:1 1 42%}.card-edit-main.preview-collapsed .card-edit-fields{flex:1 1 auto}.card-edit-main.preview-collapsed .card-edit-preview{flex:0 0 auto}.card-edit-pane{padding:12px}.card-edit-backups{margin-left:0}.card-edit-status{padding:8px 12px}}
+@media(max-width:440px){.card-edit-actions{width:100%}.card-edit-actions .card-edit-btn{flex:1}.card-edit-tools label{flex:1 1 100%}.card-edit-tools label select,.card-edit-tools label.grow select{flex:1;max-width:none}.card-edit-backups{width:100%}.card-edit-backups select{flex:1}}
+</style>
+<div id="cardEditOverlay"><section class="card-edit-shell" role="dialog" aria-modal="true" aria-labelledby="cardEditTitle">
+<header class="card-edit-head"><div><h2 id="cardEditTitle">Edit cards</h2><p id="cardEditSub">Nothing changes until you save. A backup is taken first.</p></div><div class="card-edit-actions"><button type="button" class="card-edit-btn card-edit-save" id="cardEditSave" disabled>Save changes</button><button type="button" class="card-edit-btn" id="cardEditClose">Close</button></div></header>
+<div class="card-edit-tools"><label>Type <select id="cardEditType"><option value="tac">Tac Ops</option><option value="crit">Crit Ops</option></select></label><label class="grow">Card <select id="cardEditCard"></select></label><div class="card-edit-backups"><select id="cardEditBackupSel" aria-label="Backups"></select><button type="button" class="card-edit-mini" id="cardEditRestore">Revert to backup</button><button type="button" class="card-edit-mini" id="cardEditOriginal">Restore originals</button></div></div>
+<div class="card-edit-main" id="cardEditMain"><div class="card-edit-pane card-edit-fields"><div class="card-edit-pane-head"><h3>Card content</h3></div><div id="cardEditFields"></div></div><div class="card-edit-pane card-edit-preview"><div class="card-edit-pane-head preview"><h3>Live card preview</h3><button type="button" class="card-edit-mini" id="cardEditPreviewToggle" aria-expanded="true" aria-controls="cardEditPreview">Collapse &#9652;</button></div><div id="cardEditPreview"></div></div></div>
+<div class="card-edit-status" id="cardEditStatus" aria-live="polite"></div></section></div>
+<script id="card-editor-js">(function(){
+const $=id=>document.getElementById(id),overlay=$('cardEditOverlay'),typeSel=$('cardEditType'),pick=$('cardEditCard'),fields=$('cardEditFields'),preview=$('cardEditPreview'),statusEl=$('cardEditStatus'),saveBtn=$('cardEditSave'),bSel=$('cardEditBackupSel');
+const MAX_BACKUPS=3,clone=x=>JSON.parse(JSON.stringify(x)),editKey=v=>'ktCompanion.cardEdits.'+v,backupKey=v=>'ktCompanion.cardBackups.'+v;
+const pristine={};let working=null,dirty=false,ver=null;
+const verName=v=>v==='2025'?'2026':'2024';
+function snapshot(){return {tac:clone(TAC_OP_CARDS_DATA),crit:clone(CRIT_OPS)}}
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function apply(d){if(!d||!Array.isArray(d.tac)||!d.crit||typeof d.crit!=='object')return false;if(d.tac.length!==TAC_OP_CARDS_DATA.length)return false;TAC_OP_CARDS_DATA.splice(0,TAC_OP_CARDS_DATA.length,...clone(d.tac));Object.keys(CRIT_OPS).forEach(k=>delete CRIT_OPS[k]);Object.assign(CRIT_OPS,clone(d.crit));return true}
+window.applyCardEdits=function(v){if(!pristine[v])pristine[v]=snapshot();const d=read(editKey(v));if(d)apply(d)};
+function backups(){const b=read(backupKey(ver));return Array.isArray(b)?b:[]}
+function pushBackup(data,note){const list=backups();list.unshift({at:new Date().toISOString(),note,data});write(backupKey(ver),list.slice(0,MAX_BACKUPS))}
+function fmt(iso){try{return new Date(iso).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}}
+function paintBackups(){const list=backups();bSel.replaceChildren();if(!list.length){const o=document.createElement('option');o.textContent='No backups yet';bSel.append(o)}list.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Backup: '+fmt(b.at)+(b.note?' ('+b.note+')':'');bSel.append(o)});bSel.disabled=!list.length;$('cardEditRestore').disabled=!list.length}
+function refreshApp(){try{paintApprovedOpsUI()}catch(e){}try{if(typeof renderTable==='function')renderTable()}catch(e){}try{const s=$('critOpSelect');if(s&&s.value)renderCritOpPanel(s.value)}catch(e){}try{if($('tacBrowserView')&&$('tacBrowserView').style.display==='flex')renderTacOpBrowser()}catch(e){}if(window.syncCritPicker)window.syncCritPicker()}
+function setDirty(v){dirty=v;saveBtn.disabled=!v;statusEl.classList.toggle('dirty',v);statusEl.textContent=v?'Unsaved changes':'Editing '+verName(ver)+' Approved Ops. Saved edits are kept in this browser.'}
+/* field helpers */
+const LABELS={opname:'Tac Op name',section:'Crit Op name',category:'Archetype',text:'Text',name:'Name',ap:'AP cost',title:'Title',items:'Points',bullets:'Bullets',blocks:'Card sections',extra:'Extra'};
+const label=k=>LABELS[k]||String(k).replace(/^./,c=>c.toUpperCase());
+const colours=new Set(),blockTemplates={};
+function scan(n){if(Array.isArray(n))return n.forEach(scan);if(n&&typeof n==='object'){if(typeof n.color==='string')colours.add(n.color);if(n.type&&!blockTemplates[n.type])blockTemplates[n.type]=blank(n);Object.values(n).forEach(scan)}}
+function blank(n){if(typeof n==='string')return '';if(Array.isArray(n))return n.length?[blank(n[0])]:[];if(n&&typeof n==='object'){const o={};Object.keys(n).forEach(k=>o[k]=(k==='type'||k==='color')?n[k]:blank(n[k]));return o}return n}
+function input(parent,obj,k,lab){const wrap=document.createElement('label');wrap.className='card-edit-field';const sp=document.createElement('span');sp.textContent=lab;let el;
+ if(k==='color'){el=document.createElement('select');[...colours].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;el.append(o)});el.value=obj[k]}
+ else if(k==='category'&&typeSel.value==='tac'){el=document.createElement('select');TAC_BROWSER_CATEGORIES.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;el.append(o)});el.value=obj[k]}
+ else{const long=String(obj[k]??'').length>60||k==='text';el=document.createElement(long?'textarea':'input');el.value=obj[k]??'';if(long)el.rows=Math.min(8,Math.max(2,Math.ceil(String(obj[k]||'').length/55)))}
+ el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{obj[k]=el.value;changed()});wrap.append(sp,el);parent.append(wrap)}
+function miniBtn(txt,fn,cls){const b=document.createElement('button');b.type='button';b.className='card-edit-mini'+(cls?' '+cls:'');b.textContent=txt;b.addEventListener('click',fn);return b}
+function drawObj(parent,obj,depth){Object.keys(obj).forEach(k=>{const v=obj[k];if(k==='type')return;if(typeof v==='string'||typeof v==='number')input(parent,obj,k,label(k));else if(Array.isArray(v))drawArr(parent,obj,k,depth);else if(v&&typeof v==='object'&&depth<6){const g=document.createElement('div');g.className='card-edit-group';const h=document.createElement('div');h.className='card-edit-group-head';h.textContent=label(k);g.append(h);drawObj(g,v,depth+1);parent.append(g)}})}
+function drawArr(parent,obj,k,depth){const arr=obj[k],g=document.createElement('div');g.className='card-edit-group';const h=document.createElement('div');h.className='card-edit-group-head';h.textContent=label(k);g.append(h);
+ arr.forEach((item,i)=>{const row=document.createElement('div');row.className='card-edit-group';const rh=document.createElement('div');rh.className='card-edit-group-head';const t=document.createElement('span');t.textContent=(item&&item.type?label(item.type):label(k).replace(/s$/,''))+' '+(i+1);const tools=document.createElement('div');tools.className='card-edit-group-tools';
+  tools.append(miniBtn('\u2191',()=>move(arr,i,-1)),miniBtn('\u2193',()=>move(arr,i,1)),miniBtn('Remove',()=>{arr.splice(i,1);changed();draw()},'danger'));rh.append(t,tools);row.append(rh);
+  if(typeof item==='string'||typeof item==='number')input(row,arr,i,'Text');else if(item&&typeof item==='object')drawObj(row,item,depth+1);g.append(row)});
+ const add=document.createElement('div');add.className='card-edit-add';
+ if(k==='blocks'){const sp=document.createElement('span');sp.textContent='Add section:';add.append(sp);Object.keys(blockTemplates).forEach(t=>add.append(miniBtn('+ '+label(t),()=>{arr.push(clone(blockTemplates[t]));changed();draw()})))}
+ else add.append(miniBtn('+ Add '+label(k).replace(/s$/,'').toLowerCase(),()=>{arr.push(arr.length?blank(arr[arr.length-1]):'');changed();draw()}));
+ g.append(add);parent.append(g)}
+function move(arr,i,d){const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];changed();draw()}
+function current(){return typeSel.value==='tac'?working.tac[Number(pick.value)]:working.crit[pick.value]}
+function changed(){setDirty(true);paintPreview()}
+function paintPreview(){const c=current();if(!c){preview.replaceChildren();return}try{if(typeSel.value==='tac')preview.innerHTML=renderTacOpBlock(c,false,null);else{const cols=buildCritOpColumns(c.blocks||[]);preview.innerHTML='<div class="critop-panel visible card-edit-crit-preview" data-state="open"><div class="critop-header"><span class="tag">Crit Op</span><span class="name">'+escapeHtml(c.section||'')+'</span></div><div class="critop-body">'+cols.map(col=>'<div class="critop-col">'+(col.title?'<div class="critop-col-title">'+escapeHtml(col.title)+'</div>':'')+col.items.map(renderCritOpBlock).join('')+'</div>').join('')+'</div></div>'}}catch(e){preview.textContent='Preview unavailable: '+e.message}}
+function draw(){const top=fields.parentElement.scrollTop;fields.replaceChildren();const c=current();if(c){const g=document.createElement('div');g.className='card-edit-group';drawObj(g,c,0);fields.append(g)}paintPreview();fields.parentElement.scrollTop=top}
+function fillPicker(keep){const prev=pick.value;pick.replaceChildren();if(typeSel.value==='tac')working.tac.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=tacOpDisplayName(c);pick.append(o)});else Object.keys(working.crit).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=working.crit[k].section||k;pick.append(o)});if(keep&&[...pick.options].some(o=>o.value===prev))pick.value=prev;fields.parentElement.scrollTop=0;draw()}
+function open(){ver=approvedOps;if(!pristine[ver])pristine[ver]=snapshot();working=snapshot();colours.clear();Object.keys(blockTemplates).forEach(k=>delete blockTemplates[k]);scan(working);scan(pristine[ver]);typeSel.value='tac';fillPicker(false);paintBackups();setDirty(false);overlay.classList.add('open');document.body.style.overflow='hidden';typeSel.focus()}
+function close(force){if(!force&&dirty&&!confirm('Discard unsaved card changes?'))return;overlay.classList.remove('open');document.body.style.overflow='';setDirty(false)}
+function commit(data,note){pushBackup(snapshot(),note);write(editKey(ver),data);apply(data);refreshApp()}
+$('cardEditOpen').addEventListener('click',()=>{const pop=$('settingsPopup');if(pop&&pop.classList.contains('open'))$('settingsBtn').click();open()});
+$('cardEditClose').addEventListener('click',()=>close(false));
+typeSel.addEventListener('change',()=>fillPicker(false));pick.addEventListener('change',()=>{fields.parentElement.scrollTop=0;draw()});
+saveBtn.addEventListener('click',()=>{if(!dirty)return;if(approvedOps!==ver){statusEl.textContent='Approved Ops changed while editing. Close and reopen the editor.';return}try{commit(working,'before save');working=snapshot();paintBackups();fillPicker(true);setDirty(false);statusEl.textContent='Saved. The previous cards were backed up at '+fmt(backups()[0].at)+'.'}catch(e){statusEl.textContent='Save failed: '+e.message}});
+$('cardEditRestore').addEventListener('click',()=>{const b=backups()[Number(bSel.value)];if(!b)return;if(dirty&&!confirm('You have unsaved changes. Discard them?'))return;if(!confirm('Revert all '+verName(ver)+' Tac Op and Crit Op cards to the backup from '+fmt(b.at)+'? Your current cards will be backed up first.'))return;try{const cur=snapshot();if(!b.data||!Array.isArray(b.data.tac)||!b.data.crit||b.data.tac.length!==cur.tac.length)throw new Error('backup does not match this card set');commit(b.data,'before revert');working=snapshot();paintBackups();fillPicker(true);setDirty(false);statusEl.textContent='Reverted to the backup from '+fmt(b.at)+'.'}catch(e){statusEl.textContent='Revert failed: '+e.message}});
+$('cardEditOriginal').addEventListener('click',()=>{if(!confirm('Restore the original '+verName(ver)+' cards? Your current cards will be backed up first.'))return;try{commit(pristine[ver],'before restoring originals');localStorage.removeItem(editKey(ver));working=snapshot();paintBackups();fillPicker(true);setDirty(false);statusEl.textContent='Original cards restored.'}catch(e){statusEl.textContent='Restore failed: '+e.message}});
+$('cardEditPreviewToggle').addEventListener('click',function(){const c=$('cardEditMain').classList.toggle('preview-collapsed');this.setAttribute('aria-expanded',String(!c));this.innerHTML=c?'Expand &#9662;':'Collapse &#9652;'});
+overlay.addEventListener('click',e=>{if(e.target===overlay)close(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open')){e.preventDefault();close(false)}});
+try{window.applyCardEdits(approvedOps);refreshApp()}catch(e){}
+})();</script>
+<style id="card-edit-entry-size">
+/* Low-key Edit button in Settings: overrides the app-wide 40-44px control height */
+:root:root:root:root #cardEditOpen.card-edit-entry{min-height:0!important;height:26px!important;padding:0 10px!important;font-size:.75rem!important;line-height:1!important;border-radius:7px!important;width:auto!important;min-width:0!important;flex:0 0 auto!important}
 </style>
 </body>
 </html>
