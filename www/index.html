@@ -158,6 +158,10 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{--safe-top:env(safe-area-inset-top,0px)}
+/* app only: 34px floor for Android WebViews that report 0 but draw under the status bar */
+:root.native-app{--safe-top:max(var(--safe-area-inset-top,env(safe-area-inset-top,0px)),34px)}</style>
+<script>if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.documentElement.classList.add('native-app')</script>
 <title>KT Companion</title>
 <meta name="theme-color" content="#eef1f4">
 <meta name="mobile-web-app-capable" content="yes">
@@ -936,7 +940,7 @@ button.primary:hover {
   /* clears the device status bar when wrapped as an APK:
        uses the safe-area inset when reported, with a fixed floor for
        WebViews that report 0 but still draw under the status bar */
-  top: max(env(safe-area-inset-top,0px),34px);
+  top: var(--safe-top);
   z-index: 100;
   width: 100%;
   max-width: var(--maxw);
@@ -2963,7 +2967,7 @@ select, input[type="number"] {
 
 .calc-summary {
   position: sticky;
-  top: max(env(safe-area-inset-top,0px),34px);
+  top: var(--safe-top);
   z-index: 5;
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -4555,7 +4559,7 @@ button.danger:not(:disabled):hover {
 }
 
 html {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: var(--safe-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   box-sizing: border-box;
 }
 
@@ -11043,7 +11047,7 @@ html[data-theme="light"][data-inquisition] {
 
 .iq-frame {
   position: absolute;
-  inset: calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));
+  inset: calc(10px + var(--safe-top)) 10px calc(10px + env(safe-area-inset-bottom,0px));
   opacity: 0;
   animation: iqFrame 2.4s ease-out both;
 }
@@ -12065,7 +12069,7 @@ html[data-theme="light"][data-votann] body::after {
   background: #05070a;
   display: none;
   flex-direction: column;
-  padding: max(env(safe-area-inset-top,0px),34px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  padding: var(--safe-top) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
 }
 
 .maps-zoom.open {
@@ -12247,7 +12251,7 @@ html[data-theme="light"][data-votann] body::after {
   color: var(--text);
   display: none;
   flex-direction: column;
-  padding: max(env(safe-area-inset-top,0px),34px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  padding: var(--safe-top) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
 }
 
 .maps-detail.open {
@@ -30034,7 +30038,7 @@ html[data-fx="reduced"] :is(#ktEmbers,#ktSpores,#ktMotes,#ktCandles,#ktScarabs,#
 #ktPop {
   position: fixed;
   left: calc(env(safe-area-inset-left,0px) + 8px);
-  top: calc(env(safe-area-inset-top,0px) + 8px);
+  top: calc(var(--safe-top) + 8px);
   z-index: 10030;
   display: flex;
   align-items: center;
@@ -36644,7 +36648,7 @@ details[open]::details-content {
   position: absolute; inset: 0; z-index: 3;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(26px, 4.6vh, 46px);
-  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  padding: max(24px, var(--safe-top)) 20px max(24px, env(safe-area-inset-bottom));
   margin-top: -2vh;
 }
 #ktIntro .kti-core {
@@ -37394,6 +37398,9 @@ html:root:root:root .tac-toggle-btn.active, html:root:root:root .tac-toggle-btn[
 .op-picker-confirm{display:block;margin:12px auto 3px;padding:12px 26px;background:var(--cat-color);color:var(--bg);border:1px solid var(--cat-color);border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
 .op-picker-close:focus-visible,.op-picker-entry:focus-visible,.op-picker-confirm:focus-visible{outline:3px solid var(--tac-color);outline-offset:2px}
 @media(max-width:600px){#opPickerOverlay{padding:5px}.op-picker-shell{height:96dvh;border-radius:12px}.op-picker-head{padding:12px}.op-picker-list{padding:4px 10px 20px}.op-picker-detail{padding:6px}}
+/* keep the Crit Op / Tac Op / Kill Team menus clear of the status bar (34px floor as for other sheets) */
+#opPickerOverlay{padding-top:calc(var(--safe-top) + 5px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5px)}
+#opPickerOverlay .op-picker-shell{height:100%;max-height:940px}
 @media(prefers-reduced-motion:reduce){.op-picker-entry .op-picker-caret{transition:none}}
 </style>
 <div id="opPickerOverlay"><section class="op-picker-shell" role="dialog" aria-modal="true" aria-labelledby="opPickerTitle"><header class="op-picker-head"><div><h2 id="opPickerTitle">Choose</h2><p id="opPickerSubtitle"></p></div><div class="op-picker-head-actions"><div class="op-picker-extra" id="opPickerExtra"></div><button type="button" class="op-picker-filter" id="opPickerFilter" aria-pressed="false" hidden>See all cards</button><button type="button" class="op-picker-close">Close</button></div></header><div class="op-picker-list" id="opPickerList"></div></section></div>
