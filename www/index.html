@@ -15818,7 +15818,7 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     bub.style.width='';bub.style.height='';bub.style.maxWidth='';anc=spot();var r=anc.getBoundingClientRect();top0=r.top;bub.textContent=text;bub.className='kt-bubble'+(isRare?' rare':'');
     /* keep the bubble on screen: if the skull has scrolled away, pin the bubble just below the top edge
        (clear of the status bar), centred and without its pointer */
-    var topMin=42,want=r.bottom+10,pin=want<topMin;
+    var topMin=Math.max(42,(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0)+8),want=r.bottom+10,pin=want<topMin;
     if(pin)bub.classList.add('pinned');
     bub.style.left=(pin?Math.max(8,(innerWidth-bub.offsetWidth)/2):Math.max(8,Math.min(r.left,innerWidth-bub.offsetWidth-8)))+'px';
     bub.style.top=Math.max(topMin,Math.min(want,innerHeight-bub.offsetHeight-8))+'px';
@@ -21107,7 +21107,7 @@ function tipHtml(el){var raw=el.getAttribute('data-tip')||'',n={i:0};
   if(blocks.length===1)return tipShell(tag,blocks[0].t[0],blocks[0].t[1],'<p class="nx-tp">'+esc(blocks[0].r)+'</p>');
   return tipShell(tag,blocks.map(function(x){return x.t[0]}).join(' & '),'',blocks.map(function(x){return '<div class="nx-tsec"><b>'+esc(x.t[0])+(x.t[1]?' <span class="nx-ts">'+esc(x.t[1])+'</span>':'')+'</b><p class="nx-tp">'+esc(x.r)+'</p></div>'}).join(''))}
 function placeTip(t,el){var r=el.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
-  t.style.maxHeight='';var tw=t.offsetWidth,th=t.offsetHeight,above=r.top-20,below=vh-r.bottom-20,
+  t.style.maxHeight='';var tw=t.offsetWidth,th=t.offsetHeight,above=r.top-20-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0),below=vh-r.bottom-20,
   up=th<=above||(th>below&&above>below);
   t.style.maxHeight=Math.max(140,up?above:below)+'px';th=t.offsetHeight;
   var left=Math.max(8,Math.min(vw-tw-8,r.left+r.width/2-tw/2));
@@ -23271,7 +23271,8 @@ html[data-fx="reduced"] #cardEditOverlay .ce-flash,html[data-fx="off"] #cardEdit
 :root:root #cardEditOverlay .ce-dock .ce-dbtn,:root:root:root #cardEditOverlay .ce-dock .ce-dbtn.danger,:root:root:root #cardEditOverlay .ce-dock .ce-dbtn.card-edit-mini{height:36px;min-height:36px!important;max-height:36px;padding-top:0;padding-bottom:0;box-sizing:border-box}
 :root:root #cardEditOverlay .ce-dock .ce-dbtn.ce-ionly{width:36px;min-width:36px;padding:0}
 @media (max-width:780px){
-#cardEditOverlay{padding:4px}
+#cardEditOverlay{padding:4px;padding-top:calc(var(--safe-top) + 4px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
+#cardEditOverlay .card-edit-shell{height:100%;max-height:1000px}
 .card-edit-shell{height:calc(100dvh - 8px);border-radius:11px}
 .card-edit-head,.card-edit-tools{padding:10px 12px}
 .ce-stage{padding:12px 10px 22px}
@@ -23824,7 +23825,7 @@ html[data-fx="reduced"] #nx-tip.nx-tin,html[data-fx="off"] #nx-tip.nx-tin{animat
     if(!r.width||r.bottom<0||r.top>innerHeight){close(false,true);return}
     var vw=document.documentElement.clientWidth,vh=innerHeight,gap=4,m=8;
     pop.style.width=Math.min(r.width,vw-2*m)+'px';pop.style.left=Math.max(m,Math.min(r.left,vw-m-Math.min(r.width,vw-2*m)))+'px';
-    pop.style.maxHeight='';var h=pop.scrollHeight+2,below=vh-r.bottom-gap-m,above=r.top-gap-m;
+    pop.style.maxHeight='';var h=pop.scrollHeight+2,below=vh-r.bottom-gap-m,above=r.top-gap-m-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0);
     if(h<=below||below>=above){pop.style.top=(r.bottom+gap)+'px';pop.style.maxHeight=Math.max(120,below)+'px'}
     else{var hh=Math.min(h,above);pop.style.top=(r.top-gap-hh)+'px';pop.style.maxHeight=above+'px'}
   }
@@ -24129,9 +24130,9 @@ function paint(){
   });
 }
 var tm=0;input.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(paint,90)});
-function place(){var hdr=document.querySelector('.kt-top'),hb=hdr?hdr.getBoundingClientRect():{bottom:0};var top=Math.max(8,Math.min(hb.bottom+6,innerHeight*0.3));shell.style.top=top+'px';shell.style.maxHeight=(innerHeight-top-10)+'px'}
+function place(){var hdr=document.querySelector('.kt-top'),hb=hdr?hdr.getBoundingClientRect():{bottom:0},bar=document.getElementById('ktMini'),st=bar?parseFloat(getComputedStyle(bar).top)||0:0;var top=bar&&bar.classList.contains('on')?bar.getBoundingClientRect().bottom+6:Math.max(st+8,Math.min(hb.bottom+6,innerHeight*0.3));shell.style.top=top+'px';shell.style.maxHeight=(innerHeight-top-10)+'px'}
 function open(){
-  if(busy)busy.finish();if(!wrap.hidden)return;wrap.hidden=false;place();btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';
+  if(busy)busy.finish();if(!wrap.hidden)return;wrap.hidden=false;place();btn.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';
   wrap.classList.add('on');paint();
   var from=ktBoxOf(window.ktSearchFrom||btn);if(!from||reduce()){input.focus();return}
   shell.style.visibility='hidden';var to=ktBoxOf(shell);
@@ -24139,7 +24140,7 @@ function open(){
 }
 function close(after){
   if(wrap.hidden){after&&after();return}if(busy)busy.finish();
-  var fin=function(){wrap.hidden=true;wrap.classList.remove('on');shell.style.visibility='';document.body.style.overflow='';btn.setAttribute('aria-expanded','false');if(after)after();else btn.focus({preventScroll:true})};
+  var fin=function(){wrap.hidden=true;wrap.classList.remove('on');shell.style.visibility='';document.documentElement.style.overflow='';btn.setAttribute('aria-expanded','false');if(after)after();else btn.focus({preventScroll:true})};
   var to=ktBoxOf(window.ktSearchFrom||btn);if(!to||reduce()){fin();return}
   var from=ktBoxOf(shell);shell.style.visibility='hidden';wrap.classList.remove('on');busy=ktMorph(from,to,false,function(){busy=null;fin()});
 }
