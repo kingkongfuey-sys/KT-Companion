@@ -768,9 +768,7 @@ osFUFouFYZdn3aPfYwERPNIPBRiYt981gZ/0TZBIYpIWc/fvAADA/wcMSkFdR+1/XAAAAABJRU5ErkJg
 
 /* theme toggle button in the top bar */
 
-#themeToggleBtn {
-  border-color: var(--border);
-}
+
 
 * {
   box-sizing: border-box;
@@ -815,39 +813,17 @@ body {
 
 /* ---------------- top bar (Kill Teams launcher + sound toggle) ---------------- */
 
-.top-bar {
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
 
-.kt-open-btn {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: var(--panel-alt);
-  border: 1px solid var(--orange-text);
-  color: var(--orange-text);
-  border-radius: var(--r-md);
-  cursor: pointer;
-  white-space: nowrap;
-}
 
-.kt-open-btn:hover {
-  background: rgba(238,108,34,.15);
-}
 
-.kt-open-btn .skull {
-  font-size: var(--fs-sm);
-  line-height: 1;
-}
 
-#soundToggleBtn {
-  border-color: var(--border);
-}
 
-#soundToggleBtn.active {
-  border-color: var(--green);
-}
+
+
+
+
+
+
 
 /* ---------------- header ---------------- */
 
@@ -950,11 +926,7 @@ button.primary:hover {
   box-shadow: var(--sh-lg);
 }
 
-.score-tracker-title {
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--border-soft);
-  color: var(--orange);
-}
+
 
 .score-tracker-grid {
   display: grid;
@@ -1503,42 +1475,19 @@ select, input[type="number"] {
 
 /* ---------------- Tac Op card browser (per-player "open" button) ---------------- */
 
-.tacop-browse-btn {
-  flex: 0 0 auto;
-  background: transparent;
-  border: 1px solid var(--tac-color);
-  padding: 4px 10px;
-  font-size: var(--fs-xs);
-  font-family: var(--font);
-  border-radius: var(--r-sm);
-  cursor: pointer;
-  white-space: nowrap;
-}
 
-.tacop-browse-btn:hover {
-  background: rgba(92,141,255,.15);
-}
+
+
 
 /* ---------------- Tac Op card browser (full-screen view) ---------------- */
 
-.tac-browser-view {
-  width: 100%;
-  max-width: var(--maxw);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+
 
 .tac-browser-back {
   align-self: flex-start;
 }
 
-.tac-browser-subtitle {
-  margin: -6px 0 0;
-  text-align: center;
-  font-size: var(--fs-sm);
-  color: var(--text-dim);
-}
+
 
 .tac-browser-toggle-actions {
   display: flex;
@@ -1562,71 +1511,25 @@ select, input[type="number"] {
   color: var(--text);
 }
 
-.tac-browser-toggles {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: grid;
 
-  /* minmax(0,1fr) so long labels like INFILTRATION can shrink the columns
-       instead of forcing the whole tab bar (and the page) wider than the
-       document - the bar now always matches the page width exactly. */
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 8px;
-  background: var(--bg);
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border-soft);
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
 
-.tac-toggle-btn {
-  min-width: 0;
-  line-height: 1.25;
-  cursor: pointer;
-  text-align: center;
-  background: transparent;
-  border: 2px solid var(--cat-color);
-  color: var(--cat-color);
-}
 
-.tac-toggle-btn.active {
-  background: var(--cat-color);
-}
 
-.tac-toggle-btn[data-cat="INFILTRATION"] {
-  border-color: var(--infil-border);
-}
 
-.tac-toggle-btn[data-cat="SEEK & DESTROY"] {
-  --cat-color: var(--red);
-}
 
-.tac-toggle-btn[data-cat="RECON"] {
-  --cat-color: var(--crit-color);
-}
 
-.tac-toggle-btn[data-cat="SECURITY"] {
-  --cat-color: var(--tac-color);
-}
 
-.tac-browser-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 
-.tac-browser-empty {
-  text-align: center;
-  color: var(--text-faint);
-  font-size: var(--fs-sm);
-  padding: 18px 10px;
-}
 
-.tac-browser-cards .critop-panel {
-  display: flex;
-}
+
+
+
+
+
+
+
+
+
 
 /* ---------------- Kill Teams browser (full-screen view) ---------------- */
 
@@ -1714,17 +1617,7 @@ select, input[type="number"] {
   margin: 0;
 }
 
-.export-empty-slot {
-  background: var(--panel-alt);
-  border: 1px dashed var(--border);
-  border-radius: var(--r-xl);
-  min-height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-faint);
-  font-size: var(--fs-xs);
-}
+
 
 .export-toast {
   position: fixed;
@@ -3434,15 +3327,9 @@ select, input[type="number"] {
   border-color: var(--border);
 }
 
-.status-pill.status-revealed {
-  background: var(--panel-alt);
-  color: var(--orange-text);
-  border-color: var(--orange);
-}
 
-.status-pill.status-revealed .status-icon {
-  font-size: 1.1em;
-}
+
+
 
 /* Reset requires a second tap and visibly arms for five seconds. */
 
@@ -3656,20 +3543,9 @@ select, input[type="number"] {
 
 /* Infiltration styling: use a neutral grey treatment rather than stark black. */
 
-.tac-toggle-btn[data-cat="INFILTRATION"] {
-  --cat-color: #85878b;
-  background: var(--panel-alt) !important;
-  color: var(--text) !important;
-  border: 2px solid #85878b !important;
-  box-shadow: none !important;
-}
 
-.tac-toggle-btn[data-cat="INFILTRATION"].active {
-  background: #85878b !important;
-  color: #14181d !important;
-  border-color: #b8bbc0 !important;
-  box-shadow: 0 0 0 2px rgba(184,187,192,.18) !important;
-}
+
+
 
 /* Keep all three Infiltration card headers on the same neutral grey surface,
      with a grey accent stripe and matching category tag. */
@@ -3741,9 +3617,7 @@ button {
   border-radius: var(--r-sm);
 }
 
-.tac-toggle-btn {
-  border-radius: var(--r-md);
-}
+
 
 /* Consistent card edge, spacing and restrained elevation. */
 
@@ -3792,9 +3666,7 @@ button.primary, .active .score-tracker-vp {
   border-top-width: 3px;
 }
 
-.tac-toggle-btn.active {
-  font-weight: 600;
-}
+
 
 .kt-category-header {
   border-radius: var(--r-md);
@@ -3811,11 +3683,7 @@ button.primary, .active .score-tracker-vp {
 }
 
 @media (max-width:380px) {
-  .tac-toggle-btn {
-    font-size: 12px;
-    padding-left: 3px;
-    padding-right: 3px;
-  }
+  
 
   .card-body {
     padding: 10px;
@@ -3829,18 +3697,9 @@ button.primary, .active .score-tracker-vp {
   }
 }
 
-.team-size-row {
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
-  margin-top: 2px !important;
-  margin-bottom: 2px !important;
-  min-height: 0 !important;
-}
 
-.team-size-row label {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
+
+
 
 .finalise-score-wrap {
   display: flex;
@@ -4069,145 +3928,42 @@ html[data-custodes] .dice-result.rolling {
   }
 }
 
-.custodes-intro .ci-disc:before, .custodes-intro .ci-disc:after {
-  content: "";
-  position: absolute;
-  inset: 13%;
-  border: 1px solid rgba(214,174,77,.55);
-  transform: rotate(45deg);
-}
 
-.custodes-intro .ci-disc:after {
-  inset: 26%;
-  transform: rotate(0);
-  border-color: rgba(143,38,53,.8);
-}
 
-.custodes-intro .ci-disc i {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  height: 84%;
-  width: 1px;
-  background: linear-gradient(transparent,#d6ae4d,transparent);
-  transform: rotate(22deg);
-}
 
-.custodes-intro .ci-disc b {
-  position: absolute;
-  inset: 42%;
-  border-radius: 50%;
-  background: #d6ae4d;
-  box-shadow: 0 0 24px #d6ae4d;
-}
 
-.custodes-intro .ci-disc em {
-  position: absolute;
-  inset: 8%;
-  border: 1px dashed rgba(214,174,77,.65);
-  border-radius: 50%;
-}
 
-.custodes-intro.static {
-  animation: none;
-  background: rgba(3,3,4,.92);
-}
 
-.custodes-intro.static .ci-title {
-  animation: none;
-  opacity: 1;
-}
 
-.custodes-intro.static .ci-disc {
-  animation: none;
-  opacity: .8;
-}
 
-@keyframes ciAssemble {
-  0% {
-    opacity: 0;
-    transform: scale(.72) rotate(-28deg);
-  }
 
-  55% {
-    opacity: 1;
-    transform: scale(1.02) rotate(4deg);
-  }
 
-  100% {
-    opacity: .92;
-    transform: scale(1) rotate(0);
-  }
-}
 
-@keyframes ciSweep {
-  0% {
-    opacity: 0;
-    transform: scaleX(.05);
-  }
 
-  35% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
 
-  100% {
-    opacity: 0;
-    transform: scaleX(.75);
-  }
-}
 
-@keyframes ciTitle {
-  0%, 12% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 
-  22%, 84% {
-    opacity: 1;
-    transform: translateY(0);
-  }
 
-  100% {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
 
-@keyframes ciFade {
-  0%, 84% {
-    opacity: 1;
-  }
 
-  100% {
-    opacity: 0;
-  }
-}
+
+
+
+
+
 
 @media (max-width:420px) {
-  .custodes-intro .ci-title {
-    width: 92vw;
-    padding: 22px 14px;
-  }
+  
 
-  .custodes-intro .ci-kicker {
-    letter-spacing: .14em;
-  }
+  
 
-  .custodes-intro .ci-subtitle {
-    letter-spacing: .22em;
-  }
+  
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .custodes-intro, .custodes-intro * {
-    animation: none !important;
-    transition: none !important;
-  }
+  
 
-  .custodes-intro:not(.static) {
-    display: none !important;
-  }
+  
 }
 
 /* ===== KT skull emblem: themed vector (accent follows the active theme via --orange) ===== */
@@ -4266,15 +4022,7 @@ html[data-custodes] .dice-result.rolling {
   }
 }
 
-@keyframes sp-pulse {
-  0%, 100% {
-    filter: none;
-  }
 
-  45% {
-    filter: drop-shadow(0 0 14px var(--ic));
-  }
-}
 
 @media (prefers-reduced-motion:reduce) {
   #kt-splash .sp-logo>* {
@@ -4317,20 +4065,11 @@ html[data-custodes] .dice-result.rolling {
 
 /* Darken the selected top-level Infiltration category control. */
 
-:root:not([data-theme="light"]) .tac-toggle-btn[data-cat="INFILTRATION"].active {
-  background: #62646a !important;
-  color: #fff !important;
-  border-color: #85878b !important;
-  box-shadow: 0 0 0 2px rgba(133,135,139,.2) !important;
-}
+
 
 /* Small, isolated contrast improvements: keep existing layout and scoring untouched. */
 
-:root[data-theme="light"] .muted,
-:root[data-theme="light"] .small-note,
-:root[data-theme="light"] .help-text {
-  color: var(--text-dim);
-}
+
 
 :root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
 :root[data-theme="light"] select,
@@ -4628,22 +4367,11 @@ html {
 
 /* ===== QA fixes from headless render ===== */
 
-.top-bar {
-  display: grid;
-  grid-template-columns: repeat(6,1fr);
-  justify-items: stretch;
-}
 
-.top-bar>* {
-  grid-column: span 2;
-  justify-content: center;
-  padding-left: var(--sp-2);
-  padding-right: var(--sp-2);
-}
 
-.top-bar>*:nth-child(n+4) {
-  grid-column: span 3;
-}
+
+
+
 
 .tag {
   flex: none;
@@ -4676,10 +4404,7 @@ input[placeholder="5-14"] {
   font-weight: 600;
 }
 
-.top-bar>* {
-  line-height: 1.15;
-  text-align: center;
-}
+
 
 .kt-team-btn.active, .kt-team-btn.active * {
   color: #0b1020;
@@ -4836,13 +4561,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select {
 
 /* main screen */
 
-.top-bar {
-  gap: 6px;
-}
 
-.top-bar>* {
-  min-height: var(--ctl-lg) !important;
-}
+
+
 
 .primary-btn, .ghost-btn, .kt-open-btn, .tac-toggle-btn {
   min-height: var(--ctl-lg) !important;
@@ -4884,12 +4605,7 @@ details>summary, .ref-toggle {
   margin-top: 2px !important;
 }
 
-.top-bar>* {
-  white-space: nowrap;
-  letter-spacing: 0;
-  font-size: 12px;
-  padding: 4px 3px;
-}
+
 
 select {
   padding-left: 8px;
@@ -5080,19 +4796,11 @@ b, strong {
   stroke-linejoin: round;
 }
 
-#themeToggleBtn, #soundToggleBtn {
-  border: 0;
-  color: var(--text);
-}
 
-#soundToggleBtn.active {
-  color: var(--green);
-  border: 0;
-}
 
-#soundToggleBtn.active:hover {
-  background: var(--panel-alt);
-}
+
+
+
 
 .kt-nav {
   display: flex;
@@ -5376,21 +5084,13 @@ button.danger,
   color: var(--tac-text);
 }
 
-.tac-toggle-btn:not(.active) {
-  color: var(--cat-text,var(--cat-color));
-}
 
-.tac-toggle-btn[data-cat="RECON"] {
-  --cat-text: var(--orange-text);
-}
 
-.tac-toggle-btn[data-cat="SECURITY"] {
-  --cat-text: var(--tac-text);
-}
 
-.tac-toggle-btn[data-cat="SEEK & DESTROY"] {
-  --cat-text: var(--red-text);
-}
+
+
+
+
 
 /* scoring controls fill the full card width */
 
@@ -5677,17 +5377,7 @@ button.primary,
   background: #fff;
 }
 
-.kt-set-select {
-  width: 100%;
-  min-height: 40px;
-  padding: 0 10px;
-  box-sizing: border-box;
-  font: 500 15px/1 var(--font,system-ui,sans-serif);
-  color: var(--text);
-  background: var(--input-bg,var(--panel-alt));
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
+
 
 /* ===== custom theme dropdown - drops down from the button box, each theme in its own colours ===== */
 
@@ -7365,113 +7055,34 @@ html[data-chaos] .kt-mark:not([class*=kt-a-]) {
   }
 }
 
-.kb.out {
-  animation: kbOut .9s forwards;
-  pointer-events: none;
-}
 
-@keyframes kbIn {
-  to {
-    opacity: 1;
-  }
-}
 
-@keyframes kbOut {
-  from {
-    opacity: 1;
-  }
 
-  to {
-    opacity: 0;
-  }
-}
 
-@keyframes kbPulse {
-  0%, 100% {
-    opacity: .75;
-  }
 
-  50% {
-    opacity: 1;
-  }
-}
 
-@keyframes kbDrip {
-  to {
-    height: var(--h);
-  }
-}
 
-@keyframes kbBeat {
-  0%, 100% {
-    transform: scale(1);
-  }
 
-  50% {
-    transform: scale(1.035);
-  }
-}
 
-@keyframes kbSkull {
-  0% {
-    opacity: 0;
-    transform: scale(.3) rotate(-25deg);
-  }
 
-  60% {
-    opacity: 1;
-    transform: scale(1.18) rotate(6deg);
-  }
 
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0);
-  }
-}
 
-.kb-l.a {
-  font-size: clamp(40px,13vw,74px);
-  letter-spacing: .04em;
-}
 
-.kb-l.b {
-  font-size: clamp(18px,5.6vw,28px);
-  letter-spacing: .34em;
-  color: #f0b3a8;
-  margin: 6px 0 4px;
-  text-shadow: 0 0 10px #a00,0 2px 0 #2e0000;
-}
 
-.kb-l.c {
-  font-size: clamp(40px,13vw,74px);
-  letter-spacing: .04em;
-}
 
-@keyframes kbWord {
-  0% {
-    opacity: 0;
-    filter: blur(14px);
-    transform: scale(1.6);
-    letter-spacing: .5em;
-  }
 
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
-  }
-}
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
   .kb-drip, .kt-embers {
     display: none;
   }
 
-  .kb-text, .kb-l, .kb-skull, .kb-rule, .kb-sub, .kb-vig {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none;
-  }
+  
 }
 
 /* ===== secret theme: PAPA NURGLE - full app recolor + gross ambient effects ===== */
@@ -7669,77 +7280,30 @@ html[data-nurgle] .grand-block {
 
 /* ---------- Papa Nurgle reveal overlay (mirrors the Blood God overlay) ---------- */
 
-.kb.nb .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(45,65,10,.85),rgba(6,8,2,.985) 78%);
-}
 
-.kb.nb .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.nb .kb-top {
-  height: 18px;
-  background: linear-gradient(#5c7a22,transparent);
-}
 
-@keyframes nbBub {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(.5);
-  }
 
-  15% {
-    opacity: .9;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translateY(-92vh) scale(1.4);
-  }
-}
 
-.kb.nb .kb-drip {
-  background: linear-gradient(180deg,#3c4d18,#7a9c3a 55%,#c8e06a);
-  box-shadow: 0 0 10px rgba(160,210,70,.5);
-}
 
-.kb.nb .kb-skull {
-  filter: drop-shadow(0 0 14px #a4d24b) drop-shadow(0 0 34px #4c6d26);
-}
 
-.kb.nb .kb-l {
-  color: #b7e063;
-  text-shadow: 0 0 12px #6f9c3a,0 0 34px #2c4d10,0 3px 0 #0f1403;
-}
 
-.kb.nb .kb-l.b {
-  color: #d6dcb8;
-  text-shadow: 0 0 10px #6f9c3a,0 2px 0 #0f1403;
-}
 
-.kb.nb .kb-rule {
-  background: linear-gradient(90deg,transparent,#7a9c3a,transparent);
-}
 
-.kb.nb .kb-sub {
-  color: #b9c193;
-}
+
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .nb-bub, .nb-flyo {
-    display: none;
-  }
+  
 
-  .kb.nb .kb-vig,
-  .kb.nb .kb-text,
-  .kb.nb .kb-l,
-  .kb.nb .kb-skull,
-  .kb.nb .kb-rule,
-  .kb.nb .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: T'AU'VA - the Greater Good (ethereal blue-white) ===== */
@@ -7918,66 +7482,28 @@ html[data-tauva] .grand-block {
 
 /* ---------- T'au'va reveal overlay (mirrors the Blood God / Nurgle overlays) ---------- */
 
-.kb.tv .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(28,84,150,.85),rgba(2,6,12,.985) 78%);
-}
 
-.kb.tv .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.tv .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(120,190,255,.22));
-}
 
-@keyframes tvBeam {
-  0%, 100% {
-    opacity: .12;
-  }
 
-  50% {
-    opacity: .7;
-  }
-}
 
-.kb.tv .kb-skull {
-  filter: drop-shadow(0 0 14px #6cc3ff) drop-shadow(0 0 34px #1f5f9e);
-}
 
-.kb.tv .kb-l {
-  color: #bfe2ff;
-  text-shadow: 0 0 12px #3f9fe0,0 0 34px #10406e,0 3px 0 #03070c;
-}
 
-.kb.tv .kb-l.b {
-  color: #9fc6e8;
-  text-shadow: 0 0 10px #2f8fd6,0 2px 0 #03070c;
-}
 
-.kb.tv .kb-rule {
-  background: linear-gradient(90deg,transparent,#4aa8e8,transparent);
-}
 
-.kb.tv .kb-sub {
-  color: #9db8d4;
-}
+
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .tv-beam {
-    display: none;
-  }
+  
 
-  .kb.tv .kb-vig,
-  .kb.tv .kb-text,
-  .kb.tv .kb-l,
-  .kb.tv .kb-skull,
-  .kb.tv .kb-rule,
-  .kb.tv .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: THE GOD-EMPEROR OF MANKIND (imperial gold / crimson / black) ===== */
@@ -8197,101 +7723,36 @@ html[data-imperium] .grand-block {
 
 /* ---------- Emperor reveal overlay (mirrors the others) ---------- */
 
-.kb.im .kb-bg {
-  background: radial-gradient(ellipse at 50% 42%,rgba(96,72,14,.88),rgba(6,4,1,.985) 78%);
-}
 
-.kb.im .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.im .kb-top {
-  height: 20px;
-  background: linear-gradient(rgba(240,192,64,.28),transparent);
-}
 
-@keyframes imRay {
-  0%, 100% {
-    opacity: .1;
-  }
 
-  50% {
-    opacity: .65;
-  }
-}
 
-@keyframes imAquila {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) scale(.6) translateY(18px);
-  }
 
-  100% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1) translateY(0);
-  }
-}
 
-.im-aquila .wingL {
-  transform-origin: right center;
-  animation: imWing 5s ease-in-out infinite;
-}
 
-.im-aquila .wingR {
-  transform-origin: left center;
-  animation: imWing 5s ease-in-out infinite;
-}
 
-@keyframes imWing {
-  0%, 100% {
-    transform: scaleY(1);
-  }
 
-  50% {
-    transform: scaleY(1.05);
-  }
-}
 
-.kb.im .kb-skull {
-  filter: drop-shadow(0 0 14px #f0c040) drop-shadow(0 0 34px #8a5a10);
-}
 
-.kb.im .kb-l {
-  color: #f7df8a;
-  text-shadow: 0 0 12px #d4a017,0 0 34px #6e4a0a,0 3px 0 #1a1305;
-}
 
-.kb.im .kb-l.b {
-  color: #e8d9b4;
-  text-shadow: 0 0 10px #b8962e,0 2px 0 #1a1305;
-}
 
-.kb.im .kb-rule {
-  background: linear-gradient(90deg,transparent,#d4a017,transparent);
-}
 
-.kb.im .kb-sub {
-  color: #d6c8a2;
-}
+
+
+
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .im-ray {
-    display: none;
-  }
+  
 
-  .im-aquila,
-  .im-aquila .wingL,
-  .im-aquila .wingR,
-  .kb.im .kb-vig,
-  .kb.im .kb-text,
-  .kb.im .kb-l,
-  .kb.im .kb-skull,
-  .kb.im .kb-rule,
-  .kb.im .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: NECRONS - the tomb world wakes (blackstone + gauss green) ===== */
@@ -8531,26 +7992,12 @@ html[data-necron] .grand-block {
   }
 }
 
-.kb.nc .kb-l.b {
-  color: #9ed6b8;
-  text-shadow: 0 0 10px #1eb871,0 2px 0 #020404;
-}
+
 
 @media (prefers-reduced-motion:reduce) {
-  .nc-bolt, .nc-ov-scarab {
-    display: none;
-  }
+  
 
-  .kb.nc .kb-vig,
-  .kb.nc .kb-text,
-  .kb.nc .kb-l,
-  .kb.nc .kb-skull,
-  .kb.nc .kb-rule,
-  .kb.nc .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: AELDARI - the spirits of the fallen (bone-white + soulstone pink + spirit-blue) ===== */
@@ -8717,22 +8164,10 @@ html[data-aeldari] .grand-block {
   }
 }
 
-.kb.al .kb-l.b {
-  color: #c4d0ee;
-  text-shadow: 0 0 10px #8f9ed6,0 2px 0 #050810;
-}
+
 
 @media (prefers-reduced-motion:reduce) {
-  .kb.al .kb-vig,
-  .kb.al .kb-text,
-  .kb.al .kb-l,
-  .kb.al .kb-skull,
-  .kb.al .kb-rule,
-  .kb.al .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: ORKS - GORK AND MORK, DA WAAAGH! (green skin + dakka yellow + red lightning) ===== */
@@ -8899,80 +8334,26 @@ html[data-ork] .grand-block {
   }
 }
 
-.kb.ok .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(64,58,10,.9),rgba(5,5,2,.985) 78%);
-}
 
-.kb.ok .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.ok .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(255,222,60,.25));
-}
 
-.kb.ok .kb-skull {
-  filter: drop-shadow(0 0 14px #ffde3c) drop-shadow(0 0 34px #8a281c);
-}
 
-.kb.ok .kb-l {
-  color: #ffde3c;
-  text-shadow: 0 0 12px #e04c38,0 0 34px #6e3c0a,0 3px 0 #141003;
-  transform-origin: center;
-  animation-name: kbWord,okShout;
-  animation-duration: .95s,1.15s;
-  animation-timing-function: cubic-bezier(.2,.7,.2,1),ease-in-out;
-  animation-delay: var(--dl),1.9s;
-  animation-fill-mode: forwards,none;
-  animation-iteration-count: 1,infinite;
-}
 
-.kb.ok .kb-l.b {
-  color: #ffb84a;
-}
 
-@keyframes okShout {
-  0%, 100% {
-    transform: scale(1) rotate(0);
-  }
 
-  20% {
-    transform: scale(1.09) rotate(-2deg);
-  }
 
-  40% {
-    transform: scale(1.04) rotate(1.6deg);
-  }
 
-  60% {
-    transform: scale(1.1) rotate(-1.4deg);
-  }
 
-  80% {
-    transform: scale(1.05) rotate(1deg);
-  }
-}
 
-.kb.ok .kb-rule {
-  background: linear-gradient(90deg,transparent,#ffde3c,transparent);
-}
 
-.kb.ok .kb-sub {
-  color: #c9c39a;
-}
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .kb.ok .kb-l,
-  .kb.ok .kb-vig,
-  .kb.ok .kb-text,
-  .kb.ok .kb-skull,
-  .kb.ok .kb-rule,
-  .kb.ok .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: TYRANIDS - the Hive Mind (chitin purple/black + biovore green veins) ===== */
@@ -9140,52 +8521,24 @@ html[data-tyranid] .grand-block {
   }
 }
 
-.kb.ty .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(42,30,80,.9),rgba(3,2,8,.985) 78%);
-}
 
-.kb.ty .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000000;
-}
 
-.kb.ty .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(143,92,214,.22));
-}
 
-.kb.ty .kb-skull {
-  filter: drop-shadow(0 0 14px #8f5cd6) drop-shadow(0 0 34px #231a4e);
-}
 
-.kb.ty .kb-l {
-  color: #ceb8f2;
-  text-shadow: 0 0 12px #8f5cd6,0 0 34px #231a4e,0 3px 0 #050612;
-}
 
-.kb.ty .kb-l.b {
-  color: #c3e8a8;
-  text-shadow: 0 0 10px #90e065,0 2px 0 #050612;
-}
 
-.kb.ty .kb-rule {
-  background: linear-gradient(90deg,transparent,#8f5cd6,transparent);
-}
 
-.kb.ty .kb-sub {
-  color: #a9a2cc;
-}
+
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .kb.ty .kb-vig,
-  .kb.ty .kb-text,
-  .kb.ty .kb-l,
-  .kb.ty .kb-skull,
-  .kb.ty .kb-rule,
-  .kb.ty .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: SLAANESH - the Prince of Pleasure (pink / purple / black-gold) ===== */
@@ -9361,58 +8714,16 @@ html[data-slaanesh] .grand-block {
 
 /* ---------- Slaanesh reveal overlay (mirrors the others) ---------- */
 
-@keyframes slFeather {
-  0% {
-    opacity: 0;
-    transform: translate(0,0) rotate(20deg);
-  }
 
-  15% {
-    opacity: .85;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(var(--sx),102vh) rotate(-140deg);
-  }
-}
 
-@keyframes slGlow {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(.5);
-  }
 
-  15% {
-    opacity: .9;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translateY(-90vh) scale(1.4);
-  }
-}
-
-.kb.sl .kb-l.b {
-  color: #f2928a;
-  text-shadow: 0 0 10px #d84e4a,0 2px 0 #070510;
-}
 
 @media (prefers-reduced-motion:reduce) {
-  .sl-feather, .sl-glow {
-    display: none;
-  }
+  
 
-  .kb.sl .kb-vig,
-  .kb.sl .kb-text,
-  .kb.sl .kb-l,
-  .kb.sl .kb-skull,
-  .kb.sl .kb-rule,
-  .kb.sl .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: TZEENTCH - the Changer of Ways (warp blue / flame yellow) ===== */
@@ -9591,80 +8902,30 @@ html[data-tzeentch] .grand-block {
 
 /* ---------- Tzeentch reveal overlay (mirrors the others) ---------- */
 
-.kb.tz .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(20,99,110,.9),rgba(2,8,10,.985) 78%);
-}
 
-.kb.tz .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000000;
-}
 
-.kb.tz .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(46,200,232,.25));
-}
 
-@keyframes tzFire {
-  0%, 100% {
-    opacity: .15;
-    transform: scaleY(.85) skewX(-4deg);
-  }
 
-  50% {
-    opacity: .7;
-    transform: scaleY(1.15) skewX(4deg);
-  }
-}
 
-@keyframes tzEyeo {
-  0%, 100% {
-    opacity: .2;
-    transform: translate(0,0) scale(.9);
-  }
 
-  50% {
-    opacity: .8;
-    transform: translate(var(--sx),-12vh) scale(1.15);
-  }
-}
 
-.kb.tz .kb-skull {
-  filter: drop-shadow(0 0 14px #2ec8e8) drop-shadow(0 0 34px #ff673c);
-}
 
-.kb.tz .kb-l {
-  color: #a8fff6;
-  text-shadow: 0 0 12px #2ec8e8,0 0 34px #14686e,0 3px 0 #041012;
-}
 
-.kb.tz .kb-l.b {
-  color: #ff673c;
-  text-shadow: 0 0 10px #b8270b,0 2px 0 #041012;
-}
 
-.kb.tz .kb-rule {
-  background: linear-gradient(90deg,transparent,#2ec8e8,#ff673c,#2ec8e8,transparent);
-}
 
-.kb.tz .kb-sub {
-  color: #9dd4d2;
-}
+
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .tz-fire, .tz-eyeo {
-    display: none;
-  }
+  
 
-  .kb.tz .kb-vig,
-  .kb.tz .kb-text,
-  .kb.tz .kb-l,
-  .kb.tz .kb-skull,
-  .kb.tz .kb-rule,
-  .kb.tz .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: LEAGUES OF VOTANN - the Ancestor Cores (gold / iron / deep dark) ===== */
@@ -9845,82 +9106,30 @@ html[data-votann] .grand-block {
 
 /* ---------- Votann reveal overlay (mirrors the others) ---------- */
 
-.kb.vo .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(90,66,20,.9),rgba(5,4,2,.985) 78%);
-}
 
-.kb.vo .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.vo .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(232,156,38,.25));
-}
 
-@keyframes voGlimpse {
-  0%, 100% {
-    opacity: .12;
-  }
 
-  50% {
-    opacity: .6;
-  }
-}
 
-@keyframes voRuneo {
-  0% {
-    opacity: 0;
-    transform: translate(0,0) rotate(0) scale(.5);
-  }
 
-  15% {
-    opacity: .85;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(var(--sx),-96vh) rotate(240deg) scale(1.3);
-  }
-}
 
-.kb.vo .kb-skull {
-  filter: drop-shadow(0 0 14px #e89c26) drop-shadow(0 0 34px #6a4a10);
-}
 
-.kb.vo .kb-l {
-  color: #f8d88a;
-  text-shadow: 0 0 12px #e89c26,0 0 34px #6a4a10,0 3px 0 #080704;
-}
 
-.kb.vo .kb-l.b {
-  color: #d8c8a8;
-  text-shadow: 0 0 10px #a8865a,0 2px 0 #080704;
-}
 
-.kb.vo .kb-rule {
-  background: linear-gradient(90deg,transparent,#e89c26,transparent);
-}
 
-.kb.vo .kb-sub {
-  color: #c2b28c;
-}
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .vo-glimpse, .vo-runeo {
-    display: none;
-  }
+  
 
-  .kb.vo .kb-vig,
-  .kb.vo .kb-text,
-  .kb.vo .kb-l,
-  .kb.vo .kb-skull,
-  .kb.vo .kb-rule,
-  .kb.vo .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: KROOT - the Kindred (moss green / dried blood / bone) ===== */
@@ -10062,52 +9271,16 @@ html[data-kroot] .grand-block {
 
 /* ---------- Kroot reveal overlay (mirrors the others) ---------- */
 
-@keyframes krBough {
-  0% {
-    opacity: 0;
-  }
 
-  100% {
-    opacity: .9;
-  }
-}
 
-@keyframes krPlumeo {
-  0% {
-    opacity: 0;
-    transform: translate(0,0) rotate(0) scale(.6);
-  }
 
-  15% {
-    opacity: .85;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(var(--sx),-96vh) rotate(300deg) scale(1.2);
-  }
-}
 
-.kb.kr .kb-l.b {
-  color: #c8cca8;
-  text-shadow: 0 0 10px #7c9a4e,0 2px 0 #080b05;
-}
 
 @media (prefers-reduced-motion:reduce) {
-  .kr-bough, .kr-plumeo {
-    display: none;
-  }
+  
 
-  .kb.kr .kb-vig,
-  .kb.kr .kb-text,
-  .kb.kr .kb-l,
-  .kb.kr .kb-skull,
-  .kb.kr .kb-rule,
-  .kb.kr .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: ADEPTUS MECHANICUS - rust red / brass / sanctified steel ===== */
@@ -10247,88 +9420,30 @@ html[data-admech] .grand-block {
 
 /* ---------- Adeptus Mechanicus reveal overlay (mirrors the others) ---------- */
 
-.kb.am .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(64,28,16,.95),rgba(5,3,2,.985) 78%);
-}
 
-.kb.am .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.am .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(208,68,31,.3));
-}
 
-@keyframes amScan {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
 
-  15% {
-    opacity: .9;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translateY(120vh);
-  }
-}
 
-@keyframes amGlypho {
-  0% {
-    opacity: 0;
-    transform: translate(0,0);
-  }
 
-  15% {
-    opacity: .85;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(var(--sx),-96vh);
-  }
-}
 
-.kb.am .kb-skull {
-  filter: drop-shadow(0 0 14px #d0441f) drop-shadow(0 0 34px #5a2008);
-}
 
-.kb.am .kb-l {
-  color: #f2d8c0;
-  text-shadow: 0 0 12px #d0441f,0 0 34px #5a2008,0 3px 0 #0a0605;
-}
 
-.kb.am .kb-l.b {
-  color: #d8bc9c;
-  text-shadow: 0 0 10px #b8742a,0 2px 0 #0a0605;
-}
 
-.kb.am .kb-rule {
-  background: linear-gradient(90deg,transparent,#d0441f,#ffd8a8,#d0441f,transparent);
-}
 
-.kb.am .kb-sub {
-  color: #c8a890;
-}
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .am-scan, .am-glypho {
-    display: none;
-  }
+  
 
-  .kb.am .kb-vig,
-  .kb.am .kb-text,
-  .kb.am .kb-l,
-  .kb.am .kb-skull,
-  .kb.am .kb-rule,
-  .kb.am .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: DRUKHARI - void black / venom green / pain purple ===== */
@@ -10470,58 +9585,16 @@ html[data-drukhari] .grand-block {
 
 /* ---------- Drukhari reveal overlay (mirrors the others) ---------- */
 
-@keyframes dkBlade {
-  0% {
-    opacity: 0;
-    transform: skewX(-14deg) translateY(0);
-  }
 
-  20% {
-    opacity: .7;
-  }
 
-  100% {
-    opacity: 0;
-    transform: skewX(-14deg) translateY(115vh);
-  }
-}
 
-@keyframes dkSoulo {
-  0% {
-    opacity: 0;
-    transform: translate(0,0) scale(.6);
-  }
 
-  15% {
-    opacity: .8;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(var(--sx),-96vh) scale(1.3);
-  }
-}
-
-.kb.dk .kb-l.b {
-  color: #c0aed0;
-  text-shadow: 0 0 10px #6a54c8,0 2px 0 #06040a;
-}
 
 @media (prefers-reduced-motion:reduce) {
-  .dk-blade, .dk-soulo {
-    display: none;
-  }
+  
 
-  .kb.dk .kb-vig,
-  .kb.dk .kb-text,
-  .kb.dk .kb-l,
-  .kb.dk .kb-skull,
-  .kb.dk .kb-rule,
-  .kb.dk .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: DEATHWATCH - vigil black / cold silver / kill-mark red ===== */
@@ -10663,88 +9736,30 @@ html[data-deathwatch] .grand-block {
 
 /* ---------- Deathwatch reveal overlay (mirrors the others) ---------- */
 
-.kb.dw .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(30,34,40,.96),rgba(3,4,5,.99) 78%);
-}
 
-.kb.dw .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000;
-}
 
-.kb.dw .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(200,208,218,.25));
-}
 
-@keyframes dwShardo {
-  0% {
-    opacity: 0;
-    transform: skewX(-8deg) translateY(0);
-  }
 
-  15% {
-    opacity: .75;
-  }
 
-  100% {
-    opacity: 0;
-    transform: skewX(-8deg) translateY(120vh);
-  }
-}
 
-@keyframes dwRing {
-  0% {
-    opacity: 0;
-    transform: translate(-50%,-50%) scale(.3);
-  }
 
-  25% {
-    opacity: .9;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(-50%,-50%) scale(3);
-  }
-}
 
-.kb.dw .kb-skull {
-  filter: drop-shadow(0 0 14px #c8d0da) drop-shadow(0 0 34px #2a303a);
-}
 
-.kb.dw .kb-l {
-  color: #e8ecf2;
-  text-shadow: 0 0 12px #a8b0b8,0 0 34px #2a303a,0 3px 0 #050607;
-}
 
-.kb.dw .kb-l.b {
-  color: #c0c6ce;
-  text-shadow: 0 0 10px #8a939e,0 2px 0 #050607;
-}
 
-.kb.dw .kb-rule {
-  background: linear-gradient(90deg,transparent,#c8d0da,#d94f4f,#c8d0da,transparent);
-}
 
-.kb.dw .kb-sub {
-  color: #a8b0b8;
-}
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .dw-shardo, .dw-ring {
-    display: none;
-  }
+  
 
-  .kb.dw .kb-vig,
-  .kb.dw .kb-text,
-  .kb.dw .kb-l,
-  .kb.dw .kb-skull,
-  .kb.dw .kb-rule,
-  .kb.dw .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: SISTERS OF BATTLE - gold / ember red / sacred smoke ===== */
@@ -10887,82 +9902,30 @@ html[data-sisters] .grand-block {
 
 /* ---------- Sisters of Battle reveal overlay (mirrors the others) ---------- */
 
-.kb.so .kb-bg {
-  background: radial-gradient(ellipse at 50% 45%,rgba(74,16,38,.93),rgba(6,3,5,.985) 78%);
-}
 
-.kb.so .kb-vig {
-  box-shadow: inset 0 0 130px 46px #000000;
-}
 
-.kb.so .kb-top {
-  height: 18px;
-  background: linear-gradient(transparent,rgba(232,74,117,.3));
-}
 
-@keyframes soRay {
-  0%, 100% {
-    opacity: .15;
-  }
 
-  50% {
-    opacity: .6;
-  }
-}
 
-@keyframes soEmbero {
-  0% {
-    opacity: 0;
-    transform: translate(0,0) scale(.6);
-  }
 
-  15% {
-    opacity: .85;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translate(var(--sx),-96vh) scale(1.2);
-  }
-}
 
-.kb.so .kb-skull {
-  filter: drop-shadow(0 0 14px #e84a75) drop-shadow(0 0 34px #6a102d);
-}
 
-.kb.so .kb-l {
-  color: #f8a8bb;
-  text-shadow: 0 0 12px #e84a75,0 0 34px #6a102d,0 3px 0 #0a0609;
-}
 
-.kb.so .kb-l.b {
-  color: #e098ae;
-  text-shadow: 0 0 10px #c84a7a,0 2px 0 #0a0609;
-}
 
-.kb.so .kb-rule {
-  background: linear-gradient(90deg,transparent,#e84a75,#d344d4,#e84a75,transparent);
-}
 
-.kb.so .kb-sub {
-  color: #d090a4;
-}
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .so-ray, .so-embero {
-    display: none;
-  }
+  
 
-  .kb.so .kb-vig,
-  .kb.so .kb-text,
-  .kb.so .kb-l,
-  .kb.so .kb-skull,
-  .kb.so .kb-rule,
-  .kb.so .kb-sub {
-    animation: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
+  
 }
 
 /* ===== secret theme: INQUISITION - near-black / charcoal / parchment / muted crimson / aged brass (sealed dossier) ===== */
@@ -11037,206 +10000,48 @@ html[data-theme="light"][data-inquisition] {
 
 /* ---------- Inquisition selection intro: dossier frame, crimson scan sweep, brass seal (~2.4s, click-through) ---------- */
 
-.iq-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 10040;
-  pointer-events: none;
-  overflow: hidden;
-}
 
-.iq-frame {
-  position: absolute;
-  inset: calc(10px + var(--safe-top)) 10px calc(10px + env(safe-area-inset-bottom,0px));
-  opacity: 0;
-  animation: iqFrame 2.4s ease-out both;
-}
 
-.iq-frame i {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  border: 0 solid var(--orange-text,#d8727e);
-}
 
-.iq-frame i:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-width: 2px 0 0 2px;
-}
 
-.iq-frame i:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-width: 2px 2px 0 0;
-}
 
-.iq-frame i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-width: 0 0 2px 2px;
-}
 
-.iq-frame i:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-width: 0 2px 2px 0;
-}
 
-.iq-frame b {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  font: 700 10px/1 Georgia,'Times New Roman',serif;
-  letter-spacing: .34em;
-  text-indent: .34em;
-  color: var(--red-text,#ec92d0);
-  white-space: nowrap;
-}
 
-@keyframes iqFrame {
-  0% {
-    opacity: 0;
-    transform: scale(1.04);
-  }
 
-  14% {
-    opacity: .95;
-    transform: scale(1);
-  }
 
-  78% {
-    opacity: .95;
-    transform: scale(1);
-  }
 
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
 
-.iq-scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  opacity: 0;
-  background: linear-gradient(90deg,transparent,var(--red,#c94ea6) 18%,var(--red,#c94ea6) 82%,transparent);
-  box-shadow: 0 0 10px 1px var(--red,#c94ea6),0 -26px 38px 6px color-mix(in srgb,var(--red,#c94ea6) 22%,transparent);
-  animation: iqScan 1.35s cubic-bezier(.45,.05,.4,1) .35s both;
-  will-change: transform,opacity;
-}
 
-@keyframes iqScan {
-  0% {
-    opacity: 0;
-    transform: translateY(-6vh);
-  }
 
-  8% {
-    opacity: 1;
-  }
 
-  92% {
-    opacity: 1;
-  }
 
-  100% {
-    opacity: 0;
-    transform: translateY(102vh);
-  }
-}
 
-.iq-seal {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 84px;
-  height: 84px;
-  margin: -42px 0 0 -42px;
-  color: var(--orange-text,#d8727e);
-  opacity: 0;
-  animation: iqSeal 1s cubic-bezier(.2,.8,.2,1) 1.4s both;
-}
 
-.iq-seal svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 6px color-mix(in srgb,var(--orange-text,#d8727e) 50%,transparent));
-}
 
-.iq-seal::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: linear-gradient(115deg,transparent 38%,rgba(255,235,236,.8) 50%,transparent 62%) 130% 0/250% 100% no-repeat;
-  animation: iqGlint .55s ease-in-out 1.8s both;
-}
 
-@keyframes iqSeal {
-  0% {
-    opacity: 0;
-    transform: scale(1.6) rotate(-8deg);
-  }
 
-  28% {
-    opacity: 1;
-    transform: scale(.94) rotate(0);
-  }
 
-  40% {
-    transform: scale(1);
-  }
 
-  78% {
-    opacity: 1;
-    transform: scale(1);
-  }
 
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
 
-@keyframes iqGlint {
-  0% {
-    background-position: 130% 0;
-  }
 
-  100% {
-    background-position: -30% 0;
-  }
-}
 
-.iq-static {
-  display: none;
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 3px color-mix(in srgb,var(--red,#c94ea6) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--orange-text,#d8727e) 55%,transparent);
-}
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
   html[data-inquisition] .kt-mark:not([class*=kt-a-]) {
     animation: none;
   }
 
-  .iq-intro .iq-frame,
-  .iq-intro .iq-scan,
-  .iq-intro .iq-seal,
-  .iq-intro .iq-seal::after {
-    display: none;
-    animation: none;
-  }
+  
 
-  .iq-intro .iq-static {
-    display: block;
-  }
+  
 }
 
 /* ===== light-theme variants for every secret theme =====
@@ -12010,12 +10815,7 @@ html[data-theme="light"][data-votann] body::after {
   width: 100%;
 }
 
-.maps-section-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  margin: 4px 0 0;
-  color: var(--text);
-}
+
 
 .maps-grid {
   display: grid;
@@ -12439,13 +11239,7 @@ html[data-theme="light"][data-votann] body::after {
   display: none;
 }
 
-.md-label {
-  font-size: var(--fs-xs);
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  margin-bottom: 6px;
-}
+
 
 .md-swap {
   flex: 0 0 auto;
@@ -12571,13 +11365,7 @@ html[data-theme="light"][data-votann] body::after {
 /* The faction intros now live in S53 (kt-intro-v2). Only this rule is still needed:
    hide the companion skull and old activation cards while an intro is playing. */
 
-body.kt-cinematic-active .kb,
-body.kt-cinematic-active #custodesIntro,
-body.kt-cinematic-active #iqIntro {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+
 </style>
 
 
@@ -12636,30 +11424,17 @@ html[data-inquisition] .grand-block {
   background: linear-gradient(180deg,#251216 0%,#100d0f 140%) !important;
 }
 
-html[data-inquisition] .iq-frame i {
-  border-color: #a72733;
-}
 
-html[data-inquisition] .iq-frame b {
-  color: #ff9299;
-}
 
-html[data-inquisition] .iq-scan {
-  background: linear-gradient(90deg,transparent,#e12e40 18%,#e12e40 82%,transparent);
-  box-shadow: 0 0 12px 2px rgba(225,46,64,.85),0 -26px 38px 6px rgba(225,46,64,.2);
-}
 
-html[data-inquisition] .iq-seal {
-  color: #d52e3c;
-}
 
-html[data-inquisition] .iq-seal svg {
-  filter: drop-shadow(0 0 8px rgba(213,46,60,.7));
-}
 
-html[data-inquisition] .iq-static {
-  box-shadow: inset 0 0 0 3px rgba(213,46,60,.8),inset 0 0 0 5px rgba(100,20,29,.65);
-}
+
+
+
+
+
+
 
 /* Light mode remains a pale dossier, but its signature is crimson rather than brass. */
 
@@ -12712,86 +11487,22 @@ html[data-theme="light"][data-inquisition] .kt-word i {
      [S08] CSS  |  Theme intro effects: shared palette helpers  |  id="kt-audit-palette"
      ================================================================ -->
 <style id="kt-audit-palette">
-#ktThemeCinematic .ktci-dcol {
-  position: absolute;
-  top: -8%;
-  left: var(--x);
-  display: block;
-  font: 700 11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;
-  color: var(--ktci-accent);
-  text-shadow: 0 0 6px var(--ktci-accent);
-  opacity: 0;
-  pointer-events: none;
-  animation: ktciData var(--dur,3s) linear var(--delay,0s) infinite;
-}
 
-@keyframes ktciData {
-  0% {
-    transform: translateY(-35%);
-    opacity: 0;
-  }
 
-  12% {
-    opacity: .6;
-  }
 
-  85% {
-    opacity: .35;
-  }
 
-  100% {
-    transform: translateY(38%);
-    opacity: 0;
-  }
-}
 
-#ktThemeCinematic .ktci-trace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
 
-#ktThemeCinematic .ktci-trace path {
-  fill: none;
-  stroke: var(--ktci-accent);
-  stroke-width: .35;
-  vector-effect: non-scaling-stroke;
-  opacity: .5;
-  stroke-dasharray: 5 7;
-  animation: ktciTrace 2.2s linear infinite;
-}
 
-#ktThemeCinematic .ktci-trace circle {
-  fill: var(--ktci-accent);
-  opacity: .7;
-  animation: ktciPulseDot 1.4s ease-in-out infinite;
-}
 
-@keyframes ktciTrace {
-  to {
-    stroke-dashoffset: -48;
-  }
-}
 
-@keyframes ktciPulseDot {
-  0%, 100% {
-    opacity: .25;
-  }
 
-  50% {
-    opacity: .95;
-  }
-}
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  #ktThemeCinematic .ktci-dcol,
-  #ktThemeCinematic .ktci-trace path,
-  #ktThemeCinematic .ktci-trace circle {
-    animation: none;
-    opacity: .35;
-  }
+  
 }
 
 /* ===== theme audit overrides: distinct palettes, light-mode tints ===== */
@@ -13209,47 +11920,21 @@ html[data-harlequin] .dice-result.rolling {
 
 /* ===== signature intro: "Curtain Up" (spotlight > curtains part > mask joins > diamond cascade > title > laugh > iris out) ===== */
 
-#ktThemeCinematic.harlequin {
-  background: radial-gradient(ellipse at 50% 40%,#171a30,#07070d 58%,#020204);
-  animation: hqExit var(--duration,5.2s) ease both;
-}
 
-#ktThemeCinematic.harlequin .ktci-targeting,
-#ktThemeCinematic.harlequin .ktci-edgeframe,
-#ktThemeCinematic.harlequin .ktci-scanlines,
-#ktThemeCinematic.harlequin .ktci-glitch {
-  display: none;
-}
 
-#ktThemeCinematic.harlequin .ktci-scene .ktci-atmo {
-  opacity: .5;
-}
 
-#ktThemeCinematic.harlequin .ktci-particle {
-  border-radius: 0;
-  transform: rotate(45deg);
-  background: #f3efe4;
-  box-shadow: none;
-  animation-name: ktciDust;
-  animation-delay: calc(2.5s + var(--delay,0s));
-}
 
-#ktThemeCinematic.harlequin .ktci-particle:nth-child(3n+1) {
-  background: #6f98ff;
-}
 
-#ktThemeCinematic.harlequin .ktci-particle:nth-child(3n+2) {
-  background: #e0394d;
-}
 
-#ktThemeCinematic.harlequin .ktci-rune {
-  color: #92afff;
-}
 
-#ktThemeCinematic.harlequin .ktci-sweep {
-  background: linear-gradient(115deg,transparent 46%,rgba(243,239,228,.1) 49.5%,rgba(243,239,228,.45) 50%,transparent 51.5%);
-  animation: ktciSweep 1.2s 3.2s ease-out both;
-}
+
+
+
+
+
+
+
+
 
 .hq-stage {
   position: absolute;
@@ -13290,32 +11975,13 @@ html[data-harlequin] .dice-result.rolling {
   animation: hqTiles 2.6s 2.2s ease-out both;
 }
 
-.hq-mask {
-  position: absolute;
-  left: 50%;
-  top: 38%;
-  width: min(44vmin,300px);
-  height: min(53vmin,360px);
-  transform: translate(-50%,-50%);
-  display: flex;
-  filter: drop-shadow(0 0 18px rgba(111,152,255,.55));
-  animation: hqMaskGlow 1.2s 2.3s ease-out both;
-}
 
-.hq-half {
-  height: 100%;
-  width: 50%;
-  overflow: hidden;
-  opacity: 0;
-}
 
-.hq-half.l {
-  animation: hqJoinL 1.15s 1.45s cubic-bezier(.2,.8,.2,1) both;
-}
 
-.hq-half.r {
-  animation: hqJoinR 1.15s 1.45s cubic-bezier(.2,.8,.2,1) both;
-}
+
+
+
+
 
 .hq-curtain {
   position: absolute;
@@ -13349,46 +12015,13 @@ html[data-harlequin] .dice-result.rolling {
   animation: hqFlash .7s 3.55s ease-out both;
 }
 
-#ktThemeCinematic.harlequin .ktci-sigil {
-  left: 50%;
-  top: 6%;
-  transform: translateX(-50%);
-  font-size: clamp(46px,9vw,96px);
-  animation: hqSigil 3.2s 1.9s ease both;
-}
 
-#ktThemeCinematic.harlequin .ktci-title {
-  left: 4%;
-  right: 4%;
-  top: 62%;
-  text-align: center;
-  font-family: 'Didot','Bodoni MT',Georgia,serif;
-  font-style: italic;
-  font-weight: 700;
-  text-shadow: 0 4px 22px #000,0 0 26px rgba(111,152,255,.45);
-  animation: hqTitle 2.1s 3.15s cubic-bezier(.2,.8,.2,1) both,hqSplit .5s 3.6s steps(2,end) both;
-}
 
-#ktThemeCinematic.harlequin .ktci-subtitle {
-  left: 0;
-  right: 0;
-  top: 75%;
-  text-align: center;
-  color: #f3efe4;
-  animation: ktciSubtitle .7s 3.4s both;
-}
 
-@keyframes hqExit {
-  0%, 83% {
-    opacity: 1;
-    clip-path: polygon(50% -50%,150% 50%,50% 150%,-50% 50%);
-  }
 
-  100% {
-    opacity: 1;
-    clip-path: polygon(50% 50%,50% 50%,50% 50%,50% 50%);
-  }
-}
+
+
+
 
 @keyframes hqSpot {
   0% {
@@ -13458,59 +12091,11 @@ html[data-harlequin] .dice-result.rolling {
   }
 }
 
-@keyframes hqJoinL {
-  0% {
-    opacity: 0;
-    transform: translateX(-46vmin) rotate(-14deg);
-  }
 
-  25% {
-    opacity: 1;
-  }
 
-  75% {
-    transform: translateX(3px) rotate(1deg);
-  }
 
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-@keyframes hqJoinR {
-  0% {
-    opacity: 0;
-    transform: translateX(46vmin) rotate(14deg);
-  }
 
-  25% {
-    opacity: 1;
-  }
-
-  75% {
-    transform: translateX(-3px) rotate(-1deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hqMaskGlow {
-  0% {
-    filter: drop-shadow(0 0 0 rgba(111,152,255,0));
-  }
-
-  45% {
-    filter: drop-shadow(0 0 34px rgba(243,239,228,.9));
-  }
-
-  100% {
-    filter: drop-shadow(0 0 18px rgba(111,152,255,.55));
-  }
-}
 
 @keyframes hqFlash {
   0% {
@@ -13526,102 +12111,32 @@ html[data-harlequin] .dice-result.rolling {
   }
 }
 
-@keyframes hqSigil {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) rotate(-90deg) scale(.4);
-  }
 
-  35%, 80% {
-    opacity: .95;
-    transform: translateX(-50%) rotate(0) scale(1);
-  }
 
-  100% {
-    opacity: .4;
-    transform: translateX(-50%) rotate(0) scale(1);
-  }
-}
 
-@keyframes hqTitle {
-  0% {
-    opacity: 0;
-    letter-spacing: .9em;
-    filter: blur(8px);
-  }
 
-  55% {
-    opacity: 1;
-    filter: none;
-  }
 
-  100% {
-    opacity: 1;
-    letter-spacing: .2em;
-    filter: none;
-  }
-}
-
-@keyframes hqSplit {
-  0% {
-    text-shadow: -4px 0 #e0394d,4px 0 #4f7dff,0 4px 22px #000;
-  }
-
-  50% {
-    text-shadow: 3px 0 #e0394d,-3px 0 #4f7dff,0 4px 22px #000;
-  }
-
-  100% {
-    text-shadow: 0 4px 22px #000,0 0 26px rgba(111,152,255,.45);
-  }
-}
 
 @media (max-width:520px) {
-  #ktThemeCinematic.harlequin .ktci-title {
-    top: 60%;
-    letter-spacing: .12em;
-  }
+  
 
-  .hq-mask {
-    top: 35%;
-  }
+  
 }
 
 /* reduced motion: a still, complete title card (no movement) */
 
 @media (prefers-reduced-motion:reduce) {
-  #ktThemeCinematic.harlequin, #ktThemeCinematic.harlequin * {
-    animation: none !important;
-  }
+  
 
-  #ktThemeCinematic.harlequin .hq-curtain,
-  #ktThemeCinematic.harlequin .hq-flash,
-  #ktThemeCinematic.harlequin .hq-spot,
-  #ktThemeCinematic.harlequin .ktci-particle,
-  #ktThemeCinematic.harlequin .ktci-sweep {
-    display: none;
-  }
+  
 
-  #ktThemeCinematic.harlequin .hq-half,
-  #ktThemeCinematic.harlequin .hq-lattice,
-  #ktThemeCinematic.harlequin .hq-tiles,
-  #ktThemeCinematic.harlequin .ktci-title,
-  #ktThemeCinematic.harlequin .ktci-subtitle,
-  #ktThemeCinematic.harlequin .ktci-sigil {
-    opacity: 1;
-  }
+  
 
-  #ktThemeCinematic.harlequin .hq-lattice {
-    opacity: .6;
-  }
+  
 
-  #ktThemeCinematic.harlequin .hq-tiles {
-    opacity: .5;
-  }
+  
 
-  #ktThemeCinematic.harlequin .ktci-title {
-    letter-spacing: .2em;
-  }
+  
 }
 </style>
 
@@ -14206,47 +12721,21 @@ html[data-astramilitarum] .dice-result.rolling {
 
 /* ===== signature intro: "Cadia Stands" (searchlights > barrage > the line forms > las volleys > Aquila stamp > stencil title > dawn wipe) ===== */
 
-#ktThemeCinematic.astramilitarum {
-  background: linear-gradient(180deg,#05060a 0%,#10130b 55%,#1b1f12 100%);
-  animation: amExit var(--duration,5s) ease both;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-targeting,
-#ktThemeCinematic.astramilitarum .ktci-edgeframe,
-#ktThemeCinematic.astramilitarum .ktci-scanlines,
-#ktThemeCinematic.astramilitarum .ktci-glitch,
-#ktThemeCinematic.astramilitarum .ktci-sigil,
-#ktThemeCinematic.astramilitarum .ktci-rings {
-  display: none;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-scene .ktci-atmo {
-  opacity: .28;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-rune {
-  color: #c9a43c;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-particle {
-  border-radius: 1px;
-  background: #d8d2b0;
-  box-shadow: none;
-  animation-name: ktciDust;
-  animation-delay: calc(1.2s + var(--delay,0s));
-}
 
-#ktThemeCinematic.astramilitarum .ktci-particle:nth-child(3n+1) {
-  background: #e0482f;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-particle:nth-child(3n+2) {
-  background: #c9a43c;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-sweep {
-  display: none;
-}
+
+
+
+
+
+
+
+
 
 .am-stage {
   position: absolute;
@@ -14343,22 +12832,9 @@ html[data-astramilitarum] .dice-result.rolling {
   animation: amBolt .6s var(--bd) cubic-bezier(.3,.2,.6,1) both;
 }
 
-.am-plate {
-  position: absolute;
-  left: 50%;
-  top: 35%;
-  width: min(40vmin,260px);
-  aspect-ratio: 1;
-  transform: translate(-50%,-50%);
-  opacity: 0;
-  animation: amStamp .95s 2.75s cubic-bezier(.2,.8,.2,1) both;
-}
 
-.am-plate svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 6px 14px rgba(0,0,0,.7));
-}
+
+
 
 .am-shock {
   position: absolute;
@@ -14382,39 +12858,11 @@ html[data-astramilitarum] .dice-result.rolling {
   animation: amDawn .9s 4.05s ease-in both;
 }
 
-#ktThemeCinematic.astramilitarum .ktci-title {
-  left: 4%;
-  right: 4%;
-  top: 64%;
-  text-align: center;
-  font-family: 'Impact','Haettenschweiler','Arial Narrow Bold',sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  color: #ebe6cf;
-  text-shadow: 0 4px 18px #000,0 0 22px rgba(201,164,60,.4);
-  animation: amTitle .9s 3.3s cubic-bezier(.2,.8,.2,1) both,amHit .26s 3.55s ease-out both;
-}
 
-#ktThemeCinematic.astramilitarum .ktci-subtitle {
-  left: 0;
-  right: 0;
-  top: 77%;
-  text-align: center;
-  color: #e0c26a;
-  animation: ktciSubtitle .7s 4s both;
-}
 
-@keyframes amExit {
-  0%, 80% {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
 
-  100% {
-    opacity: 1;
-    clip-path: inset(0 0 100% 0);
-  }
-}
+
+
 
 @keyframes amHaze {
   from {
@@ -14436,33 +12884,9 @@ html[data-astramilitarum] .dice-result.rolling {
   }
 }
 
-@keyframes amSwL {
-  0% {
-    transform: rotate(-34deg);
-  }
 
-  50% {
-    transform: rotate(16deg);
-  }
 
-  100% {
-    transform: rotate(-8deg);
-  }
-}
 
-@keyframes amSwR {
-  0% {
-    transform: rotate(34deg);
-  }
-
-  50% {
-    transform: rotate(-16deg);
-  }
-
-  100% {
-    transform: rotate(8deg);
-  }
-}
 
 @keyframes amFlash {
   0% {
@@ -14522,26 +12946,7 @@ html[data-astramilitarum] .dice-result.rolling {
   }
 }
 
-@keyframes amStamp {
-  0% {
-    opacity: 0;
-    transform: translate(-50%,-50%) scale(1.9) rotate(-4deg);
-  }
 
-  45% {
-    opacity: 1;
-    transform: translate(-50%,-50%) scale(.95) rotate(0);
-  }
-
-  65% {
-    transform: translate(-50%,-50%) scale(1.03);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate(-50%,-50%) scale(1);
-  }
-}
 
 @keyframes amShock {
   0% {
@@ -14555,38 +12960,9 @@ html[data-astramilitarum] .dice-result.rolling {
   }
 }
 
-@keyframes amTitle {
-  0% {
-    opacity: 0;
-    letter-spacing: .7em;
-    filter: blur(6px);
-  }
 
-  60% {
-    opacity: 1;
-    filter: none;
-  }
 
-  100% {
-    opacity: 1;
-    letter-spacing: .1em;
-    filter: none;
-  }
-}
 
-@keyframes amHit {
-  0%, 100% {
-    transform: translate(0,0);
-  }
-
-  30% {
-    transform: translate(0,5px);
-  }
-
-  60% {
-    transform: translate(0,-3px);
-  }
-}
 
 @keyframes amDawn {
   from {
@@ -14599,10 +12975,7 @@ html[data-astramilitarum] .dice-result.rolling {
 }
 
 @media (max-width:520px) {
-  #ktThemeCinematic.astramilitarum .ktci-title {
-    top: 62%;
-    letter-spacing: .06em;
-  }
+  
 
   .am-plate, .am-shock {
     top: 33%;
@@ -14612,33 +12985,15 @@ html[data-astramilitarum] .dice-result.rolling {
 /* reduced motion: a still, complete title card (no movement) */
 
 @media (prefers-reduced-motion:reduce) {
-  #ktThemeCinematic.astramilitarum, #ktThemeCinematic.astramilitarum * {
-    animation: none !important;
-  }
+  
 
-  #ktThemeCinematic.astramilitarum .am-beam,
-  #ktThemeCinematic.astramilitarum .am-flash,
-  #ktThemeCinematic.astramilitarum .am-bolts,
-  #ktThemeCinematic.astramilitarum .am-shock,
-  #ktThemeCinematic.astramilitarum .am-dawn,
-  #ktThemeCinematic.astramilitarum .ktci-particle {
-    display: none;
-  }
+  
 
-  #ktThemeCinematic.astramilitarum .am-haze,
-  #ktThemeCinematic.astramilitarum .am-plate,
-  #ktThemeCinematic.astramilitarum .ktci-title,
-  #ktThemeCinematic.astramilitarum .ktci-subtitle {
-    opacity: 1;
-  }
+  
 
-  #ktThemeCinematic.astramilitarum .am-line {
-    transform: none;
-  }
+  
 
-  #ktThemeCinematic.astramilitarum .ktci-title {
-    letter-spacing: .1em;
-  }
+  
 }
 </style>
 
@@ -15346,6 +13701,14 @@ button.ghost-btn.kt-back {
      ================================================================ -->
 <script id="kt-dismiss-js">
 /* Tap or swipe (any direction) to dismiss a speech bubble. Uses translate/scale so it layers over theme transforms. */
+window.ktAnimOut=function(el,done){
+  if(el.ktClosing)return;
+  var fx=document.documentElement.getAttribute('data-fx');
+  if(!el.animate||document.hidden||fx==='reduced'||fx==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return;}
+  el.ktClosing=true;
+  var a=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px)'}],{duration:220,easing:'ease-in',fill:'forwards'});
+  a.onfinish=a.oncancel=function(){a.onfinish=a.oncancel=null;el.ktClosing=false;done();a.cancel();};
+};
 window.ktDismissable=function(el,isOpen,done){
   var start=null,anim=null,dx=0,dy=0;
   function calm(){
@@ -17969,7 +16332,7 @@ function setApprovedOps(ver){
   const newCrit = critSel ? critSel.value : '';
   renderCritOpPanel(newCrit);
   renderTable();
-  if(document.getElementById('tacBrowserView') && document.getElementById('tacBrowserView').style.display !== 'none') renderTacOpBrowser();
+
   saveState();
   const cleared = [hadTac ? 'Tac Op picks' : '', oldCrit && oldCrit !== newCrit ? 'the Crit Op' : ''].filter(Boolean);
   if(typeof ktToast === 'function') ktToast(`Using ${ver === '2025' ? '2026' : '2025'} Approved Ops` + (cleared.length ? ` - ${cleared.join(' and ')} cleared` : ''));
@@ -18012,25 +16375,8 @@ function playerTacCats(p){
 function playerTeamNames(p){
   return playerTeamIds(p).map(id => { const t = KILL_TEAMS_FLAT.find(x => x.id === id); return t ? t.name : ''; }).filter(Boolean);
 }
-function tacBrowserPlayer(){
-  return tacBrowserPlayerId == null ? null : (players.find(pl => pl.id === tacBrowserPlayerId) || null);
-}
 function listJoin(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
 
-function openTacOpBrowser(playerId){
-  if(!document.getElementById('tacBrowserView')) return;   // Cards page removed: Tac Ops are browsed in the dropdown picker
-  tacBrowserPlayerId = (playerId == null) ? null : Number(playerId);
-  const cats = playerTacCats(tacBrowserPlayer());
-  if(cats) tacBrowserActiveCats = new Set(cats);   // open on the team's archetypes; the rest stay a tap away
-  tacBrowserScrollY = window.scrollY || window.pageYOffset || 0;
-  document.getElementById('mainView').style.display = 'none';
-  const ktView = document.getElementById('killTeamsView');
-  if(ktView) ktView.style.display = 'none';
-  document.getElementById('tacBrowserView').style.display = 'flex';
-  animateViewEntry(document.getElementById('tacBrowserView'));
-  renderTacOpBrowser();
-  window.scrollTo(0, 0);
-}
 
 function closeTacOpBrowser(){
   if(!document.getElementById('tacBrowserView')) return;
@@ -18040,39 +16386,9 @@ function closeTacOpBrowser(){
   window.scrollTo(0, tacBrowserScrollY);
 }
 
-function selectTacOpFromBrowser(idx){
-  const p = tacBrowserPlayer();
-  if(!p) return;
-  closeTacOpBrowser();
-  const sel = document.querySelector(`#tableWrap .tac-op-select[data-player="${p.id}"]`);
-  if(!sel) return;
-  sel.value = String(idx);
-  if(sel.value !== String(idx)) return;
-  sel.dispatchEvent(new Event('change', {bubbles:true}));   // same path as picking it in the dropdown
-}
 
-function tacBrowserSelectRow(card, key){
-  const p = tacBrowserPlayer();
-  if(!p || (p.tacOp !== '' && p.tacOp != null)) return '';
-  const cats = playerTacCats(p);
-  if(cats && !cats.has(card.category)){
-    return `<div class="tac-select-row"><span class="tac-select-note">Not available to ${escapeHtml(listJoin(playerTeamNames(p)))}</span></div>`;
-  }
-  return `<div class="tac-select-row"><button type="button" class="tac-select-btn" data-select-tac="${key}">Select Tac Op</button></div>`;
-}
 
-function toggleTacBrowserCat(cat){
-  if(tacBrowserActiveCats.has(cat)) tacBrowserActiveCats.delete(cat);
-  else tacBrowserActiveCats.add(cat);
-  renderTacOpBrowser();
-  saveState();
-}
 
-function setAllTacBrowserCats(on){
-  tacBrowserActiveCats = on ? new Set(TAC_BROWSER_CATEGORIES) : new Set();
-  renderTacOpBrowser();
-  saveState();
-}
 
 /* Renders a single reference card for the browser. Reuses buildCritOpColumns() /
    renderCritOpBlock() (defined below) - same helpers the Crit Op / Tac Op panels use -
@@ -18080,116 +16396,10 @@ function setAllTacBrowserCats(on){
    per category via the data-cat attribute (styled in CSS). Collapsible exactly like the
    revealed Tac Op card on the scoring page (renderTacOpBlock): tap the header to
    minimize/expand, tracked per-card via its index in TAC_OP_CARDS_DATA. */
-function renderTacOpBrowserCard(card){
-  const key = TAC_OP_CARDS_DATA.indexOf(card);
-  const minimized = tacBrowserMinimized.has(key);
-
-  if(minimized){
-    return `
-      <div class="critop-panel visible" data-cat="${escapeHtml(card.category)}" data-card-key="${key}" data-state="closed">
-        <div class="critop-header">
-          <span class="tag">${escapeHtml(card.category)}</span>
-          <span class="name">${escapeHtml(card.opname)}</span>
-          <span class="chevron" aria-hidden="true">&#9662;</span>
-        </div>
-      </div>`;
-  }
-
-  const cols = buildCritOpColumns(card.blocks || []);
-  const colsHtml = cols.map(col => `
-    <div class="critop-col">
-      ${col.title ? `<div class="critop-col-title">${escapeHtml(col.title)}</div>` : ''}
-      ${col.items.map(renderCritOpBlock).join('')}
-    </div>
-  `).join('');
-
-  return `
-    <div class="critop-panel visible" data-cat="${escapeHtml(card.category)}" data-card-key="${key}" data-state="open">
-      <div class="critop-header">
-        <span class="tag">${escapeHtml(card.category)}</span>
-        <span class="name">${escapeHtml(card.opname)}</span>
-        <span class="chevron" aria-hidden="true">&#9662;</span>
-      </div>
-      <div class="critop-body">${colsHtml}${tacBrowserSelectRow(card, key)}</div>
-    </div>`;
-}
 
 /* tap anywhere on a browser card to minimize it; tap the minimized bar to open it again -
    same interaction/animation as the revealed Tac Op card on the scoring page. */
-function attachTacBrowserCardListeners(cardsEl){
-  cardsEl.querySelectorAll('.tac-select-btn[data-select-tac]').forEach(btn => {
-    btn.addEventListener('click', () => selectTacOpFromBrowser(Number(btn.dataset.selectTac)));
-  });
-  cardsEl.querySelectorAll('.critop-panel[data-card-key]').forEach(panelEl => {
-    panelEl.addEventListener('click', e => {
-      if(ignoreCardTap(e)) return;
-      const key = Number(panelEl.dataset.cardKey);
-      const body = panelEl.querySelector('.critop-body');
 
-      if(!tacBrowserMinimized.has(key)){                 // closing: slide the body shut, then swap to the header-only bar
-        tacBrowserMinimized.add(key);
-        panelEl.dataset.state = 'closed';
-        saveState();
-        const browserStateVersion = remoteStateVersion;
-        if(body) slideBody(body, false, () => {
-          if(browserStateVersion !== remoteStateVersion) return;
-          if(tacBrowserMinimized.has(key)) renderTacOpBrowser();
-        });
-        else if(browserStateVersion === remoteStateVersion) renderTacOpBrowser();
-      } else {                                            // opening
-        tacBrowserMinimized.delete(key);
-        saveState();
-        if(body){                                         // tapped mid-close: just reverse the slide
-          panelEl.dataset.state = 'open';
-          slideBody(body, true);
-        } else {
-          pendingTacBrowserOpen = key;                     // render the full card, then slide its body open
-          renderTacOpBrowser();
-        }
-      }
-    });
-  });
-}
-
-function tacCatLabel(c){ return String(c).toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase()); }
-function renderTacOpBrowser(){
-  const togglesEl = document.getElementById('tacBrowserToggles');
-  const cardsEl = document.getElementById('tacBrowserCards');
-  if(!togglesEl || !cardsEl) return;
-
-  const ctxEl = document.getElementById('tacBrowserContext');
-  if(ctxEl){
-    const p = tacBrowserPlayer(), cats = playerTacCats(p);
-    let txt = '';
-    if(p && cats) txt = `${listJoin(playerTeamNames(p))}: ${listJoin([...cats].map(tacCatLabel))}`;
-    if(p && p.tacOp !== '' && p.tacOp != null) txt += (txt ? '. ' : '') + 'Tac Op already chosen. Use Override to change it.';
-    ctxEl.textContent = txt;
-    ctxEl.hidden = !txt;
-  }
-
-  togglesEl.innerHTML = TAC_BROWSER_CATEGORIES.map(cat => `
-    <button type="button" class="tac-toggle-btn${tacBrowserActiveCats.has(cat) ? ' active' : ''}" data-cat="${escapeHtml(cat)}" onclick="toggleTacBrowserCat('${cat.replace(/'/g,"\\'")}')"><span class="cat-dot" aria-hidden="true"></span>${escapeHtml(tacCatLabel(cat))}</button>
-  `).join('');
-
-  if(tacBrowserActiveCats.size === 0){
-    cardsEl.innerHTML = `<div class="tac-browser-empty">Select a category above to view its Tac Op cards.</div>`;
-    return;
-  }
-
-  cardsEl.innerHTML = TAC_BROWSER_CATEGORIES
-    .filter(cat => tacBrowserActiveCats.has(cat))
-    .map(cat => TAC_OP_CARDS_DATA.filter(card => card.category === cat).map(renderTacOpBrowserCard).join(''))
-    .join('');
-
-  attachTacBrowserCardListeners(cardsEl);
-
-  if(pendingTacBrowserOpen !== null){
-    const panel = cardsEl.querySelector(`.critop-panel[data-card-key="${pendingTacBrowserOpen}"]`);
-    pendingTacBrowserOpen = null;
-    const body = panel && panel.querySelector('.critop-body');
-    if(body) slideBody(body, true);   // same open animation as the rules panels
-  }
-}
 
 /* ---------- Kill Teams browser (full-screen reference + randomizer) ---------- */
 const KILL_TEAMS_DATA = [
@@ -19289,14 +17499,6 @@ function killTeamBlockHTML(p){
     </div>`;
 }
 
-function teamSizeHTML(p){
-  return `
-    <div class="wide-row team-size-row">
-      <label>Team size:
-        <input type="number" inputmode="numeric" step="1" min="5" max="14" value="${p.teamSize}" data-player="${p.id}" data-field="teamSize" placeholder="5-14"${anyVPScored() ? ' disabled' : ''}>
-      </label>
-    </div>`;
-}
 
 function killBonusHTML(p){
   const grade = computeOfficialKillTotal(p).finalGrade;
@@ -20100,31 +18302,6 @@ function attachListeners(wrap){
         players.forEach(pl => enforceOpCap(pl, 'kill'));
       }
       renderTable();
-    });
-  });
-
-  wrap.querySelectorAll('input[data-field="teamSize"]').forEach(inp=>{
-    inp.addEventListener('input', ()=>{
-      const p = players.find(pl => pl.id === Number(inp.dataset.player));
-      if(!p || anyVPScored()) return;
-      const digits = String(inp.value).replace(/\D/g,'').slice(0,2);
-      if(digits !== inp.value) inp.value = digits;
-      const cleanSize = sanitizeTeamSize(digits); /* stays blank until the value is within range */
-      p.teamSize = cleanSize;
-      /* this player's team size is the enemy size for everyone else,
-         so refresh every player's kill cap/grade, not just this one */
-      players.forEach(pl => enforceOpCap(pl, 'kill'));
-      players.forEach(pl => updateLiveCells(pl, wrap));
-      applySetupLock(); /* re-enable/disable the steppers as the team size changes */
-    });
-    inp.addEventListener('keydown', e=>{ if(['e','E','+','-','.',','].includes(e.key)) e.preventDefault(); });
-    inp.addEventListener('focus', ()=> inp.select());
-    inp.addEventListener('change', ()=>{
-      if(inp.value && !sanitizeTeamSize(inp.value)){
-        inp.value = '';
-        playAnimClass(inp,'score-invalid-anim',380);
-        ktToast('Team size must be ' + TEAM_SIZE_MIN + ' to ' + TEAM_SIZE_MAX + '.');
-      }
     });
   });
 
@@ -27610,7 +25787,13 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     var dur=a==='zoom'?1700:a==='drop'?1300:1050;
     setTimeout(function(){m.className='kt-mark';if(hd)hd.style.zIndex='';busy=false;},dur);
   }
-  window.ktSkull={react:function(a,text,rareFlag,set){
+  function hush(){
+    clearTimeout(t1);clearInterval(tyB);clearTimeout(tyD);
+    if(!bub)return;
+    if(bub.ktReset)bub.ktReset();
+    bub.style.transition='none';bub.classList.remove('on');void bub.offsetWidth;bub.style.transition='';
+  }
+  window.ktSkull={hush:hush,react:function(a,text,rareFlag,set){
     if(busy)return false;
     busy=true;
     m.className='kt-mark kt-a-'+a;
@@ -27661,15 +25844,9 @@ var inquisitionLines=["This conversation is being entered into the record.","You
      so adding more themes never needs the old removeAttribute lists updated */
 
   /* Custodes theme activation: click-through 2.4s Golden Sentinel intro. */
-  var custodesIntroTimer=0;
-  function clearCustodesIntro(){
-    clearTimeout(custodesIntroTimer);
-    var old=document.getElementById('custodesIntro');
-    if(old&&old.parentNode)old.parentNode.removeChild(old);
-  }
   function custodesOn(){clearAllThemes();root.setAttribute('data-custodes','1');setMeta(root.getAttribute('data-theme')==='light'?'#f5f0e3':'#0c0b0a');}
   function custodesOff(){
-    clearCustodesIntro();
+
     clearAllThemes();
     setMeta(root.getAttribute('data-theme')==='light'?'#eef1f4':'#14181d');
     var f=document.createElement('div');
@@ -27758,23 +25935,6 @@ var inquisitionLines=["This conversation is being entered into the record.","You
       });
     }catch(e){
     }
-  }
-  function amStageHTML(){
-    var h='<div class="am-stage" aria-hidden="true"><div class="am-haze"></div>';
-    h+='<i class="am-beam" style="--bx:28%;--sw:amSwL"></i><i class="am-beam" style="--bx:72%;--sw:amSwR"></i>';
-    [['22%','.85s'],['68%','1.45s'],['45%','2s']].forEach(function(f){h+='<i class="am-flash" style="--fx:'+f[0]+';--fd:'+f[1]+'"></i>';});
-    /* ruined skyline and trench parapet */
-    h+='<div class="am-horizon"><svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" focusable="false"><path fill="#0a0c07" d="M0 220V150L40 146L60 118L74 122L86 70L96 66L104 124L150 130L170 100L186 104L200 40L208 36L214 106L250 110L262 140L330 138L350 112L372 116L384 84L392 80L400 118L470 126L498 96L520 100L534 56L544 52L550 104L600 112L630 140L690 134L712 108L728 112L740 78L748 76L754 116L800 126V220Z"/><path fill="#14170d" d="M0 220V176L120 170L190 178L300 168L420 176L560 170L700 178L800 170V220Z"/></svg></div>';
-    /* the line forms: a row of helmeted silhouettes with rifles at the slope */
-    h+='<div class="am-line"><svg viewBox="0 0 1300 200" preserveAspectRatio="xMidYMax slice" focusable="false"><rect y="150" width="1300" height="50" fill="#070806"/>';
-    for(var i=0;i<13;i++){var x=50+i*100;h+='<g transform="translate('+x+' 0)"><path fill="#0d0f09" d="M-26 150C-26 100 -12 78 0 78C12 78 26 100 26 150Z"/><path fill="#161a0e" d="M-34 104Q0 70 34 104L40 110L-40 110Z"/><path fill="#0d0f09" d="M-44 112H44L40 118H-40Z"/><rect x="'+(i%2?8:-12)+'" y="40" width="4" height="110" fill="#0d0f09" transform="rotate('+(i%2?12:-12)+' 0 150)"/></g>';}
-    h+='</svg></div>';
-    /* three las volleys across the field */
-    h+='<div class="am-bolts">';
-    for(var v=0;v<3;v++)for(var b=0;b<8;b++)h+='<i class="am-bolt" style="--by:'+((b*13+v*5)%100)+'%;--bd:'+(2.4+v*.5+b*.035).toFixed(3)+'s"></i>';
-    h+='</div>';
-    h+='<i class="am-shock"></i><div class="am-dawn"></div></div>';
-    return h;
   }
   function astramilitarumOn(){
     amSfxClear();clearAllThemes();root.setAttribute('data-astramilitarum','1');setMeta(root.getAttribute('data-theme')==='light'?'#e6e3cd':'#0e1009');
@@ -27948,7 +26108,6 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     if(!ov||ov.classList.contains('kt-skipping'))return;
     ov.classList.add('kt-skipping');
     clearTimeout(ktThemeIntroTimer);ktThemeIntroTimer=0;
-    if(window.KTX)KTX.stop();
     if(window.KTI)KTI.stop();
     try{if(typeof hqSfxClear==='function')hqSfxClear();}catch(e){}
     try{if(typeof amSfxClear==='function')amSfxClear();}catch(e){}
@@ -27963,7 +26122,6 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ktIntroEl())skipKTThemeIntro();});
   function clearKTThemeIntro(){
     clearTimeout(ktThemeIntroTimer);
-    if(window.KTX)KTX.stop();
     if(window.KTI)KTI.stop();
     var old=ktIntroEl();
     if(old&&old.parentNode)old.parentNode.removeChild(old);
@@ -27988,42 +26146,6 @@ var inquisitionLines=["This conversation is being entered into the record.","You
         return;
       }
     }
-    var ov=document.createElement('div');ov.id='ktThemeCinematic';ov.className=d.motion;
-    ov.style.setProperty('--ktci-accent',d.accent);ov.style.setProperty('--duration',(d.duration/1000)+'s');
-    ov.setAttribute('aria-hidden','true');
-    var particles='';
-    var count=(d.motion==='shock'||d.motion==='blade'||d.motion==='blood')?26:20;
-    for(var i=0;i<count;i++){
-      particles+='<i class="ktci-particle" style="--x:'+(2+((i*37)%96))+'%;--y:'+(3+((i*53)%94))+'%;--size:'+(2+(i%5)*2)+'px;--delay:'+(-((i%7)*.28))+'s;--drift:'+((i%2?1:-1)*(15+(i%6)*12))+'px"></i>';
-    }
-    var data='';if(d.motion==='scan'){var hx=['A','F','3','7','C','E'];for(var dc=0;dc<16;dc++){var dcol='';for(var dr=0;dr<24;dr++)dcol+=(((dc*7+dr*13)%5<2)?'1':(((dc+dr)%3)?'0':hx[(dc*dr)%6]))+'<br>';data+='<i class="ktci-dcol" style="--x:'+(2+dc*6)+'%;--delay:'+(-((dc%6)*.55))+'s;--dur:'+(2.8+(dc%5)*.45)+'s">'+dcol+'</i>';}data+='<svg class="ktci-trace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18H30L36 24H100"/><path d="M0 50H18L24 44H55L61 50H100"/><path d="M0 80H40L46 74H100"/><path d="M22 0V28L28 34V100"/><path d="M78 0V42L72 48V100"/><circle cx="36" cy="24" r="1"/><circle cx="61" cy="50" r="1"/><circle cx="46" cy="74" r="1"/></svg>';}
-    var streaks='';if(d.motion==='beam'){for(var j=0;j<4;j++)streaks+='<i class="ktci-streak" style="--y:'+(18+j*19)+'%"></i>';}
-    var runes='';var RS={'blood-god':['☠','⚔','✖','ᚷ','♦','✶'],nurgle:['☣','✿','❋','◍','☠','✺'],tauva:['◈','◇','✦','⌬','◎','⟡'],imperium:['⚜','✠','✚','☩','⚔','✦'],necron:['☥','⌬','⟁','◬','⏣','◈'],aeldari:['ᚱ','✧','⟡','☾','❖','◇'],ork:['✸','☠','⚙','✖','ᛉ','▲'],tyranid:['✺','◍','⌇','⟁','✢','☣'],slaanesh:['❦','✧','❀','♥','☾','✦'],tzeentch:['◈','⟡','☾','✧','◬','⌬'],votann:['⛏','⚙','◆','▣','⬢','✦'],kroot:['❖','➳','✧','⌖','◗','☘'],admech:['⚙','01','10','⌬','▣','◈'],drukhari:['⚔','✖','☠','⟁','✶','☾'],deathwatch:['⛨','✚','⌖','◈','▲','✖'],sisters:['✚','☩','✠','✦','⚜','☀'],inquisition:['⚖','☩','✠','⌖','◈','✦'],custodes:['✺','✦','☀','◈','⟡','✧'],harlequin:['◆','◇','✦','◈','❖','◆'],astramilitarum:['✪','✠','⚔','★','▲','⌖'],ultramarines:['⛨','✠','⚜','✦','◈','✦']};
-    var runeSet=RS[key]||['✦','◈','⟡','✧'];
-    for(var q=0;q<12;q++)runes+='<i class="ktci-rune" style="--x:'+((q*31+7)%94)+'%;--y:'+((q*47+9)%86)+'%;--size:'+(16+(q%4)*8)+'px;--delay:'+((q%6)*.16)+'s;--dx:'+((q%2?1:-1)*(12+q*2))+'px">'+runeSet[(q+(key.length*3))%runeSet.length]+'</i>';
-    ov.innerHTML='<div class="ktci-scene">'+particles+streaks+data+'<div class="ktci-atmo"><div class="ktci-rings"></div>'+runes+'</div><div class="ktci-scanlines"></div><div class="ktci-glitch"></div><div class="ktci-targeting" aria-hidden="true"><i></i><b></b><em></em></div><div class="ktci-edgeframe" aria-hidden="true"></div><div class="ktci-sweep" aria-hidden="true"></div></div><div class="ktci-sigil">'+d.sigil+'</div>'+ 
-      '<h1 class="ktci-title">'+d.label+'</h1><span class="ktci-subtitle">'+d.subtitle+'</span>';
-    if(d.motion==='harlequin')ov.insertAdjacentHTML('afterbegin',"<div class=\"hq-stage\" aria-hidden=\"true\"><div class=\"hq-spot\"></div><div class=\"hq-lattice\"></div><div class=\"hq-tiles\"></div><div class=\"hq-curtain l\"></div><div class=\"hq-curtain r\"></div><div class=\"hq-flash\"></div></div>");
-    if(d.motion==='harlequin'&&window.hqPaintCanvases){try{window.hqPaintCanvases(ov);}catch(e){}}
-    if(d.motion==='astramilitarum')ov.insertAdjacentHTML('afterbegin',amStageHTML());
-    if(window.KTX&&KTX.has(key)){ov.insertAdjacentHTML('afterbegin',KTX.html(key));KTX.sound(key);}
-    if(window.KTLOGO&&KTLOGO.has(key)){ov.classList.add('kxl-on');ov.setAttribute('data-kxl',key);ov.insertAdjacentHTML('beforeend',KTLOGO.layer(key));}
-    ov.addEventListener('click',skipKTThemeIntro);
-    document.body.classList.add('kt-cinematic-active');document.body.appendChild(ov);
-    /* Parallax follows pointer subtly and is removed with the overlay. */
-    var atmo=ov.querySelector('.ktci-atmo');
-    var moveFn=function(ev){
-      var x=(ev.clientX/window.innerWidth-.5)*-12,y=(ev.clientY/window.innerHeight-.5)*-10;
-      atmo.style.setProperty('--px',x+'px');
-      atmo.style.setProperty('--py',y+'px');
-    };
-    ov.addEventListener('pointermove',moveFn,{passive:true});
-    var duration=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?(d.reducedMs||250):d.duration;
-    ktThemeIntroTimer=setTimeout(function(){
-      var card=ktIntroEl();if(card&&card.parentNode)card.parentNode.removeChild(card);
-      ktThemeIntroTimer=0;
-      ktThemeHideTimer=setTimeout(function(){if(!ktIntroEl())document.body.classList.remove('kt-cinematic-active');},2200);
-    },duration);
   }
   var wantTheme='none',applying=false,introQueuedFor=null;
   window.ktApplyTheme=function(v){
@@ -28073,11 +26195,9 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   function chaosOn(){
     busy=true;
     clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     beepSeq([[70,.7,'sawtooth',.12,0],[60,.8,'sawtooth',.12,500],[90,.5,'square',.08,1100],[50,1.2,'sawtooth',.14,1500]]);
     setTimeout(function(){if(wantTheme!=='blood-god')return;root.setAttribute('data-chaos','1');setMeta('#0b0506');embers(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function chaosOff(){
     busy=true;var f=document.createElement('div');f.className='kt-flash';document.body.appendChild(f);setTimeout(function(){f.remove();},550);
@@ -28111,11 +26231,9 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   function nurgleOn(){
     busy=true;
     clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     beepSeq([[52,.7,'sawtooth',.11,0],[42,.8,'sawtooth',.12,500],[64,.5,'triangle',.09,1100],[36,1.2,'sawtooth',.13,1500],[80,.25,'triangle',.08,1800]]);
     setTimeout(function(){if(wantTheme!=='nurgle')return;root.setAttribute('data-nurgle','1');setMeta('#0b0f06');spores(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function nurgleOff(){
     busy=true;
@@ -28162,12 +26280,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   function tauvaOn(){
     busy=true;
     clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* serene ascending chime, resolving into a hum */
     beepSeq([[392,.14,'sine',.08,0],[523,.14,'sine',.08,180],[659,.16,'sine',.08,360],[784,.22,'sine',.08,540],[1047,.5,'sine',.05,740],[131,1.1,'sine',.06,1300]]);
     setTimeout(function(){if(wantTheme!=='tauva')return;root.setAttribute('data-tauva','1');setMeta('#060c14');motes(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function tauvaOff(){
     busy=true;
@@ -28212,12 +26328,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   function imperiumOn(){
     busy=true;
     clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* solemn cathedral swell: deep bell, rising choir of sines, golden shimmer */
     beepSeq([[65,.9,'sine',.13,0],[131,.7,'sine',.1,400],[196,.5,'sine',.08,800],[262,.5,'sine',.08,1000],[330,.4,'sine',.07,1200],[392,.5,'sine',.08,1400],[523,.8,'sine',.06,1700],[98,1.4,'sine',.1,2100]]);
     setTimeout(function(){if(wantTheme!=='imperium')return;root.setAttribute('data-imperium','1');setMeta('#0a0806');candles(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function imperiumOff(){
     busy=true;
@@ -28269,12 +26383,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   function necronOn(){
     busy=true;
     clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* deep stone groan, rising gauss whine, crackle */
     beepSeq([[36,1.1,'sawtooth',.13,0],[42,.9,'sawtooth',.12,600],[55,.7,'sine',.1,1100],[70,.6,'square',.07,1600],[95,.5,'triangle',.06,2100],[140,.4,'square',.06,2600],[210,.8,'sawtooth',.08,3100],[28,.1,'sawtooth',.14,3600]]);
     setTimeout(function(){if(wantTheme!=='necron')return;root.setAttribute('data-necron','1');setMeta('#05080a');scarabs(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function necronOff(){
     busy=true;
@@ -28319,12 +26431,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function aeldariOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* mournful spirit-song: minor-key descending choir with a fragile rising hope */
     beepSeq([[440,.16,'sine',.07,0],[392,.16,'sine',.07,180],[330,.18,'sine',.07,360],[294,.2,'sine',.08,560],[262,.24,'sine',.08,780],[220,.5,'sine',.06,1040],[330,.3,'sine',.06,1500],[392,.4,'sine',.05,1800],[523,.6,'sine',.05,2100]]);
     setTimeout(function(){if(wantTheme!=='aeldari')return;root.setAttribute('data-aeldari','1');setMeta('#080b12');wisps(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function aeldariOff(){
     busy=true;
@@ -28373,12 +26483,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function orkOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* big dumb brassy war-horn + shouting crowd of sawtooths */
     beepSeq([[98,.5,'sawtooth',.14,0],[98,.5,'sawtooth',.14,350],[110,.4,'square',.12,700],[130,.35,'square',.12,1000],[147,.3,'sawtooth',.13,1300],[196,.45,'square',.14,1600],[220,.5,'sawtooth',.15,1950],[98,.8,'sawtooth',.16,2400]]);
     setTimeout(function(){if(wantTheme!=='ork')return;root.setAttribute('data-ork','1');setMeta('#0c0e08');waaagh(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function orkOff(){
     busy=true;
@@ -28431,12 +26539,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function tyranidOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* chittering swarm rising into a vast psychic pressure, then silence */
     beepSeq([[58,.6,'sawtooth',.12,0],[74,.5,'sawtooth',.11,400],[90,.4,'square',.09,800],[110,.3,'square',.08,1150],[146,.3,'sawtooth',.1,1450],[186,.25,'sawtooth',.1,1700],[96,.2,'square',.08,1950],[49,.9,'sine',.12,2200]]);
     setTimeout(function(){if(wantTheme!=='tyranid')return;root.setAttribute('data-tyranid','1');setMeta('#0a0810');swarm(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function tyranidOff(){
     busy=true;
@@ -28479,12 +26585,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function slaaneshOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* a seductive rising motif: sweet, then dissonant, then resolved */
     beepSeq([[392,.5,'sine',.1,0],[466,.5,'sine',.1,400],[587,.45,'sine',.09,800],[698,.4,'triangle',.08,1150],[784,.6,'sine',.11,1500],[415,.9,'sawtooth',.1,2100],[294,1.1,'sine',.12,2600]]);
     setTimeout(function(){if(wantTheme!=='slaanesh')return;root.setAttribute('data-slaanesh','1');setMeta('#120a14');sparkles(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function slaaneshOff(){
     busy=true;
@@ -28527,12 +26631,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function tzeentchOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* a whirling warp arpeggio that shifts key halfway through */
     beepSeq([[262,.4,'triangle',.1,0],[330,.4,'triangle',.1,350],[392,.4,'triangle',.09,700],[523,.35,'triangle',.09,1050],[311,.4,'sawtooth',.1,1450],[415,.4,'sawtooth',.1,1800],[554,.35,'triangle',.09,2150],[740,.6,'sine',.11,2500]]);
     setTimeout(function(){if(wantTheme!=='tzeentch')return;root.setAttribute('data-tzeentch','1');setMeta('#060a16');flames(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function tzeentchOff(){
     busy=true;
@@ -28574,12 +26676,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function votannOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* deep forge-hum rising into a proud, resounding chord */
     beepSeq([[65,.7,'sawtooth',.11,0],[98,.6,'sawtooth',.1,600],[131,.5,'triangle',.09,1200],[196,.4,'triangle',.09,1700],[262,.35,'triangle',.08,2050],[330,.8,'sine',.12,2350],[131,1.2,'sawtooth',.12,2900]]);
     setTimeout(function(){if(wantTheme!=='votann')return;root.setAttribute('data-votann','1');setMeta('#0d0c0a');runes(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function votannOff(){
     busy=true;
@@ -28613,12 +26713,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function krootOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* low jungle-horn call rising into a hawk-screech flourish */
     beepSeq([[98,.5,'sawtooth',.08,0],[82,.5,'sawtooth',.08,420],[110,.4,'triangle',.07,900],[147,.3,'triangle',.07,1300],[220,.25,'triangle',.08,1600],[330,.35,'sine',.1,1850],[196,.9,'sawtooth',.11,2250],[440,.3,'triangle',.09,2900],[392,.6,'sine',.1,3200]]);
     setTimeout(function(){if(wantTheme!=='kroot')return;root.setAttribute('data-kroot','1');setMeta('#0d1208');feathers(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function krootOff(){
     busy=true;
@@ -28700,12 +26798,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function admechOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* servo-whirr rising into a binary-chant flourish */
     beepSeq([[65,.3,'square',.06,0],[98,.2,'square',.05,300],[131,.2,'square',.05,500],[196,.25,'square',.06,700],[294,.2,'square',.05,900],[392,.3,'triangle',.07,1100],[523,.2,'square',.05,1400],[659,.6,'sine',.1,1650]]);
     setTimeout(function(){if(wantTheme!=='admech')return;root.setAttribute('data-admech','1');setMeta('#100a08');glyphs(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function admechOff(){
     busy=true;
@@ -28723,12 +26819,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function drukhariOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* dissonant kabal-bells sliding into a cruel resolve */
     beepSeq([[659,.25,'sine',.07,0],[622,.25,'sine',.07,250],[587,.25,'sine',.07,500],[494,.3,'sine',.08,750],[440,.35,'sine',.09,1000],[330,.3,'triangle',.08,1300],[247,.4,'sine',.1,1600],[165,.9,'sine',.11,1900],[110,.7,'sine',.12,2300]]);
     setTimeout(function(){if(wantTheme!=='drukhari')return;root.setAttribute('data-drukhari','1');setMeta('#0c0912');souls(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function drukhariOff(){
     busy=true;
@@ -28746,12 +26840,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function deathwatchOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* solemn vigil-horn resolving into a blade-draw */
     beepSeq([[147,.4,'sawtooth',.06,0],[196,.4,'sawtooth',.06,350],[294,.35,'triangle',.06,700],[392,.3,'triangle',.06,1000],[523,.25,'sine',.06,1250],[1047,.35,'sine',.07,1500],[784,.5,'triangle',.08,1850],[523,.8,'sine',.09,2200]]);
     setTimeout(function(){if(wantTheme!=='deathwatch')return;root.setAttribute('data-deathwatch','1');setMeta('#0a0b0d');glints(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function deathwatchOff(){
     busy=true;
@@ -28769,12 +26861,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   function sistersOn(){
     busy=true;clearAllThemes();
-    var ov={classList:{add:function(){}},remove:function(){}};/* legacy overlay visuals removed: the faction cinematic (#ktThemeCinematic) is the intro */
     /* rising hymn of the faithful resolving in glory */
     beepSeq([[262,.3,'triangle',.07,0],[330,.3,'triangle',.07,280],[392,.3,'triangle',.07,560],[523,.35,'triangle',.08,850],[659,.3,'triangle',.07,1150],[784,.4,'sine',.09,1400],[1047,.5,'sine',.1,1750],[784,.8,'sine',.11,2200]]);
     setTimeout(function(){if(wantTheme!=='sisters')return;root.setAttribute('data-sisters','1');setMeta('#100b0a');halos(true);},2300);
-    setTimeout(function(){ov.classList.add('out');},4100);
-    setTimeout(function(){ov.remove();busy=false;},5050);
+    setTimeout(function(){busy=false;},5050);
   }
   function sistersOff(){
     busy=true;
@@ -28792,13 +26882,11 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   }
   /* ---- Inquisition: selection intro (dossier frame, crimson scan sweep, brass seal). Click-through, ~2.4s, no `busy` lock. ---- */
   var iqT=0,iqT2=0,iqT3=0;
-  function iqEnd(){clearTimeout(iqT2);var o=document.getElementById('iqIntro');if(o&&o.parentNode)o.parentNode.removeChild(o);}
+  function iqEnd(){clearTimeout(iqT2);}
   function iqClear(){
     clearTimeout(iqT);
     clearTimeout(iqT2);
     clearTimeout(iqT3);
-    var o=document.getElementById('iqIntro');
-    if(o&&o.parentNode)o.parentNode.removeChild(o);
   }
   function inquisitionOn(){
     busy=true;iqClear();clearAllThemes();
@@ -29323,190 +27411,36 @@ html[data-fx="full"][data-inquisition] .tab-transition-anim {
 
 /* Enhancement pass: layered atmosphere, emblem geometry, parallax and restrained signal distortion. */
 
-#ktThemeCinematic .ktci-atmo {
-  position: absolute;
-  inset: -8%;
-  pointer-events: none;
-  transform: translate3d(var(--px,0),var(--py,0),0);
-  transition: transform .22s ease-out;
-  will-change: transform;
-}
 
-#ktThemeCinematic .ktci-rings {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(78vw,78vh);
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb,var(--ktci-accent) 48%,transparent);
-  border-radius: 50%;
-  transform: translate(-50%,-50%) rotateX(62deg);
-  box-shadow: 0 0 40px color-mix(in srgb,var(--ktci-accent) 16%,transparent),inset 0 0 35px color-mix(in srgb,var(--ktci-accent) 12%,transparent);
-  animation: ktciRingPulse 3.8s ease-in-out both;
-}
 
-#ktThemeCinematic .ktci-rings:before,
-#ktThemeCinematic .ktci-rings:after {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  border: 1px dashed color-mix(in srgb,var(--ktci-accent) 62%,transparent);
-  border-radius: 50%;
-  animation: ktciSpin 22s linear infinite;
-}
 
-#ktThemeCinematic .ktci-rings:after {
-  inset: 22%;
-  border-style: solid;
-  animation-direction: reverse;
-  animation-duration: 14s;
-}
 
-#ktThemeCinematic .ktci-rune {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  font: 700 var(--size) Georgia,serif;
-  color: var(--ktci-accent);
-  opacity: 0;
-  text-shadow: 0 0 18px var(--ktci-accent);
-  animation: ktciRuneDrift 3.6s var(--delay) ease-out both;
-  filter: drop-shadow(0 0 6px var(--ktci-accent));
-}
 
-#ktThemeCinematic .ktci-scanlines {
-  position: absolute;
-  inset: 0;
-  opacity: .18;
-  background: repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--ktci-accent) 20%,transparent) 4px,transparent 5px);
-  mix-blend-mode: screen;
-  animation: ktciScanlines 4s linear both;
-}
 
-#ktThemeCinematic .ktci-glitch {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: linear-gradient(transparent 44%,color-mix(in srgb,var(--ktci-accent) 20%,transparent) 45% 47%,transparent 48%);
-  mix-blend-mode: screen;
-  animation: ktciGlitch 4s steps(1,end) both;
-}
 
-#ktThemeCinematic .ktci-voice-caption {
-  position: absolute;
-  z-index: 8;
-  left: 8%;
-  right: 8%;
-  bottom: 9%;
-  text-align: center;
-  color: #fff;
-  font: 600 clamp(10px,1.2vw,13px)/1.5 system-ui,sans-serif;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 12px #000;
-  opacity: 0;
-  animation: ktciVoiceCaption 3.2s 1.05s both;
-}
 
-@keyframes ktciRingPulse {
-  0% {
-    opacity: 0;
-    scale: .62;
-  }
 
-  25% {
-    opacity: .7;
-  }
 
-  100% {
-    opacity: .22;
-    scale: 1.12;
-  }
-}
 
-@keyframes ktciSpin {
-  to {
-    rotate: 360deg;
-  }
-}
 
-@keyframes ktciRuneDrift {
-  0% {
-    opacity: 0;
-    translate: 0 24px;
-    rotate: -18deg;
-  }
 
-  22% {
-    opacity: .65;
-  }
 
-  100% {
-    opacity: 0;
-    translate: var(--dx,18px) -45px;
-    rotate: 18deg;
-  }
-}
 
-@keyframes ktciScanlines {
-  0% {
-    transform: translateY(-8%);
-    opacity: 0;
-  }
 
-  20% {
-    opacity: .16;
-  }
 
-  100% {
-    transform: translateY(8%);
-    opacity: 0;
-  }
-}
 
-@keyframes ktciGlitch {
-  0%, 12%, 14%, 42%, 45%, 100% {
-    opacity: 0;
-    transform: translateX(0);
-  }
 
-  13% {
-    opacity: .8;
-    transform: translateX(5px);
-  }
 
-  43% {
-    opacity: .6;
-    transform: translateX(-7px);
-  }
 
-  44% {
-    opacity: .2;
-    transform: translateX(2px);
-  }
-}
 
-@keyframes ktciVoiceCaption {
-  0%, 100% {
-    opacity: 0;
-    transform: translateY(5px);
-  }
 
-  15%, 78% {
-    opacity: .88;
-    transform: translateY(0);
-  }
-}
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  #ktThemeCinematic .ktci-atmo,
-  #ktThemeCinematic .ktci-rings,
-  #ktThemeCinematic .ktci-rune,
-  #ktThemeCinematic .ktci-scanlines,
-  #ktThemeCinematic .ktci-glitch {
-    animation: none !important;
-    transition: none !important;
-  }
+  
 }
 </style>
 
@@ -31372,6 +29306,11 @@ function hide(now){
   pop.classList.remove('open');pt.style.width='0';
   t3=setTimeout(function(){pop.classList.add('out');t2=setTimeout(function(){if(!showing)pop.classList.remove('on','out');},360);},420);
 }
+window.ktHush=function(leaving){
+  hide(true);
+  if(window.ktSkull&&window.ktSkull.hush)window.ktSkull.hush();
+  if(leaving)clearTimeout(matchT);
+};
 function away(){var e=(curView&&mk)?mk:hdr;return !e||e.getBoundingClientRect().bottom<4;}
 function place(){ /* sit directly under the sticky VP tracker when it is on screen, else default top-left */
   var r=null,els=document.querySelectorAll('.score-tracker,.calc-summary');
@@ -31519,7 +29458,7 @@ function finalAnnounce(){ /* winner line, then a follow-up for whoever finished 
     var hi=sc.filter(function(v){return v===mx;}).length,lo=players.filter(function(p,i){return sc[i]===mn;});
     if(mx===mn||hi!==1||lo.length!==1)return;
     var tk=themeKey(),a=(LOSEL[tk||'d']||LOSEL.d).concat(LOSEX[tk||'d']||LOSEX.d),nm=playerDisplayName(lo[0]);
-    setTimeout(function(){if(compOn&&mode()!=='off')show(rp(a).replace('{n}',nm),voice().a,{k:'lose'});},hold(l)+1200);
+    var at=curView;setTimeout(function(){if(curView===at&&compOn&&mode()!=='off')show(rp(a).replace('{n}',nm),voice().a,{k:'lose'});},hold(l)+1200);
   }catch(x){}
 }
 
@@ -31656,7 +29595,7 @@ var curView='',openedAt=0,ktNext=0,home=null,homeNext=null,rows={};
 function syncDock(){
   var v=vis('killTeamsView')?'k':vis('calcView')?'c':vis('tacBrowserView')?'t':vis('mapsView')?'m':vis('nemesisView')?'n':vis('exportView')?'x':'';
   if(v===curView||!mk)return;
-  curView=v;openedAt=Date.now();ktNext=openedAt+25000+Math.random()*25000;hide(true);
+  curView=v;openedAt=Date.now();ktNext=openedAt+25000+Math.random()*25000;window.ktHush(true);
   if(v==='m')setTimeout(function(){if(curView==='m'&&compOn&&mode()!=='off')show(mapLine('e'),voice().a,{k:'idle'});},700);
   if(v==='n')setTimeout(function(){if(curView==='n')nxEntry();},700);
   if(v&&rows[v]){if(!home){home=mk.parentNode;homeNext=mk.nextSibling;}rows[v].insertBefore(mk,rows[v].firstChild);}
@@ -31674,7 +29613,7 @@ if(rr)new MutationObserver(function(ms){ms.forEach(function(m){
   if(!rr.classList.contains('landed')||o.indexOf(' landed ')>=0||!compOn||mode()==='off')return;
   var nm=((document.getElementById('ktRRTeam')||{}).textContent||'').trim();if(!nm||nm==='-'||/^No teams/.test(nm))return;
   var fs={options:[{text:nm}],selectedIndex:0,value:nm};
-  setTimeout(function(){var ln=teamLine(fs);if(!ln||Math.random()<.2)ln=pk(5).replace('{t}',nm);show(ln,voice().a,{k:'team',sel:fs});},700);
+  var at=curView;setTimeout(function(){if(curView!==at)return;var ln=teamLine(fs);if(!ln||Math.random()<.2)ln=pk(5).replace('{t}',nm);show(ln,voice().a,{k:'team',sel:fs});},700);
 });}).observe(rr,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
 /* Maps: comment on every Randomise result (3 / 4 player, Tomb World or Volkus line) */
 var mr=document.getElementById('mapsRandomResult');
@@ -31684,7 +29623,7 @@ if(mr)new MutationObserver(function(ms){ms.forEach(function(m){
   var nm=((document.getElementById('mapsRRTeam')||{}).textContent||'').trim();if(!nm||nm==='-'||/^No maps/.test(nm))return;
   if(!gate('mapPick',2000))return;
   var pl=+mr.dataset.players||2,cat=(mr.dataset.pack==='tomb'?'t':mr.dataset.pack==='descent'?'d':mr.dataset.pack==='armageddon'?'a':'v')+(pl===3||pl===4?pl:'');
-  setTimeout(function(){show(mapLine(cat,nm),voice().a,{k:'map'});},700);
+  var at=curView;setTimeout(function(){if(curView!==at)return;show(mapLine(cat,nm),voice().a,{k:'map'});},700);
 });}).observe(mr,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
 /* Kill Teams: occasional idle remarks while browsing */
 setInterval(function(){
@@ -31801,19 +29740,9 @@ if(nxNV){
 <style id="tac-btn-fit">
 /* Tac Op category buttons: never split a word mid-word; columns wrap to 2x2 on narrow screens instead */
 
-.tac-browser-toggles {
-  grid-template-columns: repeat(auto-fit,minmax(132px,1fr));
-}
 
-.tac-toggle-btn {
-  word-break: normal !important;
-  overflow-wrap: normal !important;
-  hyphens: none !important;
-  -webkit-hyphens: none !important;
-  white-space: normal;
-  padding-left: 6px !important;
-  padding-right: 6px !important;
-}
+
+
 #mapsFilters .maps-filters-years{margin-top:8px}
 </style>
 
@@ -32114,6 +30043,10 @@ function openZoom(src,title,pages,idx,cb,names){
   try{$('mzClose').focus({preventScroll:true});}catch(_){}
 }
 function closeZoom(){
+  if(!Z.classList.contains('open'))return;
+  ktAnimOut(Z,finishZoom);
+}
+function finishZoom(){
   stop();Z.classList.remove('open');Z.style.opacity='';
   document.body.style.overflow=(Dt&&Dt.classList.contains('open'))?'hidden':'';
   I.removeAttribute('src');ptrs.clear();g=null;
@@ -32325,6 +30258,9 @@ function openDetail(i,card){
 }
 function closeDetail(){
   if(!Dt.classList.contains('open'))return;
+  ktAnimOut(Dt,finishDetail);
+}
+function finishDetail(){
   Dt.classList.remove('open');Dbody.innerHTML='';document.getElementById('mdSwap').hidden=true;
   document.body.style.overflow='';
   window.scrollTo(0,dY);
@@ -32707,31 +30643,15 @@ document.addEventListener('keydown',function(e){
   font-size: var(--fs-sm);
 }
 
-#nemesisView .hp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
-#nemesisView .hp button {
-  flex: none;
-  min-width: 48px;
-}
 
-#nemesisView .hpv {
-  flex: 1;
-  text-align: center;
-  font-size: 18px;
-}
 
-#nemesisView .hpv b {
-  font: 600 32px var(--serif);
-}
 
-#nemesisView .hpv small {
-  display: block;
-  font-size: var(--fs-sm);
-}
+
+
+
+
+
 
 #nemesisView .cards {
   display: grid;
@@ -34320,6 +32240,9 @@ function click(id){var e=E(id);if(e)e.click();}
 function callv(fn){return function(){if(typeof window[fn]==='function')window[fn]();};}
 /* top-most first */
 var layers=[
+  {id:'cardEditOverlay',open:function(){return has('cardEditOverlay','open');},close:function(){click('cardEditClose');}},
+  {id:'opPickerOverlay',open:function(){return has('opPickerOverlay','open');},close:function(){var b=document.querySelector('.op-picker-close');if(b)b.click();}},
+  {id:'ktIntro',open:function(){var e=E('ktIntro');return !!e&&!e.classList.contains('kt-skipping');},close:function(){window.ktSkipIntro();}},
   {id:'mapsZoom',open:function(){return has('mapsZoom','open');},close:function(){click('mzClose');}},
   {id:'mapsDetail',open:function(){return has('mapsDetail','open');},close:function(){click('mdClose');}},
   {id:'secretThemeDd',open:function(){return has('secretThemeDd','open');},close:function(){click('secretThemeBtn');}},
@@ -34350,7 +32273,9 @@ window.addEventListener('popstate',function(){
 var pend=false;
 function queue(){if(pend)return;pend=true;Promise.resolve().then(function(){pend=false;sync();});}
 var mo=new MutationObserver(queue);
-layers.forEach(function(l){var e=E(l.id);if(e)mo.observe(e,{attributes:true,attributeFilter:['class','style']});});
+function watch(){layers.forEach(function(l){var e=E(l.id);if(e)mo.observe(e,{attributes:true,attributeFilter:['class','style']});});}
+watch();window.addEventListener('load',watch); /* some layers are created by later scripts */
+mo.observe(document.body,{childList:true}); /* theme intro is added and removed */
 /* native Android shell: if the Capacitor App plugin is present it owns the back button, so route it through history */
 try{var A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
   if(A&&A.addListener)A.addListener('backButton',function(){if(depth>0||openCount()>0)history.back();else if(A.exitApp)A.exitApp();});
@@ -34379,17 +32304,10 @@ if(!(K.MM2&&K.MM2.custodes))put('MM2','custodes',CUS.MM2);
 <!-- ================================================================
      [S42] CSS  |  Faction intro scenes styling (KTX)  |  id="ktx-css"
      ================================================================ -->
-<style id="ktx-css">
-/* Retired: the KTX scenes were replaced by S53 (kt-intro-v2). Block kept so the index stays stable. */
-</style>
 
 <!-- ================================================================
      [S43] JS  |  Faction intro scenes (KTX)  |  id="ktx-js"
      ================================================================ -->
-<script id="ktx-js">
-/* Retired: the KTX scenes were replaced by S53 (kt-intro-v2). Stub kept for older callers. */
-window.KTX={has:function(){return false;},html:function(){return '';},sound:function(){},stop:function(){}};
-</script>
 
 <!-- ================================================================
      [S44] CSS  |  Export screen button placement tweaks  |  id="kt-ui-tweaks"
@@ -34506,653 +32424,150 @@ window.KTX={has:function(){return false;},html:function(){return '';},sound:func
 <style id="ktlogo-css">
 /* ===== intro skip: click/tap anywhere; smooth fade-out ===== */
 
-#ktThemeCinematic {
-  pointer-events: auto;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
 
-#ktThemeCinematic.kt-skipping {
-  pointer-events: none;
-  animation: ktSkipOut .5s cubic-bezier(.4,0,.2,1) forwards !important;
-}
 
-@keyframes ktSkipOut {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
 
-  100% {
-    opacity: 0;
-    transform: scale(1.04);
-    filter: blur(8px);
-  }
-}
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  #ktThemeCinematic.kt-skipping {
-    animation: ktSkipOut .01ms forwards !important;
-  }
+  
 }
 
 /* ===== KTLOGO: faction logo layer for the theme intros (additive; sits above the scene, below the title) ===== */
 
-#ktThemeCinematic.kxl-on {
-  --kl-y: calc(50% - max(4.1667vw,7.1429vh));
-  --kl-h: min(44vh,420px);
-  --kl-w: min(88vw,820px);
-  --kl-ttop: 5.5%;
-  --kl-stop: 73%;
-  --kl-ktop: 80.5%;
-}
 
-#ktThemeCinematic.kxl-on.harlequin,
-#ktThemeCinematic.kxl-on.astramilitarum {
-  --kl-y: 46%;
-}
 
-#ktThemeCinematic.kxl-on.astramilitarum {
-  --kl-stop: 71%;
-}
+
+
+
 
 @media (max-aspect-ratio:1/1) {
-  #ktThemeCinematic.kxl-on {
-    --kl-y: calc(20% + 25vw);
-    --kl-h: min(34vh,360px);
-    --kl-w: 90vw;
-    --kl-ttop: max(4.5%,42px);
-    --kl-stop: 55%;
-    --kl-ktop: 62%;
-  }
+  
 
-  #ktThemeCinematic.kxl-on.harlequin,
-  #ktThemeCinematic.kxl-on.astramilitarum {
-    --kl-y: 38%;
-    --kl-stop: 60%;
-  }
+  
 
-  #ktThemeCinematic.kxl-on.x-ork {
-    --kl-ttop: max(5.5%,42px);
-    --kl-stop: 56%;
-    --kl-ktop: 63%;
-  }
+  
 }
 
-#ktThemeCinematic.kxl-on[data-kxl] .ktci-title {
-  top: var(--kl-ttop);
-}
 
-#ktThemeCinematic.kxl-on[data-kxl] .ktci-subtitle {
-  top: var(--kl-stop);
-}
 
-#ktThemeCinematic.kxl-on .kx-kicker {
-  top: var(--kl-ktop);
-}
 
-#ktThemeCinematic.kxl-on .ktci-sigil {
-  display: none !important;
-}
 
-#ktThemeCinematic.kxl-on[data-kxl] .ktci-subtitle,
-#ktThemeCinematic.kxl-on .kx-kicker {
-  text-shadow: 0 0 6px #000,0 1px 3px #000;
-}
 
-#ktThemeCinematic.kxl-on.x-blood-god {
-  --kl-stop: 70%;
-  --kl-ktop: 75.5%;
-}
+
+
+
+
+
+
 
 @media (min-aspect-ratio:1/1) {
-  #ktThemeCinematic.kxl-on.x-ork {
-    --kl-ttop: 10%;
-    --kl-stop: 67%;
-    --kl-ktop: 85%;
-  }
+  
 }
 
-#ktThemeCinematic.kxl-on .kx-hud {
-  top: auto;
-  bottom: 7%;
-}
-
-#ktThemeCinematic.kxl-on .kx-hud.b {
-  top: auto;
-  bottom: calc(7% + 22px);
-}
-
-#ktThemeCinematic.kxl-on.astramilitarum .am-shock {
-  top: var(--kl-y);
-  width: min(var(--kl-w),var(--kl-h));
-}
-
-.kxl {
-  --kl-g2: color-mix(in srgb,var(--kl-g) 40%,transparent);
-  position: absolute;
-  left: 50%;
-  top: var(--kl-y,46%);
-  width: var(--kl-w,min(88vw,820px));
-  height: var(--kl-h,min(44vh,420px));
-  transform: translate(-50%,-50%);
-  z-index: 4;
-  pointer-events: none;
-}
-
-.kxl:before {
-  content: "";
-  position: absolute;
-  inset: -14%;
-  background: radial-gradient(closest-side,rgba(0,0,0,.58),rgba(0,0,0,.3) 62%,transparent);
-  opacity: 0;
-  animation: kxlPlate var(--kl-u) var(--kl-d) ease-out both;
-}
-
-.kxl-mark {
-  position: absolute;
-  inset: 0;
-  animation: var(--kl-an,kxlPop) var(--kl-u) var(--kl-d) var(--kl-ez,ease-out) both;
-}
-
-.kxl-mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: var(--kl-f);
-  filter: drop-shadow(0 0 4px var(--kl-g)) drop-shadow(0 0 24px var(--kl-g2));
-  animation: kxlBreathe 2.6s calc(var(--kl-d) + var(--kl-u)) ease-in-out infinite;
-}
-
-.kxl-fx {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(var(--kl-w),var(--kl-h),60vmin);
-  aspect-ratio: 1;
-  border: 3px solid var(--kl-g);
-  border-radius: 50%;
-  opacity: 0;
-  box-shadow: 0 0 22px var(--kl-g),inset 0 0 18px var(--kl-g2);
-  animation: kxlRing .95s calc(var(--kl-d) + var(--kl-u)*.5) ease-out both;
-}
-
-.kxl-scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg,transparent,var(--kl-g),transparent);
-  box-shadow: 0 0 16px var(--kl-g);
-  opacity: 0;
-  animation: kxlScan var(--kl-u) var(--kl-d) linear both;
-}
-
-.kxl-a-slam {
-  --kl-an: kxlSlam;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-}
-
-.kxl-a-stamp {
-  --kl-an: kxlStamp;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-}
-
-.kxl-a-bloom {
-  --kl-an: kxlBloom;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-}
-
-.kxl-a-holo {
-  --kl-an: kxlHolo;
-  --kl-ez: linear;
-}
-
-.kxl-a-rise {
-  --kl-an: kxlRise;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-}
-
-.kxl-a-glitch {
-  --kl-an: kxlGlitch;
-  --kl-ez: linear;
-}
-
-.kxl-a-wisp {
-  --kl-an: kxlWisp;
-  --kl-ez: ease-out;
-}
-
-.kxl-a-shadow {
-  --kl-an: kxlShadow;
-  --kl-ez: cubic-bezier(.5,0,.8,.4);
-}
-
-.kxl-a-pop {
-  --kl-an: kxlPop;
-  --kl-ez: cubic-bezier(.2,.9,.3,1.2);
-}
-
-.kxl-a-shatter {
-  --kl-an: kxlShatter;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-}
-
-.kxl-a-cog {
-  --kl-an: kxlCog;
-  --kl-ez: steps(11,end);
-}
-
-.kxl-a-slash {
-  --kl-an: kxlSlash;
-  --kl-ez: cubic-bezier(.7,0,.3,1);
-}
-
-.kxl-a-drop {
-  --kl-an: kxlDrop;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-}
-
-.kxl-a-join .kxl-l {
-  --kl-an: kxlJoinL;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-  clip-path: inset(-20% 50% -20% -20%);
-}
-
-.kxl-a-join .kxl-r {
-  --kl-an: kxlJoinR;
-  --kl-ez: cubic-bezier(.2,.8,.2,1);
-  clip-path: inset(-20% -20% -20% 50%);
-}
-
-.kxl-ork .kxl-mark svg {
-  filter: drop-shadow(4px 6px 0 #111) drop-shadow(0 0 18px rgba(255,222,60,.45));
-  animation: none;
-}
-
-.kxl-harlequin .kxl-mark svg {
-  filter: drop-shadow(-3px 0 #e0394d) drop-shadow(3px 0 #4f7dff) drop-shadow(0 0 24px rgba(111,152,255,.6));
-  animation: none;
-}
-
-.kxl-tzeentch .kxl-mark svg {
-  animation: kxlHue 3.2s calc(var(--kl-d) + var(--kl-u)) ease-in-out infinite alternate;
-}
-
-@keyframes kxlPlate {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes kxlBreathe {
-  0%, 100% {
-    filter: drop-shadow(0 0 3px var(--kl-g)) drop-shadow(0 0 20px var(--kl-g2));
-  }
-
-  50% {
-    filter: drop-shadow(0 0 7px var(--kl-g)) drop-shadow(0 0 40px var(--kl-g2));
-  }
-}
-
-@keyframes kxlHue {
-  from {
-    filter: hue-rotate(0) drop-shadow(0 0 12px var(--kl-g)) drop-shadow(0 0 30px var(--kl-g2));
-  }
-
-  to {
-    filter: hue-rotate(50deg) drop-shadow(0 0 20px var(--kl-g)) drop-shadow(0 0 44px var(--kl-g2));
-  }
-}
-
-@keyframes kxlSlam {
-  0% {
-    opacity: 0;
-    transform: scale(2.8);
-  }
-
-  55% {
-    opacity: 1;
-    transform: scale(.93);
-  }
-
-  78% {
-    transform: scale(1.035);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes kxlStamp {
-  0% {
-    opacity: 0;
-    transform: scale(2.1) rotate(-7deg);
-  }
-
-  55% {
-    opacity: 1;
-    transform: scale(.94) rotate(1deg);
-  }
-
-  78% {
-    transform: scale(1.02);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes kxlBloom {
-  0% {
-    opacity: 0;
-    transform: scale(.2) rotate(-28deg);
-    filter: blur(8px);
-  }
-
-  60% {
-    opacity: 1;
-    transform: scale(1.08) rotate(4deg);
-    filter: none;
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes kxlHolo {
-  0% {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-
-  20% {
-    opacity: .9;
-  }
-
-  30% {
-    opacity: .25;
-  }
-
-  45% {
-    opacity: 1;
-  }
-
-  55% {
-    opacity: .55;
-  }
-
-  100% {
-    opacity: 1;
-    clip-path: inset(-25% -25% -25% -25%);
-  }
-}
-
-@keyframes kxlRise {
-  0% {
-    opacity: 0;
-    transform: translateY(70px) scale(.9);
-    filter: brightness(2.6);
-  }
-
-  60% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes kxlGlitch {
-  0% {
-    opacity: 0;
-    transform: translateX(-14px) skewX(-8deg);
-  }
-
-  10% {
-    opacity: 1;
-    transform: translateX(10px) skewX(6deg);
-  }
-
-  20% {
-    opacity: .15;
-  }
-
-  32% {
-    opacity: 1;
-    transform: translateX(-6px);
-  }
-
-  46% {
-    opacity: .4;
-    transform: translateX(5px) skewX(-3deg);
-  }
-
-  60% {
-    opacity: 1;
-    transform: none;
-  }
-
-  72% {
-    opacity: .6;
-  }
-
-  84%, 100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes kxlWisp {
-  0% {
-    opacity: 0;
-    transform: scale(1.18);
-    filter: blur(16px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes kxlShadow {
-  0% {
-    opacity: 0;
-    transform: scale(.05);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes kxlPop {
-  0% {
-    opacity: 0;
-    transform: scale(.4);
-  }
-
-  70% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes kxlShatter {
-  0% {
-    opacity: 0;
-    transform: scale(1.8) rotate(26deg);
-    filter: blur(10px);
-  }
-
-  55% {
-    opacity: 1;
-    filter: none;
-  }
-
-  75% {
-    transform: scale(.97) rotate(-2deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes kxlCog {
-  0% {
-    opacity: 0;
-    transform: rotate(-220deg) scale(.55);
-  }
-
-  20% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes kxlSlash {
-  0% {
-    opacity: 1;
-    clip-path: polygon(-30% -30%,-30% -30%,-60% 130%,-60% 130%);
-  }
-
-  100% {
-    opacity: 1;
-    clip-path: polygon(-30% -30%,130% -30%,130% 130%,-30% 130%);
-  }
-}
-
-@keyframes kxlDrop {
-  0% {
-    opacity: 0;
-    transform: translateY(-170px);
-  }
-
-  65% {
-    opacity: 1;
-    transform: translateY(10px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes kxlJoinL {
-  0% {
-    opacity: 0;
-    transform: translateX(-46vmin) rotate(-14deg);
-  }
-
-  25% {
-    opacity: 1;
-  }
-
-  75% {
-    transform: translateX(3px) rotate(1deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes kxlJoinR {
-  0% {
-    opacity: 0;
-    transform: translateX(46vmin) rotate(14deg);
-  }
-
-  25% {
-    opacity: 1;
-  }
-
-  75% {
-    transform: translateX(-3px) rotate(-1deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes kxlRing {
-  0% {
-    opacity: .85;
-    transform: translate(-50%,-50%) scale(.45);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-50%,-50%) scale(2.3);
-  }
-}
-
-@keyframes kxlScan {
-  0% {
-    opacity: 1;
-    top: 0;
-  }
-
-  100% {
-    opacity: 0;
-    top: 100%;
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @media (prefers-reduced-motion:reduce) {
-  .kxl, .kxl *, .kxl:before {
-    animation: none !important;
-  }
+  
 
-  .kxl:before {
-    opacity: 1;
-  }
+  
 
-  .kxl-mark {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-  }
+  
 
-  .kxl-fx, .kxl-scan {
-    display: none;
-  }
+  
 }
 
 /* theme dropdown: show each faction logo whole (the old shape clip-paths were cropping the masked logos) */
@@ -35484,46 +32899,13 @@ html, body {
 
 /* Harlequins intro, cheap checker layers: pattern is painted once into a small canvas instead of a huge rotated gradient layer */
 
-#ktThemeCinematic.hq-cv .hq-lattice {
-  inset: 0;
-  transform: none;
-  background: none;
-}
 
-#ktThemeCinematic.hq-cv .hq-tiles {
-  inset: 0;
-  transform: none;
-  background: none;
-  -webkit-mask-image: none;
-  mask-image: none;
-  animation-name: hqTilesC;
-}
 
-#ktThemeCinematic.hq-cv .hq-lattice>canvas,
-#ktThemeCinematic.hq-cv .hq-tiles>canvas {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
 
-@keyframes hqTilesC {
-  0% {
-    opacity: 0;
-    clip-path: circle(0 at 50% 50%);
-  }
 
-  25% {
-    opacity: 1;
-  }
 
-  100% {
-    opacity: .8;
-    clip-path: circle(112.5% at 50% 50%);
-  }
-}
+
+
 
 /* Harlequins intro, Android WebView fixes (confirmed on device as "test 13"):
    1) the page-background layers are hidden while the intro plays (they return when it ends)
@@ -35537,68 +32919,17 @@ html, body {
     display: none !important;
   }
 
-  @keyframes hqTilesOp2 {
-    0% {
-      opacity: 0;
-    }
+  
 
-    30% {
-      opacity: 1;
-    }
+  
 
-    100% {
-      opacity: .8;
-    }
-  }
+  
 
-  @keyframes hqLatO {
-    0% {
-      opacity: 0;
-    }
+  
 
-    10% {
-      opacity: .9;
-    }
+  
 
-    20% {
-      opacity: .2;
-    }
-
-    30% {
-      opacity: 1;
-    }
-
-    45% {
-      opacity: .5;
-    }
-
-    100% {
-      opacity: .8;
-    }
-  }
-
-  @keyframes hqExitF {
-    0%, 83% {
-      opacity: 1;
-    }
-
-    100% {
-      opacity: 0;
-    }
-  }
-
-  #ktThemeCinematic.hq-cv .hq-tiles {
-    animation: hqTilesOp2 2.6s 2.2s ease-out both;
-    clip-path: none;
-  }
-
-  #ktThemeCinematic.hq-cv .hq-lattice {
-    animation: hqLatO 3.4s 1.3s steps(1,end) both;
-  }
-
-  #ktThemeCinematic.harlequin {
-    animation-name: hqExitF;
-  }
+  
 }
 </style>
 
@@ -35636,21 +32967,13 @@ html, body {
   };
   function tz(vb){var p=vb.split(' ');return '<defs><linearGradient id="kxlTzG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+p[2]+'" y2="'+p[3]+'"><stop offset="0" stop-color="#5cffe4"/><stop offset=".55" stop-color="#8d7bff"/><stop offset="1" stop-color="#ff5cd0"/></linearGradient></defs>';}
   function svgOf(k){var o=D[k];return '<svg viewBox="'+o.vb+'" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">'+(k==='tzeentch'?tz(o.vb):'')+o.h+'</svg>';}
-  function layer(k){
-    var c=C[k],h='<div class="kxl kxl-'+k+' kxl-a-'+c.a+'" style="--kl-f:'+c.f+';--kl-g:'+c.g+';--kl-d:'+c.d+'s;--kl-u:'+c.u+'s" aria-hidden="true">';
-    if(c.x==='ring')h+='<i class="kxl-fx"></i>';
-    if(c.x==='scan')h+='<i class="kxl-scan"></i>';
-    if(c.a==='join')h+='<div class="kxl-mark kxl-l">'+svgOf(k)+'</div><div class="kxl-mark kxl-r">'+svgOf(k)+'</div>';
-    else h+='<div class="kxl-mark">'+svgOf(k)+'</div>';
-    return h+'</div>';
-  }
   var MASK={};
   function raw(k){
     if(!D[k]||!C[k])return null;
     if(!MASK[k])MASK[k]='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+D[k].vb+'">'+D[k].h+'</svg>')+'")';
     return {vb:D[k].vb,f:C[k].f,g:C[k].g,mask:MASK[k]};
   }
-  window.KTLOGO={has:function(k){return !!(D[k]&&C[k]);},layer:layer,keys:Object.keys(D),svg:svgOf,raw:raw};
+  window.KTLOGO={has:function(k){return !!(D[k]&&C[k]);},keys:Object.keys(D),svg:svgOf,raw:raw};
   /* theme dropdown: the faction logo replaces the colour dot (CSS mask, tinted with the theme colour) */
   try{
     var css='.kt-dd-btn:not([data-value="none"]) .kt-dd-swatch,.kt-dd-opt:not([data-value="none"]) .kt-dd-swatch{width:26px;height:18px;border-radius:0;box-shadow:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}';
@@ -35687,41 +33010,6 @@ refresh();try{new MutationObserver(function(){clearTimeout(refresh.t);refresh.t=
 <!-- ================================================================
      [S48] JS  |  Export canvas painter helper (hqPaintCanvases)  |  id="hq-paint-js"
      ================================================================ -->
-<script id="hq-paint-js">
-window.hqPaintCanvases=function(ov){
-  var lat=ov.querySelector('.hq-lattice'),til=ov.querySelector('.hq-tiles');if(!lat||!til)return;
-  var W=window.innerWidth,H=window.innerHeight,k=Math.min(window.devicePixelRatio||1,1.5);
-  function canvas(w,h){
-    var c=document.createElement('canvas');
-    c.width=Math.max(1,Math.round(w*k));
-    c.height=Math.max(1,Math.round(h*k));
-    var x=c.getContext('2d');
-    if(!x)throw 0;
-    x.scale(k,k);
-    return [c,x];
-  }
-  /* lattice: 1.4x box rotated 45deg, 76px checker, faint ivory */
-  var L=canvas(W,H),lx=L[1];
-  lx.translate(W/2,H/2);lx.rotate(Math.PI/4);lx.translate(-0.7*W,-0.7*H);
-  lx.fillStyle='rgba(243,239,228,0.09)';
-  var s=38,cw=1.4*W,ch=1.4*H,i,j;
-  for(i=0;i*s<cw;i++)for(j=0;j*s<ch;j++){if((i+j)&1)lx.fillRect(i*s,j*s,Math.min(s,cw-i*s),Math.min(s,ch-j*s));}
-  /* tiles: 1.5x box rotated 45deg, 120px blue/red checker, faded by a radial mask */
-  var bw=1.5*W,bh=1.5*H,O=canvas(bw,bh),ox=O[1],t=60;
-  for(i=0;i*t<bw;i++)for(j=0;j*t<bh;j++){
-    ox.fillStyle=((i+j)&1)?'rgba(79,125,255,0.34)':'rgba(224,57,77,0.2)';
-    ox.fillRect(i*t,j*t,Math.min(t,bw-i*t),Math.min(t,bh-j*t));
-  }
-  var T=canvas(W,H),tx=T[1];
-  tx.imageSmoothingEnabled=true;tx.imageSmoothingQuality='high';
-  tx.save();tx.translate(W/2,H/2);tx.rotate(Math.PI/4);tx.drawImage(O[0],-bw/2,-bh/2,bw,bh);tx.restore();
-  tx.globalCompositeOperation='destination-in';
-  var R=0.75*Math.sqrt(W*W+H*H),g=tx.createRadialGradient(W/2,H/2,0,W/2,H/2,R);
-  g.addColorStop(0.30,'rgba(0,0,0,1)');g.addColorStop(0.72,'rgba(0,0,0,0)');
-  tx.fillStyle=g;tx.fillRect(0,0,W,H);
-  lat.appendChild(L[0]);til.appendChild(T[0]);ov.classList.add('hq-cv');
-};
-</script>
 
 <!-- ================================================================
      [S49] JS  |  Voice lines batch 35: Legion of the Damned. DATA  |  id="ktl-b35"
@@ -37229,7 +34517,7 @@ html:root:root:root .player-card :is(.round-cell){
   background: transparent !important; box-shadow:none !important;
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent) !important;
 }
-html:root:root:root .player-card .wide-row.team-size-row{ background: transparent !important; }
+
 
 /* --- Line icons (replace emoji) --- */
 .ln-ico{ width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -37241,7 +34529,7 @@ button .ln-ico + *, button > .ln-ico{ margin-right:.35em; }
 .status-icon{ display:inline-flex; }
 .status-icon .ln-ico, .status-pill > .ln-ico{ width:1em; height:1em; margin-right:.3em; }
 .md-zh .ln-ico{ width:1em; height:1em; margin-right:.3em; }
-.tacop-browse-btn{ display:inline-flex; align-items:center; }
+
 
 /* --- Dice roller buttons: die outline with D6 / D3 --- */
 .dice-btn{ display:inline-flex !important; align-items:center; justify-content:center; gap:.4em; }
@@ -37264,26 +34552,19 @@ html:root:root #calcVcRow, html:root:root #calcVcRow.off{ color:inherit !importa
 #diceResult:empty::before, .kt-rr-team:empty::before{ opacity:.55; font-weight:400; font-size:.85em; }
 
 /* --- Tac Op cards screen: neutral category buttons with a colour dot --- */
-html:root:root:root .tac-toggle-btn, html:root:root:root .tac-toggle-btn[data-cat]{
-  background: var(--panel-alt) !important; color: var(--text) !important;
-  border: 1px solid var(--border, rgba(127,127,127,.35)) !important; box-shadow:none !important;
-  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-transform:none;
-}
-html:root:root:root .tac-toggle-btn.active, html:root:root:root .tac-toggle-btn[data-cat].active{
-  background: var(--orange) !important; border-color: var(--orange) !important; color: var(--on-fill,#fff) !important;
-}
-.tac-toggle-btn .cat-dot{ width:9px; height:9px; border-radius:50%; background: var(--cat-color,#888); flex:none; }
-.tac-toggle-btn[data-cat="INFILTRATION"] .cat-dot{ background:#85878b; }
-.tac-toggle-btn.active .cat-dot{ box-shadow:0 0 0 2px rgba(255,255,255,.7); }
+
+
+
+
+
 
 /* --- Tac Op cards screen: "Select Tac Op" footer on each open card (opened from a player's Cards button) --- */
-.tac-select-row{ display:flex; justify-content:center; text-align:center; align-items:center; padding:10px 14px 12px; border-top:1px solid var(--border-soft); }
-.tac-select-btn{ min-height:36px; padding:6px 14px; font-size:var(--fs-sm); font-weight:600; border-radius:var(--r-sm);
-  background:var(--orange); border:1px solid var(--orange); color:var(--on-fill,#fff); cursor:pointer; }
-.tac-select-btn:hover{ background:var(--orange-dark, var(--orange)); }
-.tac-select-btn:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
-.tac-select-note{ font-size:var(--fs-sm); color:var(--text-faint); font-style:italic; }
-@media (max-width:420px){ .tac-select-btn{ width:100%; } }
+
+
+
+
+
+@media (max-width:420px){  }
 </style>
 <style id="op-picker-css">
 /* The real dropdown is shown so it matches every other dropdown in every theme;
@@ -37563,7 +34844,7 @@ function backups(){const b=read(backupKey(ver));return Array.isArray(b)?b:[]}
 function pushBackup(data,note){const list=backups();list.unshift({at:new Date().toISOString(),note,data});write(backupKey(ver),list.slice(0,MAX_BACKUPS))}
 function fmt(iso){try{return new Date(iso).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}}
 function paintBackups(){const list=backups();bSel.replaceChildren();if(!list.length){const o=document.createElement('option');o.textContent='No backups yet';bSel.append(o)}list.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Backup: '+fmt(b.at)+(b.note?' ('+b.note+')':'');bSel.append(o)});bSel.disabled=!list.length;$('cardEditRestore').disabled=!list.length}
-function refreshApp(){try{paintApprovedOpsUI()}catch(e){}try{if(typeof renderTable==='function')renderTable()}catch(e){}try{const s=$('critOpSelect');if(s&&s.value)renderCritOpPanel(s.value)}catch(e){}try{if($('tacBrowserView')&&$('tacBrowserView').style.display==='flex')renderTacOpBrowser()}catch(e){}if(window.syncCritPicker)window.syncCritPicker()}
+function refreshApp(){try{paintApprovedOpsUI()}catch(e){}try{if(typeof renderTable==='function')renderTable()}catch(e){}try{const s=$('critOpSelect');if(s&&s.value)renderCritOpPanel(s.value)}catch(e){}if(window.syncCritPicker)window.syncCritPicker()}
 function setDirty(v){dirty=v;saveBtn.disabled=!v;statusEl.classList.toggle('dirty',v);statusEl.textContent=v?'Unsaved changes':'Editing '+verName(ver)+' Approved Ops. Saved edits are kept in this browser.'}
 /* field helpers */
 const LABELS={opname:'Tac Op name',section:'Crit Op name',category:'Archetype',text:'Text',name:'Name',ap:'AP cost',title:'Title',items:'Points',bullets:'Bullets',blocks:'Card sections',extra:'Extra'};
@@ -37593,7 +34874,7 @@ function paintPreview(){const c=current();if(!c){preview.replaceChildren();retur
 function draw(){const top=fields.parentElement.scrollTop;fields.replaceChildren();const c=current();if(c){const g=document.createElement('div');g.className='card-edit-group';drawObj(g,c,0);fields.append(g)}paintPreview();fields.parentElement.scrollTop=top}
 function fillPicker(keep){const prev=pick.value;pick.replaceChildren();if(typeSel.value==='tac')working.tac.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=tacOpDisplayName(c);pick.append(o)});else Object.keys(working.crit).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=working.crit[k].section||k;pick.append(o)});if(keep&&[...pick.options].some(o=>o.value===prev))pick.value=prev;fields.parentElement.scrollTop=0;draw()}
 function open(){ver=approvedOps;if(!pristine[ver])pristine[ver]=snapshot();working=snapshot();colours.clear();Object.keys(blockTemplates).forEach(k=>delete blockTemplates[k]);scan(working);scan(pristine[ver]);typeSel.value='tac';fillPicker(false);paintBackups();setDirty(false);overlay.classList.add('open');document.body.style.overflow='hidden';typeSel.focus()}
-function close(force){if(!force&&dirty&&!confirm('Discard unsaved card changes?'))return;overlay.classList.remove('open');document.body.style.overflow='';setDirty(false)}
+function close(force){if(!force&&dirty&&!confirm('Discard unsaved card changes?'))return;ktAnimOut(overlay,()=>{overlay.classList.remove('open');document.body.style.overflow='';setDirty(false)})}
 function commit(data,note){pushBackup(snapshot(),note);write(editKey(ver),data);apply(data);refreshApp()}
 $('cardEditOpen').addEventListener('click',()=>{const pop=$('settingsPopup');if(pop&&pop.classList.contains('open'))$('settingsBtn').click();open()});
 $('cardEditClose').addEventListener('click',()=>close(false));
@@ -37609,5 +34890,22 @@ try{window.applyCardEdits(approvedOps);refreshApp()}catch(e){}
 /* Low-key Edit button in Settings: overrides the app-wide 40-44px control height */
 :root:root:root:root #cardEditOpen.card-edit-entry{min-height:0!important;height:26px!important;padding:0 10px!important;font-size:.75rem!important;line-height:1!important;border-radius:7px!important;width:auto!important;min-width:0!important;flex:0 0 auto!important}
 </style>
+<style id="kt-popup-anim-css">
+#cardEditOverlay.open,.maps-zoom.open{animation:viewEnter .22s ease-out}
+html[data-fx="reduced"] #cardEditOverlay.open,html[data-fx="off"] #cardEditOverlay.open,html[data-fx="reduced"] .maps-zoom.open,html[data-fx="off"] .maps-zoom.open{animation:none}
+@media (prefers-reduced-motion:reduce){#cardEditOverlay.open,.maps-zoom.open{animation:none}}
+</style>
+<script id="kt-bubble-guard-js">
+/* Clear speech bubbles when a popup opens or the app goes into the background. */
+(function(){
+  function hush(){if(window.ktHush)window.ktHush(false);}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)hush();});
+  ['settingsPopup','cardEditOverlay','opPickerOverlay','mapsDetail'].forEach(function(id){
+    var e=document.getElementById(id);if(!e)return;
+    var was=e.classList.contains('open');
+    new MutationObserver(function(){var is=e.classList.contains('open');if(is&&!was)hush();was=is;}).observe(e,{attributes:true,attributeFilter:['class']});
+  });
+})();
+</script>
 </body>
 </html>
