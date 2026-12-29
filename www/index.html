@@ -339,6 +339,9 @@ html .kt-mini.on>button.kt-ib{margin-left:8px}
 .kt-mini button.kt-mini-p{flex:1 1 0;max-width:100%;min-width:0;height:40px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--panel-alt);border:1px solid var(--border);border-radius:9px;color:var(--text-dim);font:600 11px/1 var(--font-display);cursor:pointer;transition:max-width .4s cubic-bezier(.2,.9,.3,1),transform .12s,background .2s,border-color .2s}
 .kt-mini.on button.kt-mini-p{max-width:96px}
 .kt-mini button.kt-mini-p:active{transform:scale(.94)}
+.kt-mini-n{display:block;width:100%;box-sizing:border-box;padding:0 1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;line-height:13px}
+.kt-mini.on .kt-mini-list[data-n="2"] button.kt-mini-p{max-width:130px}
+.kt-mini-list[data-n="4"]{gap:3px}
 .kt-mini-p b{font-size:17px;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
 .kt-mini-list[data-n="1"] b,.kt-mini-list[data-n="2"] b{font-size:19px}
 .kt-mini button.kt-mini-p.leading{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--panel-alt));color:var(--orange-text)}
@@ -4473,6 +4476,7 @@ function setTwoVTwo(on){
     players.forEach((p, i) => { if(/^Player \d$/.test(String(p.name).trim())) p.name = 'Team ' + (i + 1); });
   } else {
     players.forEach((p, i) => { if(/^Team [AB12]$/.test(String(p.name).trim())) p.name = 'Player ' + (i + 1); });
+    players.forEach(p => { p.name = cleanPlayerName(p.name); });
   }
   syncKillOpModeToPlayerCount();   // also refreshes the kill-op lock and caps
   renderTable();
@@ -4482,10 +4486,11 @@ function setTwoVTwo(on){
    on the enemy's operatives - the combined team size of every other
    player on the table (their opponent(s)). */
 /* Team size must be a whole number from 1 to 20 (the Kill Op grade chart itself clamps to 5-14). */
-/* Player names: single line, 20 characters max. */
-const PLAYER_NAME_MAX = 20;
+/* Player names: single line. 10 characters max, or 20 in 2v2 (team names). */
+const PLAYER_NAME_MAX = 20, SOLO_NAME_MAX = 10;
+function playerNameMax(){ return twoVTwo ? PLAYER_NAME_MAX : SOLO_NAME_MAX; }
 function cleanPlayerName(v){
-  return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').slice(0, PLAYER_NAME_MAX);
+  return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').slice(0, playerNameMax());
 }
 function placeCaretAtEnd(el){
   const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
@@ -8258,14 +8263,25 @@ function placeMiniBar(){
   document.documentElement.classList.toggle('kt-mini-out', show);
 }
 
+/* a long name shrinks from 11px to no smaller than 9px, then ends in an ellipsis; it never wraps */
+function fitMiniName(n){
+  let size = 11;
+  n.style.fontSize = size + 'px';
+  while(size > 9 && n.scrollWidth > n.clientWidth) n.style.fontSize = (size -= .5) + 'px';
+}
+/* refit when the bar's buttons change width (stuck / unstuck, rotation) */
+const miniNameWatch = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => fitMiniName(e.target))) : null;
+
 function updateMiniBar(){
+  if(miniNameWatch) miniNameWatch.disconnect();
   const top = players.length ? Math.max(...players.map(grandTotal)) : 0;
   const list = miniBar().querySelector('.kt-mini-list');
   list.dataset.n = twoVTwo ? 2 : players.length;
   list.innerHTML = players.slice(0, twoVTwo ? 2 : 4).map((p,i)=>{
     const v = grandTotal(p);
-    return `<button type="button" class="kt-mini-p${top > 0 && v === top ? ' leading' : ''}" data-mini="${p.id}" title="${escapeHtml(playerDisplayName(p))}">${twoVTwo ? 'T' : 'P'}${i+1}<b>${v}</b></button>`;
+    return `<button type="button" class="kt-mini-p${top > 0 && v === top ? ' leading' : ''}" data-mini="${p.id}" title="${escapeHtml(playerDisplayName(p))}"><span class="kt-mini-n">${escapeHtml(playerDisplayName(p))}</span><b>${v}</b></button>`;
   }).join('');
+  list.querySelectorAll('.kt-mini-n').forEach(n=>{ fitMiniName(n); if(miniNameWatch) miniNameWatch.observe(n); });
   placeMiniBar();
 }
 
@@ -8414,7 +8430,7 @@ function attachListeners(wrap){
   });
 
   wrap.querySelectorAll('.player-name').forEach(span=>{
-    span.setAttribute('maxlength', PLAYER_NAME_MAX);
+    span.setAttribute('maxlength', playerNameMax());
     span.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); span.blur(); } });
     span.addEventListener('paste', e=>{
       e.preventDefault();
