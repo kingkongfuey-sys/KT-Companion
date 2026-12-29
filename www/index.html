@@ -324,23 +324,25 @@ button.primary:hover{background:var(--orange-dark)}
 .score-tracker-player{padding:6px 3px 7px}
 .score-tracker-vp{font-size:var(--fs-md)}
 }
-/* compact bar: slides down when the full tracker leaves the screen */
-.kt-mini{position:fixed;top:var(--safe-top);z-index:100;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:5px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-top:2px solid var(--orange);border-radius:var(--r-lg);box-shadow:0 6px 18px rgba(0,0,0,.28);visibility:hidden;opacity:0;transform:translateY(calc(-100% - var(--safe-top) - 8px));transition:transform .28s cubic-bezier(.4,0,1,1),opacity .2s,visibility 0s .28s}
-.kt-mini.on{visibility:visible;opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.25,.4,1),opacity .2s,visibility 0s}
+/* score bar: scores only in its place on the page; once stuck to the top (.on) the mascot and search slide in */
+.kt-mini{position:sticky;top:var(--safe-top);z-index:100;box-sizing:border-box;width:100%;max-width:var(--maxw);flex:0 0 auto;display:flex;align-items:center;padding:5px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:var(--r-lg);transition:box-shadow .3s}
+.kt-mini.on{box-shadow:0 6px 18px rgba(0,0,0,.28)}
 html .kt-mini .kt-mini-mark.kt-mark{width:40px;height:40px;flex:0 0 40px;padding:5px;cursor:pointer}
+html .kt-mini .kt-mini-mark,html .kt-mini>button.kt-ib{visibility:hidden;opacity:0;transition:margin .4s cubic-bezier(.2,.9,.3,1),transform .4s cubic-bezier(.2,1.25,.4,1),opacity .25s,visibility 0s .4s}
+html .kt-mini .kt-mini-mark{margin:0 -40px 0 0;transform:translateX(-48px)}
+html .kt-mini>button.kt-ib{flex:0 0 40px;margin:0 0 0 -40px;transform:translateX(48px)}
+html .kt-mini.on .kt-mini-mark,html .kt-mini.on>button.kt-ib{visibility:visible;opacity:1;transform:none;transition:margin .4s cubic-bezier(.2,.9,.3,1),transform .4s cubic-bezier(.2,1.25,.4,1),opacity .25s,visibility 0s}
+html .kt-mini.on .kt-mini-mark{margin-right:8px}
+html .kt-mini.on>button.kt-ib{margin-left:8px}
 .kt-mini-list{flex:1;min-width:0;display:flex;justify-content:center;gap:5px}
-.kt-mini button.kt-mini-p{flex:1 1 0;max-width:96px;min-width:0;height:40px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--panel-alt);border:1px solid var(--border);border-radius:9px;color:var(--text-dim);font:600 11px/1 var(--font-display);cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.kt-mini button.kt-mini-p{flex:1 1 0;max-width:100%;min-width:0;height:40px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--panel-alt);border:1px solid var(--border);border-radius:9px;color:var(--text-dim);font:600 11px/1 var(--font-display);cursor:pointer;transition:max-width .4s cubic-bezier(.2,.9,.3,1),transform .12s,background .2s,border-color .2s}
+.kt-mini.on button.kt-mini-p{max-width:96px}
 .kt-mini button.kt-mini-p:active{transform:scale(.94)}
 .kt-mini-p b{font-size:17px;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
 .kt-mini-list[data-n="1"] b,.kt-mini-list[data-n="2"] b{font-size:19px}
 .kt-mini button.kt-mini-p.leading{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--panel-alt));color:var(--orange-text)}
 .kt-mini-p.leading b{color:var(--orange-text)}
-.kt-mini.on .kt-mini-p{animation:ktMiniIn .35s cubic-bezier(.2,1.3,.4,1) backwards}
-.kt-mini.on .kt-mini-p:nth-child(2){animation-delay:.05s}
-.kt-mini.on .kt-mini-p:nth-child(3){animation-delay:.1s}
-.kt-mini.on .kt-mini-p:nth-child(4){animation-delay:.15s}
-@keyframes ktMiniIn{from{opacity:0;transform:translateY(-8px) scale(.9)}}
-@media (prefers-reduced-motion:reduce){.kt-mini,.kt-mini.on{transition:none}.kt-mini.on .kt-mini-p{animation:none}}
+@media (prefers-reduced-motion:reduce){html .kt-mini .kt-mini-mark,html .kt-mini>button.kt-ib,html .kt-mini.on .kt-mini-mark,html .kt-mini.on>button.kt-ib,.kt-mini button.kt-mini-p{transition:none}}
 /* ---------------- shared form controls ---------------- */
 select,input[type="number"]{font-family:var(--font);font-size:var(--fs-md);color:var(--text);background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:6px 8px}
 /* ---------------- game info bar ---------------- */
@@ -389,6 +391,7 @@ select,input[type="number"]{font-family:var(--font);font-size:var(--fs-md);color
 #critOpRandomBtn .die{display:inline-block}
 #critOpRandomBtn.rolling{opacity:.75;cursor:default}
 #critOpRandomBtn.rolling .die{animation:critDieSpin .45s linear infinite}
+.dice-btn.rolling .ln-ico{animation:critDieSpin .45s linear infinite}
 #critOpSelect.rolling{border-color:var(--orange)}
 /* tap anywhere on a collapsible card to open/close it */
 .ref-panel,#critOpPanel.visible,.critop-panel[data-tac-player]{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -410,7 +413,7 @@ to{transform:rotate(360deg)}
 100%{transform:scale(1);box-shadow:0 0 0 0 rgba(238,108,34,0)}
 }
 @media (prefers-reduced-motion:reduce){
-#critOpRandomBtn.rolling .die,.critop-panel.spinning .critop-header .name,.critop-panel.landed{animation:none}
+#critOpRandomBtn.rolling .die,.dice-btn.rolling .ln-ico,.critop-panel.spinning .critop-header .name,.critop-panel.landed{animation:none}
 }
 .critop-body{display:flex;flex-direction:column}
 .critop-col{padding:10px 14px;border-top:1px solid var(--border-soft)}
@@ -1425,8 +1428,9 @@ html[data-fx="reduced"] .kt-bubble,html[data-fx="off"] .kt-bubble{transform:none
 .kt-bubble.pinned:before{display:none}
 .kt-bubble.pinned{transform-origin:top center}
 .kt-bubble.rare{border-color:var(--red);font-size:15px}
-/* scrolled down: the bubble sits beside the compact bar's mascot, pointer on its left edge */
-.kt-bubble.side:not(.pinned):before{top:var(--tail-y,16px);left:calc(-5px - var(--tail-w,1px))!important;border-style:solid;border-width:0 0 var(--tail-w,1px) var(--tail-w,1px)}
+/* scrolled down: the bubble hangs below the compact bar, with a long pointer up to the bottom of the mascot box */
+.kt-bubble.side:not(.pinned):before{width:20px;height:20px;top:calc(-10px - var(--tail-w,1px));border-style:solid;border-width:var(--tail-w,1px) 0 0 var(--tail-w,1px);border-color:inherit!important}
+.kt-bubble.side.on{clip-path:inset(-20px)}
 /* Responsive companion speech: compact on phones, roomier on laptops/desktops. */
 @media (min-width:700px){
 .kt-bubble{max-width:320px;padding:11px 15px;font-size:16px;line-height:1.4}
@@ -3587,9 +3591,7 @@ window.ktDismissable=function(el,isOpen,done){
   <button type="button" id="resetAllBtn" class="danger" onclick="resetAll()" aria-live="polite">Reset</button>
 </div>
 
-<div class="score-tracker" id="scoreTracker" aria-label="Overall victory point tracker">
-  <div class="score-tracker-grid" id="scoreTrackerGrid"></div>
-</div>
+<div class="kt-mini" id="ktMini" aria-label="Overall victory point tracker"></div>
 
 <div class="dice-panel">
   <div class="dice-panel-title">Dice roller</div>
@@ -7212,6 +7214,7 @@ function cancelDiceRoll(){
   if(diceRollTimer){ clearTimeout(diceRollTimer); diceRollTimer = null; }
   const el = document.getElementById('diceResult');
   if(el) el.classList.remove('rolling');
+  document.querySelectorAll('.dice-btn.rolling').forEach(b => b.classList.remove('rolling'));
   setDiceButtonsDisabled(false);
 }
 
@@ -7249,6 +7252,8 @@ function rollDie(sides){
   setDiceButtonsDisabled(true);
   el.classList.remove('landed');
   el.classList.add('rolling');
+  const dieBtn = document.querySelector(`.dice-btn[onclick="rollDie(${sides})"]`);
+  if(dieBtn) dieBtn.classList.add('rolling');
 
   let i = 0;
   const tick = () => {
@@ -8210,16 +8215,13 @@ async function saveExportImage(){
   }
 }
 
-/* compact bar shown once the full VP tracker has scrolled off the top */
+/* score bar: sticks to the top, gaining the mascot and search while stuck */
 function miniBar(){
-  let bar = document.getElementById('ktMini');
-  if(bar) return bar;
-  bar = document.createElement('div');
-  bar.id = 'ktMini'; bar.className = 'kt-mini';
+  const bar = document.getElementById('ktMini');
+  if(bar.firstChild) return bar;
   const search = document.getElementById('ktSearchBtn');
   bar.innerHTML = '<span class="kt-mark kt-mini-mark" role="button" tabindex="0" aria-label="Poke the mascot"></span><div class="kt-mini-list"></div>'
     + '<button type="button" class="kt-ib" aria-label="Search rules">' + search.innerHTML + '</button>';
-  document.body.appendChild(bar);
   const mini = bar.querySelector('.kt-ib'), mark = bar.querySelector('.kt-mini-mark');
   const poke = ()=>{
     const skull = document.querySelector('.kt-top .kt-mark');
@@ -8233,7 +8235,7 @@ function miniBar(){
   bar.querySelector('.kt-mini-list').addEventListener('click', e=>{
     const b = e.target.closest('[data-mini]');
     const card = b && document.querySelector(`.player-card[data-player-id="${b.dataset.mini}"]`);
-    if(card) window.scrollTo({top:Math.max(0, card.getBoundingClientRect().top + window.scrollY - bar.getBoundingClientRect().bottom - 8), behavior:'smooth'});
+    if(card) window.scrollTo({top:Math.max(0, card.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(bar).top) || 0) - bar.offsetHeight - 8), behavior:'smooth'});
   });
   addEventListener('scroll', placeMiniBar, {passive:true});
   addEventListener('resize', placeMiniBar);
@@ -8242,15 +8244,14 @@ function miniBar(){
 }
 
 function placeMiniBar(){
-  const bar = miniBar(), tracker = document.getElementById('scoreTracker');
-  const r = tracker.getBoundingClientRect();
+  const bar = miniBar();
+  const r = bar.getBoundingClientRect();
   const top = parseFloat(getComputedStyle(bar).top) || 0;
-  const show = r.height > 0 && r.bottom <= top;
+  const show = r.height > 0 && window.scrollY > 0 && r.top <= top + 1;
   if(show && !bar.classList.contains('on')){
     const skull = document.querySelector('.kt-top .kt-mark');
     if(skull) bar.querySelector('.kt-mini-mark').innerHTML = skull.innerHTML;
   }
-  bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px';
   bar.classList.toggle('on', show);
 }
 
@@ -8266,57 +8267,7 @@ function updateMiniBar(){
 }
 
 function updateScoreTracker(){
-  const grid = document.getElementById('scoreTrackerGrid');
-  if(!grid) return;
-  const ranked = [...players].sort((a,b)=>grandTotal(b)-grandTotal(a));
-  const rankById = new Map();
-  ranked.forEach((p,i)=>{
-    const prev = i > 0 ? grandTotal(ranked[i-1]) : null;
-    rankById.set(p.id, prev !== null && grandTotal(p) === prev ? rankById.get(ranked[i-1].id) : i + 1);
-  });
-  const rankLabel = n => ['1st','2nd','3rd','4th'][n-1] || '';
-  const leaderScore = players.length ? Math.max(...players.map(grandTotal)) : null;
-  let html = '';
-  const cells = twoVTwo ? 2 : Math.max(1, Math.min(4, players.length));
-  grid.classList.toggle('two-up', twoVTwo);
-  grid.style.gridTemplateColumns = twoVTwo ? '' : 'repeat(' + cells + ',minmax(0,1fr))';
-  for(let i=0;i<cells;i++){
-    const p = players[i];
-    if(p){
-      const score = grandTotal(p);
-      const leading = leaderScore !== null && leaderScore > 0 && score === leaderScore;
-      html += `
-        <div class="score-tracker-player${leading ? ' leading' : ''}" data-score-player="${p.id}" role="button" tabindex="0" title="Go to ${escapeHtml(playerDisplayName(p))} scoring table">
-          <span class="score-tracker-rank">${rankLabel(rankById.get(p.id))}</span>
-          <span class="score-tracker-name">${escapeHtml(playerDisplayName(p))}</span>
-          <span class="score-tracker-vp">${score} VP</span>
-        </div>`;
-    }else{
-      html += `
-        <div class="score-tracker-player score-tracker-empty">
-          <span class="score-tracker-rank">-</span>
-          <span class="score-tracker-name">-</span>
-          <span class="score-tracker-vp">-</span>
-        </div>`;
-    }
-  }
-  grid.innerHTML = html;
   updateMiniBar();
-  grid.querySelectorAll('[data-score-player]').forEach(box=>{
-    const goToPlayer = ()=>{
-      const id = Number(box.dataset.scorePlayer);
-      const card = document.querySelector(`.player-card[data-player-id="${id}"]`);
-      if(!card) return;
-      const tracker = document.getElementById('ktMini');
-      const offset = (tracker ? tracker.getBoundingClientRect().height : 0) + 12;
-      const y = Math.max(0, card.getBoundingClientRect().top + window.scrollY - offset);
-      window.scrollTo({top:y, behavior:'smooth'});
-    };
-    box.addEventListener('click', goToPlayer);
-    box.addEventListener('keydown', e=>{
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goToPlayer(); }
-    });
-  });
 }
 
 function renderTable(){
@@ -15838,7 +15789,7 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     var mm=document.querySelector('#ktMini.on .kt-mini-mark');
     if(window.ktAt)return window.ktAt;
     if(!mm||m.getBoundingClientRect().bottom>4)return m;
-    var q=mm.parentNode,hit=document.elementFromPoint(q.offsetLeft+q.offsetWidth/2,(parseFloat(getComputedStyle(q).top)||0)+q.offsetHeight/2);
+    var q=mm.parentNode,hit=document.elementFromPoint(q.getBoundingClientRect().left+q.offsetWidth/2,(parseFloat(getComputedStyle(q).top)||0)+q.offsetHeight/2);
     return hit&&q.contains(hit)?mm:m;
   }
   new MutationObserver(function(){
@@ -15868,16 +15819,16 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     if(pin)bub.classList.add('pinned');
     bub.style.left=(pin?Math.max(8,(innerWidth-bub.offsetWidth)/2):Math.max(8,Math.min(r.left,innerWidth-bub.offsetWidth-8)))+'px';
     bub.style.top=Math.max(topMin,Math.min(want,innerHeight-bub.offsetHeight-8))+'px';
-    /* speaking from the compact bar: come out of the mascot's right side. Layout offsets, not the rect,
-       so the bar sliding in or the mascot animating does not shift the bubble */
-    var side=anc.classList.contains('kt-mini-mark'),my=0;
+    /* speaking from the compact bar: come out of the bottom of the mascot box. Layout offsets, not the
+       mascot's rect, so its animation does not shift the bubble */
+    var side=anc.classList.contains('kt-mini-mark'),mx=0,my=0;
     if(side){
-      var q=anc.parentNode,qs=getComputedStyle(q),x=q.offsetLeft+q.clientLeft+anc.offsetLeft,y=(parseFloat(qs.top)||0)+q.clientTop+anc.offsetTop,bx=x+anc.offsetWidth+9;
-      my=y+anc.offsetHeight/2;
+      var q=anc.parentNode,qr=q.getBoundingClientRect();
+      mx=qr.left+q.clientLeft+anc.offsetLeft+anc.offsetWidth/2;
+      my=qr.top+q.clientTop+anc.offsetTop+anc.offsetHeight;
       bub.classList.add('side');
-      bub.style.left=bx+'px';
-      bub.style.maxWidth=Math.min(parseFloat(getComputedStyle(bub).maxWidth)||230,innerWidth-bx-8)+'px';
-      bub.style.top=y+'px';
+      bub.style.left=Math.max(8,qr.left)+'px';
+      bub.style.top=(my+14)+'px';   /* 14 = height of the pointer */
     }
     /* type the line out like the scrolled-down box: lock the box to the full-text size first so it does not resize while typing */
     clearInterval(tyB);clearTimeout(tyD);var typeMs=0;
@@ -15895,10 +15846,10 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     bub.style.setProperty('--tail',Math.max(10,Math.min(bub.offsetWidth-20,r.left+r.width/2-parseFloat(bub.style.left)-5))+'px');
     bub.style.transformOrigin=pin?'':(r.left+r.width/2-parseFloat(bub.style.left))+'px '+(r.top+r.height/2-parseFloat(bub.style.top))+'px';
     if(side){
-      var ty=my-parseFloat(bub.style.top);
-      bub.style.setProperty('--tail-w',bub.clientLeft+'px');
-      bub.style.setProperty('--tail-y',(ty-5-bub.clientTop-bub.clientLeft/2)+'px');
-      bub.style.transformOrigin='-9px '+ty+'px';
+      var tx=mx-parseFloat(bub.style.left);
+      bub.style.setProperty('--tail-w',bub.clientTop+'px');
+      bub.style.setProperty('--tail',(tx-10-bub.clientLeft)+'px');
+      bub.style.transformOrigin=tx+'px -14px';
     }
     void bub.offsetWidth;bub.classList.add('on');
     clearTimeout(t1);t1=setTimeout(function(){bub.classList.remove('on');},Math.max(isRare?2800:2100,1500+text.length*40)+typeMs);
@@ -24231,7 +24182,7 @@ function go(e){
         var els=targets(panelEl,p,e),t=els[0];
         /* keep clear of the sticky score tracker at the top */
         var st=document.getElementById('ktMini'),off=12;
-        if(st&&getComputedStyle(st).position==='fixed'){var sr=st.getBoundingClientRect();if(sr.height)off+=Math.max(0,sr.height+(parseFloat(getComputedStyle(st).top)||0))}
+        if(st&&getComputedStyle(st).position==='sticky'){var sr=st.getBoundingClientRect();if(sr.height)off+=Math.max(0,sr.height+(parseFloat(getComputedStyle(st).top)||0))}
         var tr=t.getBoundingClientRect(),room=innerHeight-off-12,y=tr.top+scrollY-off;
         if(e.kind!=='section'&&tr.height<room)y-=Math.max(0,(room-tr.height)/2);
         window.scrollTo({top:Math.max(0,y),behavior:reduce()?'auto':'smooth'});
