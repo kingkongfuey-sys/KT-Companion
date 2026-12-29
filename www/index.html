@@ -327,6 +327,7 @@ button.primary:hover{background:var(--orange-dark)}
 /* score bar: scores only in its place on the page; once stuck to the top (.on) the mascot and search slide in */
 .kt-mini{position:sticky;top:var(--safe-top);z-index:100;box-sizing:border-box;width:100%;max-width:var(--maxw);flex:0 0 auto;display:flex;align-items:center;padding:5px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:var(--r-lg);transition:box-shadow .3s}
 .kt-mini.on{box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html.kt-mini-out .kt-top .kt-mark{visibility:hidden!important}
 html .kt-mini .kt-mini-mark.kt-mark{width:40px;height:40px;flex:0 0 40px;padding:5px;cursor:pointer}
 html .kt-mini .kt-mini-mark,html .kt-mini>button.kt-ib{visibility:hidden;opacity:0;transition:margin .4s cubic-bezier(.2,.9,.3,1),transform .4s cubic-bezier(.2,1.25,.4,1),opacity .25s,visibility 0s .4s}
 html .kt-mini .kt-mini-mark{margin:0 -40px 0 0;transform:translateX(-48px)}
@@ -8253,6 +8254,8 @@ function placeMiniBar(){
     if(skull) bar.querySelector('.kt-mini-mark').innerHTML = skull.innerHTML;
   }
   bar.classList.toggle('on', show);
+  /* only one mascot performs: the header one (which drives the animations) is hidden while the bar's is out */
+  document.documentElement.classList.toggle('kt-mini-out', show);
 }
 
 function updateMiniBar(){
