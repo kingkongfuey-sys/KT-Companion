@@ -293,7 +293,7 @@ button.primary:hover{background:var(--orange-dark)}
 .ghost-btn:hover{background:rgba(255,255,255,.12)}
 .controls{display:flex;gap:8px;flex-wrap:wrap}
 /* ---------------- sticky overall VP tracker ---------------- */
-.score-tracker{position:sticky;
+.score-tracker{position:relative;
 /* clears the device status bar when wrapped as an APK:
        uses the safe-area inset when reported, with a fixed floor for
        WebViews that report 0 but still draw under the status bar */top:var(--safe-top);z-index:100;width:100%;max-width:var(--maxw);background:var(--black);border:1px solid var(--border);overflow:hidden;box-shadow:var(--sh-lg)}
@@ -324,6 +324,23 @@ button.primary:hover{background:var(--orange-dark)}
 .score-tracker-player{padding:6px 3px 7px}
 .score-tracker-vp{font-size:var(--fs-md)}
 }
+/* compact bar: slides down when the full tracker leaves the screen */
+.kt-mini{position:fixed;top:var(--safe-top);z-index:100;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:5px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-top:2px solid var(--orange);border-radius:var(--r-lg);box-shadow:0 6px 18px rgba(0,0,0,.28);visibility:hidden;opacity:0;transform:translateY(calc(-100% - var(--safe-top) - 8px));transition:transform .28s cubic-bezier(.4,0,1,1),opacity .2s,visibility 0s .28s}
+.kt-mini.on{visibility:visible;opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.25,.4,1),opacity .2s,visibility 0s}
+html .kt-mini .kt-mini-mark.kt-mark{width:40px;height:40px;flex:0 0 40px;padding:5px;cursor:pointer}
+.kt-mini-list{flex:1;min-width:0;display:flex;justify-content:center;gap:5px}
+.kt-mini button.kt-mini-p{flex:1 1 0;max-width:96px;min-width:0;height:40px;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--panel-alt);border:1px solid var(--border);border-radius:9px;color:var(--text-dim);font:600 11px/1 var(--font-display);cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.kt-mini button.kt-mini-p:active{transform:scale(.94)}
+.kt-mini-p b{font-size:17px;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}
+.kt-mini-list[data-n="1"] b,.kt-mini-list[data-n="2"] b{font-size:19px}
+.kt-mini button.kt-mini-p.leading{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--panel-alt));color:var(--orange-text)}
+.kt-mini-p.leading b{color:var(--orange-text)}
+.kt-mini.on .kt-mini-p{animation:ktMiniIn .35s cubic-bezier(.2,1.3,.4,1) backwards}
+.kt-mini.on .kt-mini-p:nth-child(2){animation-delay:.05s}
+.kt-mini.on .kt-mini-p:nth-child(3){animation-delay:.1s}
+.kt-mini.on .kt-mini-p:nth-child(4){animation-delay:.15s}
+@keyframes ktMiniIn{from{opacity:0;transform:translateY(-8px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.kt-mini,.kt-mini.on{transition:none}.kt-mini.on .kt-mini-p{animation:none}}
 /* ---------------- shared form controls ---------------- */
 select,input[type="number"]{font-family:var(--font);font-size:var(--fs-md);color:var(--text);background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:6px 8px}
 /* ---------------- game info bar ---------------- */
@@ -1404,9 +1421,12 @@ html[data-fx="reduced"] .kt-bubble,html[data-fx="off"] .kt-bubble{transform:none
 @media (prefers-reduced-motion:reduce){
 .kt-bubble{transform:none;clip-path:none;transition:opacity var(--dur-med) var(--ease)}
 }
+.kt-bubble:not(.pinned):before{left:var(--tail,16px)!important}
 .kt-bubble.pinned:before{display:none}
 .kt-bubble.pinned{transform-origin:top center}
 .kt-bubble.rare{border-color:var(--red);font-size:15px}
+/* scrolled down: the bubble sits beside the compact bar's mascot, pointer on its left edge */
+.kt-bubble.side:not(.pinned):before{top:var(--tail-y,16px);left:calc(-5px - var(--tail-w,1px))!important;border-style:solid;border-width:0 0 var(--tail-w,1px) var(--tail-w,1px)}
 /* Responsive companion speech: compact on phones, roomier on laptops/desktops. */
 @media (min-width:700px){
 .kt-bubble{max-width:320px;padding:11px 15px;font-size:16px;line-height:1.4}
@@ -8190,6 +8210,61 @@ async function saveExportImage(){
   }
 }
 
+/* compact bar shown once the full VP tracker has scrolled off the top */
+function miniBar(){
+  let bar = document.getElementById('ktMini');
+  if(bar) return bar;
+  bar = document.createElement('div');
+  bar.id = 'ktMini'; bar.className = 'kt-mini';
+  const search = document.getElementById('ktSearchBtn');
+  bar.innerHTML = '<span class="kt-mark kt-mini-mark" role="button" tabindex="0" aria-label="Poke the mascot"></span><div class="kt-mini-list"></div>'
+    + '<button type="button" class="kt-ib" aria-label="Search rules">' + search.innerHTML + '</button>';
+  document.body.appendChild(bar);
+  const mini = bar.querySelector('.kt-ib'), mark = bar.querySelector('.kt-mini-mark');
+  const poke = ()=>{
+    const skull = document.querySelector('.kt-top .kt-mark');
+    if(!skull) return;
+    window.ktAt = mark; skull.click(); window.ktAt = null;
+  };
+  mark.addEventListener('click', poke);
+  mark.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); poke(); } });
+  search.addEventListener('click', e=>{ if(e.isTrusted) window.ktSearchFrom = null; }, true);
+  mini.addEventListener('click', ()=>{ window.ktSearchFrom = mini; search.click(); });
+  bar.querySelector('.kt-mini-list').addEventListener('click', e=>{
+    const b = e.target.closest('[data-mini]');
+    const card = b && document.querySelector(`.player-card[data-player-id="${b.dataset.mini}"]`);
+    if(card) window.scrollTo({top:Math.max(0, card.getBoundingClientRect().top + window.scrollY - bar.getBoundingClientRect().bottom - 8), behavior:'smooth'});
+  });
+  addEventListener('scroll', placeMiniBar, {passive:true});
+  addEventListener('resize', placeMiniBar);
+  document.addEventListener('click', ()=>requestAnimationFrame(placeMiniBar));
+  return bar;
+}
+
+function placeMiniBar(){
+  const bar = miniBar(), tracker = document.getElementById('scoreTracker');
+  const r = tracker.getBoundingClientRect();
+  const top = parseFloat(getComputedStyle(bar).top) || 0;
+  const show = r.height > 0 && r.bottom <= top;
+  if(show && !bar.classList.contains('on')){
+    const skull = document.querySelector('.kt-top .kt-mark');
+    if(skull) bar.querySelector('.kt-mini-mark').innerHTML = skull.innerHTML;
+  }
+  bar.style.left = r.left + 'px'; bar.style.width = r.width + 'px';
+  bar.classList.toggle('on', show);
+}
+
+function updateMiniBar(){
+  const top = players.length ? Math.max(...players.map(grandTotal)) : 0;
+  const list = miniBar().querySelector('.kt-mini-list');
+  list.dataset.n = twoVTwo ? 2 : players.length;
+  list.innerHTML = players.slice(0, twoVTwo ? 2 : 4).map((p,i)=>{
+    const v = grandTotal(p);
+    return `<button type="button" class="kt-mini-p${top > 0 && v === top ? ' leading' : ''}" data-mini="${p.id}" title="${escapeHtml(playerDisplayName(p))}">${twoVTwo ? 'T' : 'P'}${i+1}<b>${v}</b></button>`;
+  }).join('');
+  placeMiniBar();
+}
+
 function updateScoreTracker(){
   const grid = document.getElementById('scoreTrackerGrid');
   if(!grid) return;
@@ -8226,12 +8301,13 @@ function updateScoreTracker(){
     }
   }
   grid.innerHTML = html;
+  updateMiniBar();
   grid.querySelectorAll('[data-score-player]').forEach(box=>{
     const goToPlayer = ()=>{
       const id = Number(box.dataset.scorePlayer);
       const card = document.querySelector(`.player-card[data-player-id="${id}"]`);
       if(!card) return;
-      const tracker = document.getElementById('scoreTracker');
+      const tracker = document.getElementById('ktMini');
       const offset = (tracker ? tracker.getBoundingClientRect().height : 0) + 12;
       const y = Math.max(0, card.getBoundingClientRect().top + window.scrollY - offset);
       window.scrollTo({top:y, behavior:'smooth'});
@@ -15756,7 +15832,20 @@ var inquisitionLines=["This conversation is being entered into the record.","You
     return null;
   }
   function pick(arr,avoid){var i;do{i=Math.floor(Math.random()*arr.length);}while(arr.length>1&&arr[i]===avoid);return arr[i];}
-  var top0=0,tyB=0,tyD=0;
+  var anc=null,top0=0,tyB=0,tyD=0;
+  /* speak from the compact bar's mascot whenever that is the one the player can see */
+  function spot(){
+    var mm=document.querySelector('#ktMini.on .kt-mini-mark');
+    if(window.ktAt)return window.ktAt;
+    if(!mm||m.getBoundingClientRect().bottom>4)return m;
+    var q=mm.parentNode,hit=document.elementFromPoint(q.offsetLeft+q.offsetWidth/2,(parseFloat(getComputedStyle(q).top)||0)+q.offsetHeight/2);
+    return hit&&q.contains(hit)?mm:m;
+  }
+  new MutationObserver(function(){
+    var mm=document.querySelector('.kt-mini-mark');if(!mm)return;
+    var a=(m.className.match(/kt-a-[a-z]+/)||[''])[0];
+    mm.className='kt-mark kt-mini-mark'+(a?' '+a:'');
+  }).observe(m,{attributes:true,attributeFilter:['class']});
   function say(text,isRare){
     if(bub&&bub.ktReset)bub.ktReset();
     if(!bub){bub=document.createElement('div');bub.className='kt-bubble';bub.setAttribute('aria-hidden','true');document.body.appendChild(bub);
@@ -15772,13 +15861,24 @@ var inquisitionLines=["This conversation is being entered into the record.","You
         bub.style.transition='';
       });
       }
-    bub.style.width='';bub.style.height='';var r=m.getBoundingClientRect();top0=r.top;bub.textContent=text;bub.className='kt-bubble'+(isRare?' rare':'');
+    bub.style.width='';bub.style.height='';bub.style.maxWidth='';anc=spot();var r=anc.getBoundingClientRect();top0=r.top;bub.textContent=text;bub.className='kt-bubble'+(isRare?' rare':'');
     /* keep the bubble on screen: if the skull has scrolled away, pin the bubble just below the top edge
        (clear of the status bar), centred and without its pointer */
     var topMin=42,want=r.bottom+10,pin=want<topMin;
     if(pin)bub.classList.add('pinned');
     bub.style.left=(pin?Math.max(8,(innerWidth-bub.offsetWidth)/2):Math.max(8,Math.min(r.left,innerWidth-bub.offsetWidth-8)))+'px';
     bub.style.top=Math.max(topMin,Math.min(want,innerHeight-bub.offsetHeight-8))+'px';
+    /* speaking from the compact bar: come out of the mascot's right side. Layout offsets, not the rect,
+       so the bar sliding in or the mascot animating does not shift the bubble */
+    var side=anc.classList.contains('kt-mini-mark'),my=0;
+    if(side){
+      var q=anc.parentNode,qs=getComputedStyle(q),x=q.offsetLeft+q.clientLeft+anc.offsetLeft,y=(parseFloat(qs.top)||0)+q.clientTop+anc.offsetTop,bx=x+anc.offsetWidth+9;
+      my=y+anc.offsetHeight/2;
+      bub.classList.add('side');
+      bub.style.left=bx+'px';
+      bub.style.maxWidth=Math.min(parseFloat(getComputedStyle(bub).maxWidth)||230,innerWidth-bx-8)+'px';
+      bub.style.top=y+'px';
+    }
     /* type the line out like the scrolled-down box: lock the box to the full-text size first so it does not resize while typing */
     clearInterval(tyB);clearTimeout(tyD);var typeMs=0;
     if(((window.ktFxMode&&window.ktFxMode())||'full')==='full'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
@@ -15792,12 +15892,19 @@ var inquisitionLines=["This conversation is being entered into the record.","You
         },24);
       },260);
     }
+    bub.style.setProperty('--tail',Math.max(10,Math.min(bub.offsetWidth-20,r.left+r.width/2-parseFloat(bub.style.left)-5))+'px');
     bub.style.transformOrigin=pin?'':(r.left+r.width/2-parseFloat(bub.style.left))+'px '+(r.top+r.height/2-parseFloat(bub.style.top))+'px';
+    if(side){
+      var ty=my-parseFloat(bub.style.top);
+      bub.style.setProperty('--tail-w',bub.clientLeft+'px');
+      bub.style.setProperty('--tail-y',(ty-5-bub.clientTop-bub.clientLeft/2)+'px');
+      bub.style.transformOrigin='-9px '+ty+'px';
+    }
     void bub.offsetWidth;bub.classList.add('on');
     clearTimeout(t1);t1=setTimeout(function(){bub.classList.remove('on');},Math.max(isRare?2800:2100,1500+text.length*40)+typeMs);
   }
   function burst(set,count){
-    var r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var r=spot().getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
     for(var k=0;k<count;k++){
       var b=document.createElement('span'),a=Math.random()*Math.PI*2,d=50+Math.random()*70;
       b.className='kt-bone';b.textContent=set[k%set.length];
@@ -15874,7 +15981,7 @@ var inquisitionLines=["This conversation is being entered into the record.","You
   /* the bubble is fixed to the screen, so when the page scrolls away from the skull let it animate out instead of hanging in mid-air */
   window.addEventListener('scroll',function(){
     if(!bub||!bub.classList.contains('on')||bub.classList.contains('pinned'))return;
-    if(Math.abs(m.getBoundingClientRect().top-top0)>10){clearTimeout(t1);bub.classList.remove('on');}
+    if(Math.abs((anc||m).getBoundingClientRect().top-top0)>10){clearTimeout(t1);bub.classList.remove('on');}
   },{passive:true,capture:true});
   m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();poke();}});
 })();
@@ -16227,7 +16334,7 @@ var inquisitionLines=["This conversation is being entered into the record.","You
           showKTThemeIntro(want);
           introQueuedFor=want;
           swapKeep=true;swapOffDone=true;root.setAttribute('data-swap','1');
-          var sk=window.ktSkull;window.ktSkull=null;
+          var sk=window.ktSkull||window.__ktSk;window.__ktSk=sk;window.ktSkull=null;
           setTimeout(function(){window.ktSkull=sk;root.removeAttribute('data-swap');},700);
           clearTimeout(window.__ktSwapT);window.__ktSwapT=setTimeout(function(){swapKeep=false;swapOffDone=false;},9000);
         }else{swapKeep=false;swapOffDone=false;}
@@ -18857,7 +18964,7 @@ window.ktHush=function(leaving){
 };
 function away(){var e=(curView&&mk)?mk:hdr;return !e||e.getBoundingClientRect().bottom<4;}
 function place(){ /* sit directly under the sticky VP tracker when it is on screen, else default top-left */
-  var r=null,els=document.querySelectorAll('.score-tracker,.calc-summary');
+  var r=null,els=document.querySelectorAll('.kt-mini,.score-tracker,.calc-summary');
   for(var i=0;i<els.length;i++){var q=els[i].getBoundingClientRect();if(q.height>0&&q.bottom>0&&q.top<140&&(!r||q.bottom>r.bottom))r=q;}
   if(r){pop.style.top=Math.round(r.bottom+8)+'px';pop.style.left=Math.max(8,Math.round(r.left))+'px';}
   else{pop.style.top='';pop.style.left='';}
@@ -18892,7 +18999,7 @@ function show(text,anim,c){
   var fm=mode();if(fm==='off'||(!compOn&&!(c&&c.k==='set')))return;
   if(compMode==='reduced'&&!(c&&BIGK[c.k])&&Math.random()>1/3)return; /* Reduced: frequent reactions only get through about 1 time in 3 */
   ctx=c||{};lastAct=Date.now();
-  if(!away()){ /* header skull is on screen: Full = it reacts itself (plain bubble if it is mid-animation); Reduced = plain speech bubble, no skull animation or particles */
+  if(!away()||(!curView&&document.querySelector('#ktMini.on'))){ /* header or bar skull is on screen: Full = it reacts itself (plain bubble if it is mid-animation); Reduced = plain speech bubble, no skull animation or particles */
     if(showing)hide(true); /* the pop-down box is not needed now, so it never doubles up with the skull's bubble */
     if(window.ktSkull){
       if(fm==='full'){
@@ -24072,14 +24179,14 @@ function place(){var hdr=document.querySelector('.kt-top'),hb=hdr?hdr.getBoundin
 function open(){
   if(busy)busy.finish();if(!wrap.hidden)return;wrap.hidden=false;place();btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';
   wrap.classList.add('on');paint();
-  var from=ktBoxOf(btn);if(!from||reduce()){input.focus();return}
+  var from=ktBoxOf(window.ktSearchFrom||btn);if(!from||reduce()){input.focus();return}
   shell.style.visibility='hidden';var to=ktBoxOf(shell);
   busy=ktMorph(from,to,true,function(){busy=null;shell.style.visibility='';shell.animate&&shell.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'cubic-bezier(.2,0,0,1)'});input.focus({preventScroll:true})});
 }
 function close(after){
   if(wrap.hidden){after&&after();return}if(busy)busy.finish();
   var fin=function(){wrap.hidden=true;wrap.classList.remove('on');shell.style.visibility='';document.body.style.overflow='';btn.setAttribute('aria-expanded','false');if(after)after();else btn.focus({preventScroll:true})};
-  var to=ktBoxOf(btn);if(!to||reduce()){fin();return}
+  var to=ktBoxOf(window.ktSearchFrom||btn);if(!to||reduce()){fin();return}
   var from=ktBoxOf(shell);shell.style.visibility='hidden';wrap.classList.remove('on');busy=ktMorph(from,to,false,function(){busy=null;fin()});
 }
 btn.addEventListener('click',function(){wrap.hidden?open():close()});
@@ -24123,8 +24230,8 @@ function go(e){
       setTimeout(function(){
         var els=targets(panelEl,p,e),t=els[0];
         /* keep clear of the sticky score tracker at the top */
-        var st=document.querySelector('#mainView .score-tracker'),off=12;
-        if(st&&getComputedStyle(st).position==='sticky'){var sr=st.getBoundingClientRect();if(sr.height)off+=Math.max(0,sr.height+(parseFloat(getComputedStyle(st).top)||0))}
+        var st=document.getElementById('ktMini'),off=12;
+        if(st&&getComputedStyle(st).position==='fixed'){var sr=st.getBoundingClientRect();if(sr.height)off+=Math.max(0,sr.height+(parseFloat(getComputedStyle(st).top)||0))}
         var tr=t.getBoundingClientRect(),room=innerHeight-off-12,y=tr.top+scrollY-off;
         if(e.kind!=='section'&&tr.height<room)y-=Math.max(0,(room-tr.height)/2);
         window.scrollTo({top:Math.max(0,y),behavior:reduce()?'auto':'smooth'});
