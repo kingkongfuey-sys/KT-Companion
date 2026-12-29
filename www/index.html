@@ -3685,7 +3685,7 @@ window.ktDismissable=function(el,isOpen,done){
 <!-- Official Kill Op (Kill Grade Chart) Reference Panel -->
 <div class="ref-panel collapsed" id="officialKillOpPanel" data-ref="official-kill-op" data-state="closed">
   <div class="critop-header">
-    <span class="tag">Reference</span>
+    
     <span class="name">Official Kill Op (Kill Grade chart)</span>
     <span class="chevron" aria-hidden="true">&#9662;</span>
   </div>
@@ -9030,37 +9030,21 @@ function ignoreCardTap(e){
 
 /* one shared open/close animation for every collapsible card (rules panels, Crit Op, Tac Op).
    Slides the body's height + opacity; safe to reverse mid-animation. */
-const CARD_ANIM_MS = 230;
+const CARD_ANIM_MS = 280;
 
 function slideBody(body, opening, done){
-  if(body._slideTimer){ clearTimeout(body._slideTimer); body._slideTimer = null; }
-  const clearStyles = () => {
-    body.style.height = body.style.opacity = body.style.transition = body.style.overflow = '';
-    body._sliding = false;
-  };
-  if(prefersReducedMotion()){ clearStyles(); if(done) done(); return; }
-
-  const wasSliding = !!body._sliding;
-  const target = opening ? body.scrollHeight : 0;
-  const fromH = wasSliding ? body.offsetHeight : (opening ? 0 : body.offsetHeight);
-  const fromOp = wasSliding ? getComputedStyle(body).opacity : (opening ? '0' : '1');
-
-  body._sliding = true;
+  const from = body._slide ? {height: body.offsetHeight+'px', paddingTop: getComputedStyle(body).paddingTop, paddingBottom: getComputedStyle(body).paddingBottom, opacity: getComputedStyle(body).opacity} : null;
+  if(body._slide){ const old = body._slide; body._slide = null; old.cancel(); }
+  body.style.overflow = '';
+  if(prefersReducedMotion() || !body.animate){ if(done) done(); return; }
+  const cs = getComputedStyle(body);
+  const open = {height: body.offsetHeight+'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1};
+  const shut = {height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0};
   body.style.overflow = 'hidden';
-  body.style.transition = 'none';
-  body.style.height = fromH + 'px';
-  body.style.opacity = fromOp;
-  body.getBoundingClientRect();                  // force reflow so the transition starts from here
-  const ease = opening ? 'ease-out' : 'ease-in';
-  body.style.transition = `height ${CARD_ANIM_MS}ms ${ease}, opacity ${CARD_ANIM_MS}ms ${ease}`;
-  body.style.height = target + 'px';
-  body.style.opacity = opening ? '1' : '0';
-
-  body._slideTimer = setTimeout(() => {
-    body._slideTimer = null;
-    clearStyles();
-    if(done) done();
-  }, CARD_ANIM_MS + 30);
+  const a = body.animate([from || (opening ? shut : open), opening ? open : shut],
+    {duration: CARD_ANIM_MS, easing: 'cubic-bezier(.3,0,.1,1)', fill: 'forwards'});
+  body._slide = a;
+  a.onfinish = () => { if(body._slide !== a) return; body._slide = null; body.style.overflow = ''; if(done) done(); a.cancel(); };
 }
 
 function toggleRefPanel(panelEl){
@@ -17915,7 +17899,7 @@ html[data-theme="light"]:is([data-chaos],[data-nurgle],[data-tauva],[data-imperi
 <div class="maps-view" id="mapsView" style="display:none">
   <button type="button" class="kt-back" onclick="closeMapsView()"><svg class="back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H5M11.5 5.5 5 12l6.5 6.5"/></svg><span>Back</span></button>
   <div class="app-header kt-sub-head"><h1 class="kt-word"><i>Terrain</i>maps</h1></div>
-  <div class="maps-pack-row"><label for="mapsPackSel">Terrain pack</label><select id="mapsPackSel" onchange="renderMapsView()"></select></div>
+  <div class="maps-pack-row"><label for="mapsPackSel">Terrain pack</label><span class="op-picker-wrap dd-wrap"><select id="mapsPackSel" class="op-picker-shown" tabindex="-1" aria-hidden="true" onchange="renderMapsView()"></select><button type="button" class="dd-trigger" data-dd-cat="maps" aria-haspopup="listbox" aria-expanded="false" aria-label="Terrain pack"></button></span></div>
   <div class="dice-panel">
     <div class="dice-panel-title">Randomiser</div>
     <div class="kt-randomizer-row">
@@ -21107,7 +21091,7 @@ function tipHtml(el){var raw=el.getAttribute('data-tip')||'',n={i:0};
   if(blocks.length===1)return tipShell(tag,blocks[0].t[0],blocks[0].t[1],'<p class="nx-tp">'+esc(blocks[0].r)+'</p>');
   return tipShell(tag,blocks.map(function(x){return x.t[0]}).join(' & '),'',blocks.map(function(x){return '<div class="nx-tsec"><b>'+esc(x.t[0])+(x.t[1]?' <span class="nx-ts">'+esc(x.t[1])+'</span>':'')+'</b><p class="nx-tp">'+esc(x.r)+'</p></div>'}).join(''))}
 function placeTip(t,el){var r=el.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
-  t.style.maxHeight='';var tw=t.offsetWidth,th=t.offsetHeight,above=r.top-20-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0),below=vh-r.bottom-20,
+  t.style.maxHeight='';t.style.left=t.style.top='0px';t.className='tip nx-rtip';var tw=t.offsetWidth,th=t.offsetHeight,above=r.top-20-(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0),below=vh-r.bottom-20,
   up=th<=above||(th>below&&above>below);
   t.style.maxHeight=Math.max(140,up?above:below)+'px';th=t.offsetHeight;
   var left=Math.max(8,Math.min(vw-tw-8,r.left+r.width/2-tw/2));
@@ -23032,19 +23016,16 @@ function pulse(el,cls,ms){if(el&&!reduceMotion()&&typeof playAnimClass==='functi
 /* the visible dropdown box under the invisible trigger */
 function boxOf(el){const t=el&&el.isConnected?(el.closest('.op-picker-wrap')||el):null;if(!t)return null;const r=t.getBoundingClientRect();if(!r.width||!r.height)return null;const box=t.querySelector('select')||t,cs=getComputedStyle(box);return {r,rad:cs.borderTopLeftRadius,bg:cs.backgroundColor}}
 function shellBox(){const r=shell.getBoundingClientRect(),cs=getComputedStyle(shell);return {r,rad:cs.borderTopLeftRadius,bg:cs.backgroundColor}}
-/* "Expand" effect: a plain panel grows from the dropdown box into the window (or shrinks back) */
+/* the window itself is revealed from the dropdown box (or closes back into it) while the backdrop fades */
 function morph(from,to,opening,done){
- const g=document.createElement('div');g.className='op-picker-ghost';overlay.append(g);
- const f=x=>({left:x.r.left+'px',top:x.r.top+'px',width:x.r.width+'px',height:x.r.height+'px',borderRadius:x.rad,backgroundColor:x.bg});
- const dur=opening?350:240,ease=opening?EASE:'cubic-bezier(.3,0,.8,.15)';
- const a=g.animate([f(from),f(to)],{duration:dur,easing:ease,fill:'forwards'});
+ const dur=opening?260:190;
  const dim=overlay.animate([{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:backdropColour()}],{duration:dur,easing:'ease-out',direction:opening?'normal':'reverse',fill:'forwards'});
- let ended=false;const end=()=>{if(ended)return;ended=true;busy=null;g.remove();dim.cancel();done()};
- busy={finish:()=>{try{a.finish()}catch(e){}end()}};a.onfinish=end;a.oncancel=end}
+ let ended=false,h=null;const end=()=>{if(ended)return;ended=true;busy=null;dim.cancel();done()};
+ busy={finish:()=>{if(h)h.finish();end()}};h=window.ktReveal(shell,opening?from:to,opening,end)}
 function finishClose(cb){const done=activeCfg;activeCfg=null;overlay.classList.remove('open');shell.style.visibility='';document.body.style.overflow='';list.replaceChildren();const o=opener;opener=null;if(typeof cb==='function')cb();else if(o&&o.isConnected)o.focus();if(done&&typeof done.afterClose==='function')done.afterClose()}
 function close(cb){if(!overlay.classList.contains('open'))return;if(busy)busy.finish();const to=boxOf(opener);
  if(reduceMotion()||!to||!shell.animate){finishClose(cb);return}
- const from=shellBox();shell.style.visibility='hidden';morph(from,to,false,()=>finishClose(cb))}
+ const from=shellBox();morph(from,to,false,()=>finishClose(cb))}
 function critCardHTML(key){const d=CRIT_OPS[key];if(!d)return '';const cols=buildCritOpColumns(d.blocks||[]);return '<div class="critop-panel visible op-picker-crit" data-state="open"><div class="critop-header"><span class="tag">Crit Op</span><span class="name">'+escapeHtml(d.section)+'</span></div><div class="critop-body">'+cols.map(c=>'<div class="critop-col">'+(c.title?'<div class="critop-col-title">'+escapeHtml(c.title)+'</div>':'')+c.items.map(renderCritOpBlock).join('')+'</div>').join('')+'</div></div>'}
 window.critCardHTML=critCardHTML;
 /* ---- readable archetype colours for the active theme ---- */
@@ -23081,8 +23062,8 @@ function openPicker(cfg){if(busy)busy.finish();opener=cfg.opener;activeCfg=cfg;{
  overlay.classList.add('open');const currentEntry=buildList(cfg);document.body.style.overflow='hidden';list.scrollTop=0;if(currentEntry){currentEntry.click();if(cfg.focusKey!=null){const it=currentEntry.closest('.op-picker-item')||currentEntry;const sc=()=>{list.scrollTop+=it.getBoundingClientRect().top-list.getBoundingClientRect().top-8};sc();setTimeout(sc,reduceMotion()?0:430)}}
  const ready=()=>{shell.style.visibility='';overlay.querySelector('.op-picker-close').focus({preventScroll:true})};
  const from=boxOf(opener);if(reduceMotion()||!from||!shell.animate){ready();return}
- shell.style.visibility='hidden';const to=shellBox();
- morph(from,to,true,()=>{ready();shell.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE})})}
+ const to=shellBox();
+ morph(from,to,true,()=>{});ready()}
 /* Tac Ops */
 document.addEventListener('click',e=>{const b=e.target.closest('.tac-picker-trigger');if(!b)return;const id=Number(b.dataset.player),p=players.find(x=>x.id===id);if(!p)return;const cats=playerTacCats(p),names=playerTeamNames(p),team=listJoin(names);
  openPicker({opener:b,title:'Choose a Tac Op',selectLabel:'Select Tac Op',canFilter:!!cats,showAll:false,
@@ -23802,6 +23783,7 @@ html[data-fx="reduced"] #nx-tip.nx-tin,html[data-fx="off"] #nx-tip.nx-tin{animat
 #ddPop .dd-opt[data-cat="crit"]{--cat-color:var(--crit-color)}
 #ddPop .dd-opt[data-cat="tac"]{--cat-color:var(--tac-color)}
 #ddPop .dd-opt[data-cat="kill"]{--cat-color:var(--red)}
+#ddPop .dd-opt[data-cat="maps"]{--cat-color:var(--orange)}
 #ddPop .dd-opt:hover,#ddPop .dd-opt:focus-visible{background:color-mix(in srgb,var(--cat-color) 12%,transparent)}
 #ddPop .dd-opt:focus-visible{outline:2px solid var(--cat-color);outline-offset:-2px}
 #ddPop .dd-opt[aria-selected="true"]{background:color-mix(in srgb,var(--cat-color) 14%,transparent)}
@@ -23819,7 +23801,7 @@ html[data-fx="reduced"] #nx-tip.nx-tin,html[data-fx="off"] #nx-tip.nx-tin{animat
 (function(){
   var pop=document.createElement('div');pop.id='ddPop';pop.setAttribute('role','listbox');document.body.appendChild(pop);
   var cur=null; // {btn, sel}
-  function catFor(kind,val){return kind==='kill'?'kill':(val==='crit'?'crit':val==='tac'?'tac':'kill')}
+  function catFor(kind,val){return kind==='maps'?'maps':kind==='kill'?'kill':(val==='crit'?'crit':val==='tac'?'tac':'kill')}
   function place(){
     if(!cur)return;if(!cur.btn.isConnected){close(false,true);return}var r=cur.btn.getBoundingClientRect();
     if(!r.width||r.bottom<0||r.top>innerHeight){close(false,true);return}
@@ -23834,8 +23816,8 @@ html[data-fx="reduced"] #nx-tip.nx-tin,html[data-fx="off"] #nx-tip.nx-tin{animat
   function close(refocus,instant){
     if(!cur)return;if(anim)anim.finish();var b=cur.btn;cur.btn.setAttribute('aria-expanded','false');cur=null;
     var fin=function(){pop.classList.remove('open');pop.style.visibility='';pop.innerHTML='';};
-    var to=!instant&&window.ktMorph?fieldBox(b):null,from=to?window.ktBoxOf(pop):null;
-    if(to&&from){pop.style.visibility='hidden';anim=window.ktMorph(from,to,false,function(){anim=null;fin()})}else fin();
+    var to=!instant&&window.ktReveal?fieldBox(b):null;
+    if(to)anim=window.ktReveal(pop,to,false,function(){anim=null;fin()});else fin();
     if(refocus&&b.isConnected)b.focus({preventScroll:true});
   }
   function choose(v){
@@ -23857,8 +23839,7 @@ html[data-fx="reduced"] #nx-tip.nx-tin,html[data-fx="off"] #nx-tip.nx-tin{animat
     });
     btn.setAttribute('aria-expanded','true');pop.classList.add('open');place();
     var f=pop.querySelector('[aria-selected="true"]')||pop.querySelector('.dd-opt');if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})}
-    var from=window.ktMorph?fieldBox(btn):null,to=from?window.ktBoxOf(pop):null;
-    if(from&&to){pop.style.visibility='hidden';anim=window.ktMorph(from,to,true,function(){anim=null;if(!cur)return;pop.style.visibility='';if(pop.animate)pop.animate([{opacity:0},{opacity:1}],{duration:140,easing:'ease-out'})})}
+    if(window.ktReveal)anim=window.ktReveal(pop,fieldBox(btn),true,function(){anim=null});
   }
   document.addEventListener('click',function(e){
     var t=e.target.closest&&e.target.closest('.dd-trigger');
@@ -23884,6 +23865,10 @@ html[data-fx="reduced"] #nx-tip.nx-tin,html[data-fx="off"] #nx-tip.nx-tin{animat
      [S65] CSS  |  Override buttons: armed (confirm) look  |  id="override-confirm-css"
      ================================================================ -->
 <style id="override-confirm-css">
+/* collapsible box triangles: same shape and size as the dropdown triangles */
+:root:root:root .critop-header .chevron,:root:root:root .calc-notes summary::after{width:10px;height:5px;flex:0 0 10px;padding:0;font-size:0;background:conic-gradient(from -45deg at 50% 100%,var(--text-dim) 90deg,transparent 0)}
+:root:root:root .calc-notes summary::after{content:""}
+:root:root:root #nemesisView .sec>summary::after{display:none}
 /* Override buttons: two-step confirm, same look as the Reset button when armed */
 .tac-override-btn,.primary-override-btn{position:relative}
 .tac-override-btn::after,.primary-override-btn::after{content:'';position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--red);opacity:0;pointer-events:none}
@@ -24010,6 +23995,17 @@ window.ktMorph=function(from,to,opening,done){
   var ended=false,end=function(){if(ended)return;ended=true;g.remove();done&&done()};
   a.onfinish=end;a.oncancel=end;return {finish:function(){try{a.finish()}catch(e){end()}}};
 };
+window.ktReveal=function(el,from,opening,done){
+  var t=el.getBoundingClientRect(),c=function(v,m){return Math.max(0,Math.min(v,m))};
+  if(reduce()||!el.animate||!from){done&&done();return {finish:function(){}}}
+  var h=t.height,w=t.width,top=c(from.r.top-t.top,h),bot=c(t.bottom-from.r.bottom,h);
+  if(top+bot>h-8){if(from.r.top>=t.bottom)top=h-8,bot=0;else if(from.r.bottom<=t.top)top=0,bot=h-8}
+  var small={clipPath:'inset('+top+'px '+c(t.right-from.r.right,w/2)+'px '+bot+'px '+c(from.r.left-t.left,w/2)+'px round 12px)',opacity:0},full={clipPath:'inset(0px 0px 0px 0px round 12px)',opacity:1};
+  var mid=Object.assign({},small,{opacity:1,offset:opening?.25:.75});
+  var a=el.animate(opening?[small,mid,full]:[full,mid,small],{duration:opening?260:190,easing:opening?'cubic-bezier(.2,0,0,1)':'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
+  var ended=false,end=function(){if(ended)return;ended=true;done&&done();a.cancel()};
+  a.onfinish=end;a.oncancel=end;return {finish:function(){end()}};
+};
 window.ktBoxOf=function(el){if(!el||!el.isConnected)return null;var r=el.getBoundingClientRect();if(!r.width||!r.height)return null;var cs=getComputedStyle(el);return {r:r,rad:cs.borderTopLeftRadius,bg:cs.backgroundColor}};
 
 /* ---------- index ---------- */
@@ -24135,14 +24131,13 @@ function open(){
   if(busy)busy.finish();if(!wrap.hidden)return;wrap.hidden=false;place();btn.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';
   wrap.classList.add('on');paint();
   var from=ktBoxOf(window.ktSearchFrom||btn);if(!from||reduce()){input.focus();return}
-  shell.style.visibility='hidden';var to=ktBoxOf(shell);
-  busy=ktMorph(from,to,true,function(){busy=null;shell.style.visibility='';shell.animate&&shell.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'cubic-bezier(.2,0,0,1)'});input.focus({preventScroll:true})});
+  busy=ktReveal(shell,from,true,function(){busy=null});input.focus({preventScroll:true});
 }
 function close(after){
   if(wrap.hidden){after&&after();return}if(busy)busy.finish();
   var fin=function(){wrap.hidden=true;wrap.classList.remove('on');shell.style.visibility='';document.documentElement.style.overflow='';btn.setAttribute('aria-expanded','false');if(after)after();else btn.focus({preventScroll:true})};
   var to=ktBoxOf(window.ktSearchFrom||btn);if(!to||reduce()){fin();return}
-  var from=ktBoxOf(shell);shell.style.visibility='hidden';wrap.classList.remove('on');busy=ktMorph(from,to,false,function(){busy=null;fin()});
+  wrap.classList.remove('on');busy=ktReveal(shell,to,false,function(){busy=null;fin()});
 }
 btn.addEventListener('click',function(){wrap.hidden?open():close()});
 wrap.querySelector('.kts-close').addEventListener('click',function(){close()});
@@ -24215,6 +24210,30 @@ window.ktRulesSearch={find:find,open:open,close:close};
 .ref-group.collapsed>.ref-group-body{display:none!important}
 .ref-group-body>.ref-panel{border-color:var(--border-soft)}
 .ref-group>.ref-group-body{cursor:default}
+</style>
+<script id="details-slide-js">
+/* <details> boxes open and close with the same slide as the other boxes */
+document.addEventListener('click',function(e){
+  var sum=e.target.closest&&e.target.closest('details.sec>summary,details.calc-notes>summary');
+  if(!sum||e.defaultPrevented)return;
+  var d=sum.parentNode,fx=document.documentElement.getAttribute('data-fx');
+  if(!d.animate||fx==='reduced'||fx==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  e.preventDefault();
+  var opening=!d.open||d.classList.contains('closing'),from=d.offsetHeight;
+  if(d._slide){d._slide.cancel();d._slide=null}
+  d.classList.remove('closing');
+  d.open=opening;var to=d.offsetHeight;
+  if(!opening){d.open=true;d.classList.add('closing')}
+  d.style.overflow='hidden';
+  var a=d._slide=d.animate([{height:from+'px'},{height:to+'px'}],{duration:280,easing:'cubic-bezier(.3,0,.1,1)',fill:'forwards'});
+  a.onfinish=function(){d._slide=null;if(!opening)d.open=false;d.classList.remove('closing');d.style.overflow='';a.cancel()};
+});
+</script>
+<style>
+#nemesisView details.sec.closing>summary .chevron{transform:rotate(-90deg)}
+.critop-header .chevron{transition:transform .28s cubic-bezier(.3,0,.1,1)!important}
+/* theme menu: no overshoot */
+.kt-dd.open .kt-dd-menu{transition:transform .22s cubic-bezier(.2,0,0,1),opacity .18s ease}
 </style>
 </body>
 </html>
